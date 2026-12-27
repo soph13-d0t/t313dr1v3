@@ -1,0 +1,11 @@
+{
+  "title": "Teldrive Docs",
+  "pages": [
+    "index",
+    "getting-started",
+    "guides",
+    "configuration",
+    "deployment",
+    "api"
+  ]
+}

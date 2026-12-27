@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
 )
 
 const restartResponseFlushDelay = 350 * time.Millisecond

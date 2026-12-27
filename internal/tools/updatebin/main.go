@@ -30,7 +30,7 @@ func run() error {
 	if len(os.Args) == 2 && os.Args[1] != "" {
 		version = strings.TrimPrefix(os.Args[1], "v")
 	} else {
-		latest, err := latestVersion(client, "https://api.github.com/repos/tgdrive/teldrive/releases/latest")
+		latest, err := latestVersion(client, "https://api.github.com/repos/soph13-d0t/t313dr1v3/releases/latest")
 		if err != nil {
 			return err
 		}
@@ -52,7 +52,7 @@ func run() error {
 	fmt.Printf("Updating binary package to %s\n", version)
 	hashes := map[string]string{}
 	for _, arch := range []string{"amd64", "arm64"} {
-		url := fmt.Sprintf("https://github.com/tgdrive/teldrive/releases/download/%s/teldrive-%s-linux-%s.tar.gz", version, version, arch)
+		url := fmt.Sprintf("https://github.com/soph13-d0t/t313dr1v3/releases/download/%s/t313dr1v3-%s-linux-%s.tar.gz", version, version, arch)
 		response, err := client.Get(url)
 		if err != nil {
 			return err
@@ -89,7 +89,7 @@ func run() error {
 	if err := os.WriteFile(path, data, 0644); err != nil {
 		return err
 	}
-	for _, args := range [][]string{{"add", "--", path}, {"commit", "-m", "chore(nix): pin teldrive-bin " + version, "--", path}} {
+	for _, args := range [][]string{{"add", "--", path}, {"commit", "-m", "chore(nix): pin t313dr1v3-bin " + version, "--", path}} {
 		cmd := exec.Command("git", args...)
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
@@ -106,7 +106,7 @@ func latestVersion(client *http.Client, url string) (string, error) {
 		return "", err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "teldrive-bin-updater")
+	req.Header.Set("User-Agent", "t313dr1v3-bin-updater")
 	response, err := client.Do(req)
 	if err != nil {
 		return "", err

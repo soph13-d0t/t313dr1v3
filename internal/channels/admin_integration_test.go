@@ -7,8 +7,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/channels"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/channels"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestChannelAdminLifecycleAgainstRealPostgres(t *testing.T) {

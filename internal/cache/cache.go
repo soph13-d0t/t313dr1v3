@@ -39,7 +39,7 @@ func NewMemoryCache(size int) *MemoryCache {
 	if err != nil {
 		panic(fmt.Sprintf("create memory cache: %v", err))
 	}
-	return &MemoryCache{cache: c, prefix: "teldrive:"}
+	return &MemoryCache{cache: c, prefix: "t313dr1v3:"}
 }
 
 // NewCache is compatibility helper from v1.8.3. Now only memory is supported.

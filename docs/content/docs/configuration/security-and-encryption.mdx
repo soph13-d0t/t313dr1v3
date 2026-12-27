@@ -3,7 +3,7 @@ title: Security & encryption
 description: Configure authentication keys, login allowlists, token lifetimes, and versioned file-content encryption.
 ---
 
-Teldrive separates **database/auth secrets** (`security.*`) from **optional file-payload encryption** (`encryption.*`).
+t313dr1v3 separates **database/auth secrets** (`security.*`) from **optional file-payload encryption** (`encryption.*`).
 
 ## Authentication and database keys
 
@@ -11,7 +11,7 @@ Teldrive separates **database/auth secrets** (`security.*`) from **optional file
 security:
   signing-key: "..."   # signs JWT/auth tokens (>= 32 chars)
   data-key: "..."      # encrypts stored Telegram sessions & bot tokens (Base64, 32 bytes)
-  issuer: teldrive-v2
+  issuer: t313dr1v3-v2
   allowed-users: []
 ```
 
@@ -41,7 +41,7 @@ security:
 ```
 
 ```bash title="Environment"
-TELDRIVE_SECURITY_ALLOWED_USERS=alice,bob
+T313DR1V3_SECURITY_ALLOWED_USERS=alice,bob
 ```
 
 Token lifetimes (`access-token-ttl`, `refresh-token-ttl`, `login-flow-ttl`) and `public-file-content` are documented in the [configuration reference](/configuration/reference#security).
@@ -60,8 +60,8 @@ encryption:
 ```
 
 ```bash title="Environment"
-TELDRIVE_ENCRYPTION_ACTIVE_KEY_VERSION=1
-TELDRIVE_ENCRYPTION_KEYS='1:YOUR_BASE64_SECRET'
+T313DR1V3_ENCRYPTION_ACTIVE_KEY_VERSION=1
+T313DR1V3_ENCRYPTION_KEYS='1:YOUR_BASE64_SECRET'
 ```
 
 Generate a 256-bit secret with `openssl rand -base64 32`.
@@ -91,7 +91,7 @@ encryption:
     2: "NEW_KEY"
 ```
 
-1. Run `teldrive check` and restart Teldrive (on multi-instance setups, distribute the new key to every node before switching `active-key-version`).
+1. Run `t313dr1v3 check` and restart t313dr1v3 (on multi-instance setups, distribute the new key to every node before switching `active-key-version`).
 2. Test both a new encrypted upload and downloading an older encrypted file.
 3. **Keep old key versions configured** as long as any file still references them.
 

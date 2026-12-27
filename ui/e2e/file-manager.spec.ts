@@ -579,7 +579,7 @@ test("upload menu preserves folder hierarchy and exposes byte-weighted tree prog
   const folderChooser = await folderChooserPromise;
   await folderChooser.setFiles("e2e/fixtures/Destination");
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("teldrive.uploads.v3")))
+    .poll(() => page.evaluate(() => localStorage.getItem("t313dr1v3.uploads.v3")))
     .toBeNull();
 
   const tree = page.getByRole("treegrid", { name: "Upload queue" });
@@ -608,13 +608,13 @@ test("upload menu preserves folder hierarchy and exposes byte-weighted tree prog
 
   const shelf = page.getByTestId("upload-shelf");
   await expect(tree).toBeVisible();
-  if (process.env.TELDRIVE_VISUAL_TESTS === "1") {
+  if (process.env.T313DR1V3_VISUAL_TESTS === "1") {
     await expect(shelf).toHaveScreenshot("upload-tree-expanded.png");
   }
   await page.getByRole("button", { name: "Collapse uploads" }).click();
   await expect(tree).toBeHidden();
   await expect(page.getByRole("button", { name: "Expand uploads" })).toBeVisible();
-  if (process.env.TELDRIVE_VISUAL_TESTS === "1") {
+  if (process.env.T313DR1V3_VISUAL_TESTS === "1") {
     await expect(shelf).toHaveScreenshot("upload-tree-collapsed.png");
   }
 });
@@ -682,13 +682,13 @@ test("upload queue is ephemeral across a browser reload", async ({ page }) => {
   await expect(queue.getByRole("row", { name: /cover\.jpg/ })).toBeVisible();
   await expect(queue.getByText("1 file", { exact: true })).toHaveCount(0);
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("teldrive.uploads.v3")))
+    .poll(() => page.evaluate(() => localStorage.getItem("t313dr1v3.uploads.v3")))
     .toBeNull();
 
   await page.reload();
   await expect(page.getByTestId("upload-shelf")).toHaveCount(0);
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("teldrive.uploads.v3")))
+    .poll(() => page.evaluate(() => localStorage.getItem("t313dr1v3.uploads.v3")))
     .toBeNull();
 });
 
@@ -779,7 +779,7 @@ test("old browser upload and sort settings do not repopulate account preferences
   await page.goto("/login");
   await page.evaluate(() => {
     localStorage.setItem(
-      "teldrive.upload-settings.v2",
+      "t313dr1v3.upload-settings.v2",
       JSON.stringify({
         encryption: true,
         conflictPolicy: "error",
@@ -1049,7 +1049,7 @@ for (const passwordProtected of [false, true]) {
           return route.fulfill({
             status: 204,
             headers: {
-              "Set-Cookie": `teldrive_share_download=opaque-fixture; Path=${base}/; HttpOnly; SameSite=Strict; Max-Age=900`,
+              "Set-Cookie": `t313dr1v3_share_download=opaque-fixture; Path=${base}/; HttpOnly; SameSite=Strict; Max-Age=900`,
               "Cache-Control": "no-store",
             },
           });
@@ -1092,7 +1092,7 @@ for (const passwordProtected of [false, true]) {
         expect(server.requests[0].headers["x-share-password"]).toBeUndefined();
         if (passwordProtected) {
           expect(server.requests[0].headers.cookie).toContain(
-            "teldrive_share_download=opaque-fixture",
+            "t313dr1v3_share_download=opaque-fixture",
           );
         }
         expect(new URL(page.url()).pathname).toBe(`/share/${token}`);

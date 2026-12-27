@@ -238,7 +238,7 @@ async function installApi(page: Page) {
     const job = {
       id: "42",
       status: jobState,
-      type: "teldrive_upload_cleanup",
+      type: "t313dr1v3_upload_cleanup",
       queue: "maintenance",
       description: "Clean stale uploads",
       message: jobState === "running" ? "Scanning stale uploads" : "Task cancelled",
@@ -246,7 +246,7 @@ async function installApi(page: Page) {
       attempt: 1,
       maxAttempts: 10,
       priority: 2,
-      tags: ["teldrive", "maintenance"],
+      tags: ["t313dr1v3", "maintenance"],
       args: { batchSize: 100 },
       metadata: { source: "fixture", path: "/uploads" },
       errors: [],
@@ -308,13 +308,13 @@ async function installApi(page: Page) {
         json: {
           jobs: [
             {
-              id: "teldrive-upload-cleanup",
-              kind: "teldrive_upload_cleanup",
+              id: "t313dr1v3-upload-cleanup",
+              kind: "t313dr1v3_upload_cleanup",
               args: { batchSize: 100 },
               queue: "maintenance",
               priority: 2,
               maxAttempts: 10,
-              tags: ["teldrive", "cleanup", "uploads"],
+              tags: ["t313dr1v3", "cleanup", "uploads"],
               cronExpression: "*/5 * * * *",
               cronTimezone: "UTC",
               nextRunAt: now,
@@ -324,7 +324,7 @@ async function installApi(page: Page) {
             },
             {
               id: "custom-periodic-job",
-              kind: "teldrive_upload_cleanup",
+              kind: "t313dr1v3_upload_cleanup",
               args: { batchSize: 25 },
               queue: "maintenance",
               priority: 2,
@@ -346,19 +346,19 @@ async function installApi(page: Page) {
         json: {
           templates: [
             {
-              kind: "teldrive_upload_cleanup",
+              kind: "t313dr1v3_upload_cleanup",
               label: "Upload cleanup",
               description: "Clean stale multipart uploads.",
-              defaultId: "teldrive-upload-cleanup",
+              defaultId: "t313dr1v3-upload-cleanup",
               defaultArgs: { batchSize: 100 },
               defaultQueue: "maintenance",
               recommendedCron: "*/5 * * * *",
             },
             {
-              kind: "teldrive_rollup_folder_sizes",
+              kind: "t313dr1v3_rollup_folder_sizes",
               label: "Folder size rollup",
               description: "Recompute cumulative folder sizes for the whole drive.",
-              defaultId: "teldrive-folder-size-rollup",
+              defaultId: "t313dr1v3-folder-size-rollup",
               defaultArgs: {},
               defaultQueue: "maintenance",
               recommendedCron: "0 * * * *",
@@ -777,7 +777,7 @@ test("encryption indicator appearance setting defaults on and can be turned off"
 test("tasks uses RiverPro job data", async ({ page }) => {
   await page.goto("/tasks");
   await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "teldrive_upload_cleanup #42" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "t313dr1v3_upload_cleanup #42" })).toBeVisible();
   await expect(page.getByText("maintenance queue", { exact: true })).toBeVisible();
 });
 
@@ -866,7 +866,7 @@ for (const scenario of ["empty", "zero", "single"] as const) {
   });
 }
 
-test("settings exposes all Teldrive areas", async ({ page, isMobile }) => {
+test("settings exposes all t313dr1v3 areas", async ({ page, isMobile }) => {
   await page.goto("/settings");
   await expect(page.getByRole("heading", { name: "Account" })).toBeVisible();
   if (isMobile) await page.getByRole("button", { name: "Open settings navigation" }).click();
@@ -909,13 +909,13 @@ test("periodic job template selection stays selected in the creator", async ({ p
   const jobId = dialog.getByRole("textbox", { name: /Job ID/ });
   const kind = dialog.getByRole("textbox", { name: /Worker kind/ });
   const cron = dialog.getByRole("textbox", { name: /Cron expression/ });
-  await expect(jobId).toHaveValue("teldrive-upload-cleanup");
-  await expect(kind).toHaveValue("teldrive_upload_cleanup");
+  await expect(jobId).toHaveValue("t313dr1v3-upload-cleanup");
+  await expect(kind).toHaveValue("t313dr1v3_upload_cleanup");
 
   await dialog.getByRole("button", { name: /Job template/ }).click();
   await page.getByRole("option", { name: /Folder size rollup/ }).click();
-  await expect(jobId).toHaveValue("teldrive-folder-size-rollup");
-  await expect(kind).toHaveValue("teldrive_rollup_folder_sizes");
+  await expect(jobId).toHaveValue("t313dr1v3-folder-size-rollup");
+  await expect(kind).toHaveValue("t313dr1v3_rollup_folder_sizes");
   await expect(cron).toHaveValue("0 * * * *");
   await expect(dialog.getByRole("button", { name: /Job template/ })).toContainText(
     "Folder size rollup",
@@ -923,8 +923,8 @@ test("periodic job template selection stays selected in the creator", async ({ p
 
   await dialog.getByRole("button", { name: /Job template/ }).click();
   await page.getByRole("option", { name: /Upload cleanup/ }).click();
-  await expect(jobId).toHaveValue("teldrive-upload-cleanup");
-  await expect(kind).toHaveValue("teldrive_upload_cleanup");
+  await expect(jobId).toHaveValue("t313dr1v3-upload-cleanup");
+  await expect(kind).toHaveValue("t313dr1v3_upload_cleanup");
   await expect(cron).toHaveValue("*/5 * * * *");
 });
 
@@ -935,8 +935,8 @@ test("periodic job controls are icon buttons with row-scoped pending state", asy
     route.fulfill({
       json: {
         jobs: [
-          { id: "teldrive-upload-cleanup", kind: "teldrive_upload_cleanup", paused },
-          { id: "custom-periodic-job", kind: "teldrive_upload_cleanup", paused: false },
+          { id: "t313dr1v3-upload-cleanup", kind: "t313dr1v3_upload_cleanup", paused },
+          { id: "custom-periodic-job", kind: "t313dr1v3_upload_cleanup", paused: false },
         ],
       },
     }),
@@ -945,18 +945,18 @@ test("periodic job controls are icon buttons with row-scoped pending state", asy
   const pauseResponse = new Promise<void>((resolve) => {
     releasePause = resolve;
   });
-  await page.route("**/api/v1/periodic-jobs/teldrive-upload-cleanup/pause", async (route) => {
+  await page.route("**/api/v1/periodic-jobs/t313dr1v3-upload-cleanup/pause", async (route) => {
     await pauseResponse;
     paused = true;
     await route.fulfill({
       json: {
-        id: "teldrive-upload-cleanup",
-        kind: "teldrive_upload_cleanup",
+        id: "t313dr1v3-upload-cleanup",
+        kind: "t313dr1v3_upload_cleanup",
         args: { batchSize: 100 },
         queue: "maintenance",
         priority: 2,
         maxAttempts: 10,
-        tags: ["teldrive", "cleanup", "uploads"],
+        tags: ["t313dr1v3", "cleanup", "uploads"],
         cronExpression: "*/5 * * * *",
         cronTimezone: "UTC",
         nextRunAt: new Date().toISOString(),
@@ -968,16 +968,16 @@ test("periodic job controls are icon buttons with row-scoped pending state", asy
   });
 
   await page.goto("/settings/periodic-jobs");
-  const firstPause = page.getByRole("button", { name: "Pause teldrive-upload-cleanup" });
+  const firstPause = page.getByRole("button", { name: "Pause t313dr1v3-upload-cleanup" });
   const secondPause = page.getByRole("button", { name: "Pause custom-periodic-job" });
-  await expect(page.getByRole("button", { name: "Edit teldrive-upload-cleanup" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Delete teldrive-upload-cleanup" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Edit t313dr1v3-upload-cleanup" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Delete t313dr1v3-upload-cleanup" })).toBeVisible();
 
   await firstPause.click();
   await expect(firstPause).toBeDisabled();
   await expect(secondPause).toBeEnabled();
   releasePause();
-  await expect(page.getByRole("button", { name: "Resume teldrive-upload-cleanup" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Resume t313dr1v3-upload-cleanup" })).toBeVisible();
 });
 
 test("periodic jobs can run now with row-scoped pending and retry after failure", async ({
@@ -988,7 +988,7 @@ test("periodic jobs can run now with row-scoped pending and retry after failure"
   const pending = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/api/v1/periodic-jobs/teldrive-upload-cleanup/run", async (route) => {
+  await page.route("**/api/v1/periodic-jobs/t313dr1v3-upload-cleanup/run", async (route) => {
     expect(route.request().method()).toBe("POST");
     calls++;
     if (calls === 1) {
@@ -1004,7 +1004,7 @@ test("periodic jobs can run now with row-scoped pending and retry after failure"
   await page.goto("/settings/periodic-jobs");
   const card = page
     .locator('[data-slot="card"]')
-    .filter({ has: page.getByRole("heading", { name: "teldrive-upload-cleanup", exact: true }) });
+    .filter({ has: page.getByRole("heading", { name: "t313dr1v3-upload-cleanup", exact: true }) });
   const run = card.getByRole("button", { name: "Run now", exact: true });
   await expect(run.locator("svg")).toBeVisible();
   await expect(run).toHaveText("");
@@ -1019,7 +1019,7 @@ test("periodic jobs can run now with row-scoped pending and retry after failure"
   await run.click();
   await expect(page.getByText("Job queued", { exact: true })).toBeVisible();
   expect(calls).toBe(2);
-  await expect(card.getByRole("button", { name: "Pause teldrive-upload-cleanup" })).toBeVisible();
+  await expect(card.getByRole("button", { name: "Pause t313dr1v3-upload-cleanup" })).toBeVisible();
 });
 
 test("tasks retain monitoring without a manual task launcher", async ({ page }) => {
@@ -1149,9 +1149,9 @@ test("running RiverPro job can be cancelled", async ({ page }) => {
   const cancelled = page.waitForRequest(
     (request) => request.method() === "POST" && request.url().endsWith("/api/v1/jobs/42/cancel"),
   );
-  await page.getByRole("button", { name: /^Cancel teldrive_upload_cleanup #42$/ }).click();
+  await page.getByRole("button", { name: /^Cancel t313dr1v3_upload_cleanup #42$/ }).click();
   await cancelled;
-  await expect(page.getByRole("link", { name: "teldrive_upload_cleanup #42" })).toBeHidden();
+  await expect(page.getByRole("link", { name: "t313dr1v3_upload_cleanup #42" })).toBeHidden();
 });
 
 for (const [route, heading] of [
@@ -1198,7 +1198,7 @@ test.describe("visual regression for every active surface", () => {
         await document.fonts.ready;
         await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
       });
-      if (process.env.TELDRIVE_VISUAL_TESTS === "1") {
+      if (process.env.T313DR1V3_VISUAL_TESTS === "1") {
         await expect(page).toHaveScreenshot(`${testInfo.project.name}-${name}.png`, {
           fullPage: true,
           caret: "hide",

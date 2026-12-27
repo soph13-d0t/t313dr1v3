@@ -1,7 +1,7 @@
 -- +goose Up
 
 -- Folders now carry their cumulative active-file size in size, maintained by
--- the teldrive-folder-size-rollup periodic River job. New folders start at 0.
+-- the t313dr1v3-folder-size-rollup periodic River job. New folders start at 0.
 ALTER TABLE /* TEMPLATE: schema */files
     DROP CONSTRAINT files_kind_size_check;
 ALTER TABLE /* TEMPLATE: schema */files

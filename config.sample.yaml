@@ -9,9 +9,10 @@ http:
   trusted-proxies: []
 
 database:
+  # Historical schema name, kept as the default so existing databases keep working.
   schema: teldrive
-  url: postgres://postgres:postgres@127.0.0.1:5432/teldrive?sslmode=disable
-  application-name: teldrive-v2
+  url: postgres://postgres:postgres@127.0.0.1:5432/t313dr1v3?sslmode=disable
+  application-name: t313dr1v3-v2
   max-connections: 25
   min-connections: 2
   max-connection-idle: 5m
@@ -52,7 +53,7 @@ telegram:
   auto-channel-create: true
   bot-rotation-backend: memory
   channel-part-limit: 500000
-  channel-name-prefix: teldrive
+  channel-name-prefix: t313dr1v3
 
 encryption:
   active-key-version: 0
@@ -61,7 +62,7 @@ encryption:
 security:
   signing-key: ""
   data-key: ""
-  issuer: teldrive-v2
+  issuer: t313dr1v3-v2
   allowed-users: []
   access-token-ttl: 15m
   refresh-token-ttl: 720h

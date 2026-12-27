@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 enum SharePermission {
   read: "read",
@@ -121,7 +121,7 @@ model SharePasswordHeader {
 
 /** A short-lived credential accepted only for GET/HEAD file content requests. */
 model ShareDownloadCookie {
-  @cookie("teldrive_share_download")
+  @cookie("t313dr1v3_share_download")
   session?: string;
 }
 
@@ -133,7 +133,7 @@ model ShareDownloadSessionResponse {
 
 @tag("Shares")
 @route("/v1")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Shares {
   @post
   @route("/files/{fileId}/shares")

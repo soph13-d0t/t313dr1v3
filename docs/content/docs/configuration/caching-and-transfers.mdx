@@ -7,7 +7,7 @@ See the [configuration reference](/configuration/reference) for exact defaults a
 
 ## Built-in download cache (`varc`)
 
-Teldrive embeds [varc](https://github.com/tgdrive/varc) in its downloader to cache sparse byte ranges on disk for previews, media streaming, and seeking.
+t313dr1v3 embeds [varc](https://github.com/tgdrive/varc) in its downloader to cache sparse byte ranges on disk for previews, media streaming, and seeking.
 
 The disk cache is **disabled by default** (`cache.disk.directory` is empty). Setting a writable directory enables it; startup fails if the directory cannot be initialized.
 
@@ -18,7 +18,7 @@ The built-in defaults (`chunk-streams: 2`, `read-ahead: 16MB`, `max-age: 24h`) a
 ```yaml title="config.yaml"
 cache:
   disk:
-    directory: /var/cache/teldrive
+    directory: /var/cache/t313dr1v3
     max-size: 10GB
     min-free-space: 1GB
     max-age: 168h
@@ -31,18 +31,18 @@ cache:
 
 ```yaml title="Compose"
 services:
-  teldrive:
+  t313dr1v3:
     environment:
-      TELDRIVE_CACHE_DISK_DIRECTORY: /var/cache/teldrive
-      TELDRIVE_CACHE_DISK_MAX_SIZE: 10GB
-      TELDRIVE_CACHE_DISK_MIN_FREE_SPACE: 1GB
-      TELDRIVE_CACHE_DISK_MAX_AGE: 168h
-      TELDRIVE_CACHE_DISK_CHUNK_SIZE: 64MiB
-      TELDRIVE_CACHE_DISK_CHUNK_SIZE_LIMIT: 64MiB
-      TELDRIVE_CACHE_DISK_CHUNK_STREAMS: "4"
-      TELDRIVE_CACHE_DISK_READ_AHEAD: 384MiB
+      T313DR1V3_CACHE_DISK_DIRECTORY: /var/cache/t313dr1v3
+      T313DR1V3_CACHE_DISK_MAX_SIZE: 10GB
+      T313DR1V3_CACHE_DISK_MIN_FREE_SPACE: 1GB
+      T313DR1V3_CACHE_DISK_MAX_AGE: 168h
+      T313DR1V3_CACHE_DISK_CHUNK_SIZE: 64MiB
+      T313DR1V3_CACHE_DISK_CHUNK_SIZE_LIMIT: 64MiB
+      T313DR1V3_CACHE_DISK_CHUNK_STREAMS: "4"
+      T313DR1V3_CACHE_DISK_READ_AHEAD: 384MiB
     volumes:
-      - download_cache:/var/cache/teldrive
+      - download_cache:/var/cache/t313dr1v3
 
 volumes:
   download_cache:
@@ -53,12 +53,12 @@ On constrained hosts, set `chunk-streams: 1` (sequential adaptive chunks from `c
 ### Cache behavior and security
 
 <Callout type="warn" title="Disk cache stores plaintext bytes">
-  `varc` stores decrypted file ranges even for encrypted uploads. Keep the directory private, never expose it via a static file server, and **never share one writable cache directory across multiple Teldrive replicas** (varc does not perform multi-process locking).
+  `varc` stores decrypted file ranges even for encrypted uploads. Keep the directory private, never expose it via a static file server, and **never share one writable cache directory across multiple t313dr1v3 replicas** (varc does not perform multi-process locking).
 </Callout>
 
 - **Keyed by file ID:** Previews, streams, and authorized public-share streams share one entry per file ID. `HEAD` requests, uploads, listings, and explicit attachment downloads (`?download=1`) bypass the cache.
 - **Authorization on every open:** Ownership, share permissions, active file state, and encryption keys are verified before serving cached bytes. File generation, size, content hash, and key fingerprint invalidate stale entries automatically.
-- **Eviction targets, not hard quotas:** `max-size` counts cached byte ranges (not sparse apparent size), and active reads can temporarily exceed limits between `poll-interval` passes. Setting `max-size: 0B`, `min-free-space: 0B`, or `max-age: 0s` disables that target. Stop Teldrive before clearing the cache directory manually.
+- **Eviction targets, not hard quotas:** `max-size` counts cached byte ranges (not sparse apparent size), and active reads can temporarily exceed limits between `poll-interval` passes. Setting `max-size: 0B`, `min-free-space: 0B`, or `max-age: 0s` disables that target. Stop t313dr1v3 before clearing the cache directory manually.
 
 ## Memory and image caches
 
@@ -75,18 +75,18 @@ uploads:
     - /srv/imports
 ```
 
-`uploads.local-import-roots` is empty by default (disabling server-side local imports). In containers, mount only directories Teldrive should read as read-only:
+`uploads.local-import-roots` is empty by default (disabling server-side local imports). In containers, mount only directories t313dr1v3 should read as read-only:
 
 ```yaml
 services:
-  teldrive:
+  t313dr1v3:
     volumes:
       - /srv/imports:/srv/imports:ro
     environment:
-      TELDRIVE_UPLOADS_LOCAL_IMPORT_ROOTS: /srv/imports
+      T313DR1V3_UPLOADS_LOCAL_IMPORT_ROOTS: /srv/imports
 ```
 
 ## Live events (SSE) and HTTP timeouts
 
 - **Server-Sent Events (`events.*`):** Pushes live upload and task updates to the UI. `events.max-connections-per-user` (default `5`) applies per API instance; `events.heartbeat` (default `20s`) keeps connections alive through proxies. Reverse proxies must disable response buffering.
-- **Transfer timeouts (`http.read-timeout`, `http.write-timeout`):** Both default to `1h`. If large transfers fail at a fixed elapsed duration, check the shortest timeout across client, CDN/load balancer, reverse proxy, and Teldrive.
+- **Transfer timeouts (`http.read-timeout`, `http.write-timeout`):** Both default to `1h`. If large transfers fail at a fixed elapsed duration, check the shortest timeout across client, CDN/load balancer, reverse proxy, and t313dr1v3.

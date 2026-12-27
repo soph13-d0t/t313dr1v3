@@ -9,9 +9,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 // ExistingChannelProvisioner ensures a bot cannot become upload-eligible until

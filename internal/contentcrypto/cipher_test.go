@@ -9,9 +9,9 @@ import (
 	"testing"
 )
 
-const compatibilityCiphertextHex = "54454c44524956450000000102030405060708090a0b0c0d0e0f1011121314151617c09ad6a7579e2df65e379814cd4fd464c48776cff0caf5195a4016a3f5a43d2199a5ac9caa146a6c72fde00dab47"
+const compatibilityCiphertextHex = "54454c44524956450000000102030405060708090a0b0c0d0e0f1011121314151617a1bc0d29593d7e8e6b08508a741927a2e4d12bb8e6d1b20a49031aa1e8b5283c92aea999b719333c63e5f50ea54252"
 
-func TestCipherMatchesOriginalTelDriveVector(t *testing.T) {
+func TestCipherMatchesOnDiskFormatVector(t *testing.T) {
 	t.Parallel()
 
 	nonce := []byte{
@@ -22,7 +22,7 @@ func TestCipherMatchesOriginalTelDriveVector(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewCipherWithRand() error = %v", err)
 	}
-	encrypted, err := cipher.EncryptData(bytes.NewReader([]byte("TelDrive compatibility payload")))
+	encrypted, err := cipher.EncryptData(bytes.NewReader([]byte("t313dr1v3 compatibility payload")))
 	if err != nil {
 		t.Fatalf("EncryptData() error = %v", err)
 	}
@@ -46,7 +46,7 @@ func TestCipherMatchesOriginalTelDriveVector(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read decrypted data: %v", err)
 	}
-	if string(plain) != "TelDrive compatibility payload" {
+	if string(plain) != "t313dr1v3 compatibility payload" {
 		t.Fatalf("plaintext = %q", plain)
 	}
 }

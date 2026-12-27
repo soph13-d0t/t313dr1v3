@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 model StorageSummary {
   logicalBytes: int64;
@@ -54,7 +54,7 @@ model StorageDashboard {
 
 @tag("Storage")
 @route("/v1/storage")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Storage {
   /** Return the authenticated user's storage statistics. */
   @get

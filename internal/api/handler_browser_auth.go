@@ -5,13 +5,13 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
 )
 
 const (
-	accessCookieName  = "teldrive_access"
-	refreshCookieName = "teldrive_refresh"
+	accessCookieName  = "t313dr1v3_access"
+	refreshCookieName = "t313dr1v3_refresh"
 )
 
 type cookieSecureContextKey struct{}
@@ -70,7 +70,7 @@ func (h *Handler) RefreshCookieSession(ctx context.Context, params gen.RefreshCo
 	if h.Auth == nil {
 		return nil, mapServiceError(ErrOperationUnavailable)
 	}
-	tokens, err := h.Auth.Refresh(ctx, params.TeldriveRefresh)
+	tokens, err := h.Auth.Refresh(ctx, params.T313dr1v3Refresh)
 	if err != nil {
 		return nil, mapServiceError(err)
 	}

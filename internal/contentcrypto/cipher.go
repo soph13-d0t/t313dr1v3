@@ -17,18 +17,20 @@ import (
 	"golang.org/x/crypto/nacl/secretbox"
 	"golang.org/x/crypto/scrypt"
 
-	"github.com/tgdrive/teldrive/v2/internal/cache"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/cache"
 )
 
 const (
 	nameCipherBlockSize = aes.BlockSize
-	fileMagic           = "TELDRIVE\x00\x00"
-	fileMagicSize       = len(fileMagic)
-	fileNonceSize       = 24
-	fileHeaderSize      = fileMagicSize + fileNonceSize
-	blockHeaderSize     = secretbox.Overhead
-	blockDataSize       = 64 * 1024
-	blockSize           = blockHeaderSize + blockDataSize
+	// On-disk format tag. Kept at its historical value so encrypted
+	// uploads written before the rename stay readable.
+	fileMagic       = "TELDRIVE\x00\x00"
+	fileMagicSize   = len(fileMagic)
+	fileNonceSize   = 24
+	fileHeaderSize  = fileMagicSize + fileNonceSize
+	blockHeaderSize = secretbox.Overhead
+	blockDataSize   = 64 * 1024
+	blockSize       = blockHeaderSize + blockDataSize
 )
 
 var (
@@ -74,13 +76,13 @@ func NewCipher(password, salt string) (*Cipher, error) {
 	return NewCipherWithRand(password, salt, rand.Reader)
 }
 
-// NewCipherWithCache creates a compatible TelDrive cipher using the global cache
+// NewCipherWithCache creates a compatible t313dr1v3 cipher using the global cache
 // to avoid repeating scrypt key derivation across opens of the same part.
 func NewCipherWithCache(ctx context.Context, password, salt string, c cache.Cacher) (*Cipher, error) {
 	return newCipherWithRandAndCache(ctx, password, salt, rand.Reader, c)
 }
 
-// NewCipherWithRand creates a compatible TelDrive cipher using the supplied
+// NewCipherWithRand creates a compatible t313dr1v3 cipher using the supplied
 // entropy source. Production callers should use NewCipher or NewCipherWithCache;
 // the explicit source makes compatibility tests deterministic without weakening
 // production nonce generation.

@@ -7,10 +7,10 @@ import (
 
 	"github.com/gotd/td/session"
 
-	"github.com/tgdrive/teldrive/v2/internal/telethonsession"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telethonsession"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
 )
 
 const telethonSessionVersion byte = '1'

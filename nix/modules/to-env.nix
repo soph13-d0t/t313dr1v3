@@ -10,7 +10,7 @@ let
     else if builtins.isString value then
       value
     else
-      throw "teldrive settings: unsupported value ${builtins.toJSON value}";
+      throw "t313dr1v3 settings: unsupported value ${builtins.toJSON value}";
 
   renderLeaf = value:
     if builtins.isAttrs value then
@@ -34,7 +34,7 @@ let
         else
           [
             {
-              name = "TELDRIVE_" + lib.toUpper (lib.replaceStrings [ "-" "." ] [ "_" "_" ] path);
+              name = "T313DR1V3_" + lib.toUpper (lib.replaceStrings [ "-" "." ] [ "_" "_" ] path);
               value = renderLeaf value;
             }
           ]

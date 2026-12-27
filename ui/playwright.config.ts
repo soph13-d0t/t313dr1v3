@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const externalBaseURL = process.env.PLAYWRIGHT_BASE_URL ?? process.env.TELDRIVE_UI_BASE_URL;
+const externalBaseURL = process.env.PLAYWRIGHT_BASE_URL ?? process.env.T313DR1V3_UI_BASE_URL;
 
 export default defineConfig({
   testDir: "./e2e",

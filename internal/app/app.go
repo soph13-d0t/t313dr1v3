@@ -20,27 +20,27 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	varccache "github.com/tgdrive/varc/cache"
 
-	api "github.com/tgdrive/teldrive/v2/internal/api"
-	"github.com/tgdrive/teldrive/v2/internal/authn"
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/cache"
-	"github.com/tgdrive/teldrive/v2/internal/catalog"
-	"github.com/tgdrive/teldrive/v2/internal/channels"
-	"github.com/tgdrive/teldrive/v2/internal/config"
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	userevents "github.com/tgdrive/teldrive/v2/internal/events"
-	"github.com/tgdrive/teldrive/v2/internal/fileops"
-	"github.com/tgdrive/teldrive/v2/internal/health"
-	"github.com/tgdrive/teldrive/v2/internal/images"
-	"github.com/tgdrive/teldrive/v2/internal/jobs"
-	"github.com/tgdrive/teldrive/v2/internal/legacymigrate"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	"github.com/tgdrive/teldrive/v2/internal/shares"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	"github.com/tgdrive/teldrive/v2/internal/transfer"
-	"github.com/tgdrive/teldrive/v2/internal/updater"
-	"github.com/tgdrive/teldrive/v2/internal/uploads"
+	api "github.com/soph13-d0t/t313dr1v3/v2/internal/api"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/cache"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/catalog"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/channels"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	userevents "github.com/soph13-d0t/t313dr1v3/v2/internal/events"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/fileops"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/health"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/images"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/jobs"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/legacymigrate"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/shares"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/transfer"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/uploads"
 )
 
 var (
@@ -78,7 +78,7 @@ type App struct {
 }
 
 // New builds the complete v2 backend. It upgrades legacy databases and runs all
-// TelDrive, River, and RiverPro migrations before opening the long-lived pool.
+// t313dr1v3, River, and RiverPro migrations before opening the long-lived pool.
 func New(ctx context.Context, cfg config.Config, dependencies Dependencies) (*App, error) {
 	if err := cfg.Validate(); err != nil {
 		return nil, err

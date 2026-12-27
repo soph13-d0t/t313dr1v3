@@ -14,10 +14,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/tgdrive/teldrive/v2/internal/app"
-	"github.com/tgdrive/teldrive/v2/internal/config"
-	"github.com/tgdrive/teldrive/v2/internal/logging"
-	"github.com/tgdrive/teldrive/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/app"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/logging"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
 )
 
 var (
@@ -38,7 +38,7 @@ func main() {
 
 func newRootCommand() *cobra.Command {
 	root := &cobra.Command{
-		Use:           "teldrive",
+		Use:           "t313dr1v3",
 		Short:         "Telegram-backed cloud storage server",
 		SilenceUsage:  true,
 		SilenceErrors: true,
@@ -52,7 +52,7 @@ func newRunCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "run",
 		Aliases: []string{"serve"},
-		Short:   "Start the TelDrive server",
+		Short:   "Start the t313dr1v3 server",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := loader.Load(cmd.Flags())
@@ -67,7 +67,7 @@ func newRunCommand() *cobra.Command {
 			slog.SetDefault(logger)
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize t313dr1v3: %w", err)
 			}
 			logger.Info("application.starting", "address", cfg.HTTP.Address, "version", buildVersion(), "commit", commit)
 			if err := application.Run(cmd.Context()); err != nil && !errors.Is(err, context.Canceled) {
@@ -106,7 +106,7 @@ func newCheckCommand() *cobra.Command {
 			slog.SetDefault(logger)
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize t313dr1v3: %w", err)
 			}
 			if err := application.Close(); err != nil {
 				return fmt.Errorf("close checked application: %w", err)
@@ -143,7 +143,7 @@ func newBackfillPartSizesCommand() *cobra.Command {
 
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize t313dr1v3: %w", err)
 			}
 			defer application.Close()
 
@@ -167,7 +167,7 @@ func newVersionCommand() *cobra.Command {
 			if len(shortCommit) > 7 {
 				shortCommit = shortCommit[:7]
 			}
-			fmt.Fprintf(cmd.OutOrStdout(), "teldrive %s\n- commit: %s\n- built: %s\n- go/version: %s\n- os/arch: %s/%s\n",
+			fmt.Fprintf(cmd.OutOrStdout(), "t313dr1v3 %s\n- commit: %s\n- built: %s\n- go/version: %s\n- os/arch: %s/%s\n",
 				buildVersion(), shortCommit, date, runtime.Version(), runtime.GOOS, runtime.GOARCH)
 		},
 	}

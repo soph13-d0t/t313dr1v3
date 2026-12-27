@@ -3,13 +3,13 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "teldrive-backend-contract",
+      "name": "t313dr1v3-backend-contract",
       "devDependencies": {
         "@typespec/compiler": "1.19.0",
         "@typespec/http": "1.19.0",
         "@typespec/openapi": "1.19.0",
         "@typespec/openapi3": "1.19.0",
-        "teldrive-ogen-openapi3": "file:./ogen-openapi3",
+        "t313dr1v3-ogen-openapi3": "file:./ogen-openapi3",
         "yaml": "2.9.1",
       },
     },
@@ -131,7 +131,7 @@
 
     "tar": ["tar@8.2.2", "", {}, "sha512-SD0n5qq4mQyn/g6I2TpxzUPzMiCquZOH2E6dRmJ/E9PfV6XFz9Al2lKnGjFIBEVG69k8xnkBCmw+RmD1y7M90w=="],
 
-    "teldrive-ogen-openapi3": ["teldrive-ogen-openapi3@file:ogen-openapi3", { "peerDependencies": { "@typespec/compiler": "1.19.0", "@typespec/openapi3": "1.19.0", "yaml": "2.9.1" } }],
+    "t313dr1v3-ogen-openapi3": ["t313dr1v3-ogen-openapi3@file:ogen-openapi3", { "peerDependencies": { "@typespec/compiler": "1.19.0", "@typespec/openapi3": "1.19.0", "yaml": "2.9.1" } }],
 
     "temporal-polyfill": ["temporal-polyfill@1.0.9", "", { "dependencies": { "temporal-spec": "1.0.1", "temporal-utils": "1.0.5" } }, "sha512-DPZZyb4Q8fwVUtWCN0Ugj4ZEHC0BfNHJxqRkNKpCSC9A0m7KowVRBz6mq8SjVvafMG+f7y8uioOICCNmj+j84Q=="],
 

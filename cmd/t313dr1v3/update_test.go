@@ -15,12 +15,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
 )
 
 func TestUpdateCommandCheckAndApply(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive")
+	exePath := filepath.Join(dir, "t313dr1v3")
 	if err := os.WriteFile(exePath, []byte("old-cli"), 0o755); err != nil {
 		t.Fatalf("write old binary: %v", err)
 	}
@@ -29,25 +29,25 @@ func TestUpdateCommandCheckAndApply(t *testing.T) {
 	gzw := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gzw)
 	payload := []byte("new-cli-v2.5.0")
-	_ = tw.WriteHeader(&tar.Header{Name: "teldrive", Mode: 0o755, Size: int64(len(payload))})
+	_ = tw.WriteHeader(&tar.Header{Name: "t313dr1v3", Mode: 0o755, Size: int64(len(payload))})
 	_, _ = tw.Write(payload)
 	_ = tw.Close()
 	_ = gzw.Close()
 	archive := buf.Bytes()
 	sum := sha256.Sum256(archive)
-	assetName := "teldrive-v2.5.0-linux-amd64.tar.gz"
+	assetName := "t313dr1v3-v2.5.0-linux-amd64.tar.gz"
 	checksums := fmt.Sprintf("%s  %s\n", hex.EncodeToString(sum[:]), assetName)
 
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/repos/tgdrive/teldrive/releases/latest":
+		case "/repos/soph13-d0t/t313dr1v3/releases/latest":
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"tag_name": "v2.5.0",
-				"html_url": "https://github.com/tgdrive/teldrive/releases/tag/v2.5.0",
+				"html_url": "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.5.0",
 				"assets": []map[string]string{
 					{"name": assetName, "browser_download_url": srv.URL + "/dl/" + assetName},
-					{"name": "teldrive_checksums.txt", "browser_download_url": srv.URL + "/dl/checksums"},
+					{"name": "t313dr1v3_checksums.txt", "browser_download_url": srv.URL + "/dl/checksums"},
 				},
 			})
 		case "/dl/" + assetName:
@@ -91,7 +91,7 @@ func TestUpdateCommandCheckAndApply(t *testing.T) {
 	if err := applyCmd.Execute(); err != nil {
 		t.Fatalf("update apply failed: %v", err)
 	}
-	if !strings.Contains(applyOut.String(), "Updated TelDrive: v2.4.0 -> v2.5.0") {
+	if !strings.Contains(applyOut.String(), "Updated t313dr1v3: v2.4.0 -> v2.5.0") {
 		t.Fatalf("unexpected apply output: %s", applyOut.String())
 	}
 	got, err := os.ReadFile(exePath)

@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	appapi "github.com/tgdrive/teldrive/v2/internal/api"
-	"github.com/tgdrive/teldrive/v2/internal/app"
-	"github.com/tgdrive/teldrive/v2/internal/config"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	appapi "github.com/soph13-d0t/t313dr1v3/v2/internal/api"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/app"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestApplicationLifecycleAgainstRealPostgres(t *testing.T) {

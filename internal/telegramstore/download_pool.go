@@ -9,7 +9,7 @@ import (
 
 	"github.com/gotd/td/tg"
 
-	"github.com/tgdrive/teldrive/v2/internal/cache"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/cache"
 )
 
 const defaultDownloadClientIdleTimeout = 5 * time.Minute

@@ -2,9 +2,9 @@
 <package version="3.0" unique-identifier="book-id" xmlns="http://www.idpf.org/2007/opf">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="book-id">urn:uuid:11111111-2222-4333-8444-555555555555</dc:identifier>
-    <dc:title>TelDrive Reader Fixture</dc:title>
+    <dc:title>t313dr1v3 Reader Fixture</dc:title>
     <dc:language>en</dc:language>
-    <dc:creator>TelDrive</dc:creator>
+    <dc:creator>t313dr1v3</dc:creator>
     <meta property="dcterms:modified">2026-08-01T00:00:00Z</meta>
   </metadata>
   <manifest>

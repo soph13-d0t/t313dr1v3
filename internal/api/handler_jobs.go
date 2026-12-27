@@ -14,8 +14,8 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/jobs"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/jobs"
 )
 
 func (h *Handler) ListJobs(ctx context.Context, params gen.ListJobsParams) (gen.ListJobsRes, error) {

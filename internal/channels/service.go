@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
 var (
@@ -323,6 +323,6 @@ func (s *Service) compensateDelete(userID, channelID int64) {
 func advisoryLockID(userID int64) int64 {
 	var input [8]byte
 	binary.BigEndian.PutUint64(input[:], uint64(userID))
-	digest := sha256.Sum256(append([]byte("teldrive/channel-rollover/"), input[:]...))
+	digest := sha256.Sum256(append([]byte("t313dr1v3/channel-rollover/"), input[:]...))
 	return int64(binary.BigEndian.Uint64(digest[:8]))
 }

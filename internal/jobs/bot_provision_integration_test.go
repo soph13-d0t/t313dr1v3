@@ -16,11 +16,11 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
 
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/jobs"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/jobs"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 type provisionVerifier struct{}

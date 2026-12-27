@@ -12,13 +12,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api"
-	"github.com/tgdrive/teldrive/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
 )
 
 const (
-	accessCookieName  = "teldrive_access"
-	refreshCookieName = "teldrive_refresh"
+	accessCookieName  = "t313dr1v3_access"
+	refreshCookieName = "t313dr1v3_refresh"
 )
 
 const (
@@ -274,7 +274,7 @@ func browserCSRFMiddleware(next http.Handler) http.Handler {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"error": map[string]any{
 				"code":    "csrf_rejected",
-				"message": "The browser request did not originate from this Teldrive server.",
+				"message": "The browser request did not originate from this t313dr1v3 server.",
 			},
 		})
 	})

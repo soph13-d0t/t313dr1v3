@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tgdrive/teldrive/v2/internal/contentcrypto"
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/contentcrypto"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 type partToBackfill struct {

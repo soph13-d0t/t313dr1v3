@@ -23,10 +23,10 @@ import (
 )
 
 const (
-	DefaultRepo        = "tgdrive/teldrive"
+	DefaultRepo        = "soph13-d0t/t313dr1v3"
 	DefaultAPIBaseURL  = "https://api.github.com"
 	DefaultCacheTTL    = 30 * time.Minute
-	checksumsAssetName = "teldrive_checksums.txt"
+	checksumsAssetName = "t313dr1v3_checksums.txt"
 	maxArchiveBytes    = 512 << 20 // 512 MiB safety cap
 	maxBinaryBytes     = 512 << 20 // 512 MiB safety cap
 	maxChecksumsBytes  = 2 << 20   // 2 MiB safety cap
@@ -285,7 +285,7 @@ func (s *Service) Apply(ctx context.Context, opts ApplyOptions) (ApplyResult, er
 		return ApplyResult{}, err
 	}
 
-	archiveFile, err := os.CreateTemp("", "teldrive-update-archive-*")
+	archiveFile, err := os.CreateTemp("", "t313dr1v3-update-archive-*")
 	if err != nil {
 		return ApplyResult{}, fmt.Errorf("create temp archive file: %w", err)
 	}
@@ -306,7 +306,7 @@ func (s *Service) Apply(ctx context.Context, opts ApplyOptions) (ApplyResult, er
 	}
 
 	exeDir := filepath.Dir(exePath)
-	stagedFile, err := os.CreateTemp(exeDir, ".teldrive-update-*")
+	stagedFile, err := os.CreateTemp(exeDir, ".t313dr1v3-update-*")
 	if err != nil {
 		return ApplyResult{}, fmt.Errorf("stage updated binary in %s: %w", exeDir, err)
 	}
@@ -404,7 +404,7 @@ func (s *Service) fetchRelease(ctx context.Context, tag string) (*githubRelease,
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "teldrive/"+s.currentVersion)
+	req.Header.Set("User-Agent", "t313dr1v3/"+s.currentVersion)
 	if s.githubToken != "" {
 		req.Header.Set("Authorization", "Bearer "+s.githubToken)
 	}
@@ -440,7 +440,7 @@ func (s *Service) downloadBytes(ctx context.Context, rawURL string, limit int64)
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "teldrive/"+s.currentVersion)
+	req.Header.Set("User-Agent", "t313dr1v3/"+s.currentVersion)
 	if s.githubToken != "" {
 		req.Header.Set("Authorization", "Bearer "+s.githubToken)
 	}
@@ -467,7 +467,7 @@ func (s *Service) downloadToFile(ctx context.Context, rawURL string, dst *os.Fil
 	if err != nil {
 		return "", err
 	}
-	req.Header.Set("User-Agent", "teldrive/"+s.currentVersion)
+	req.Header.Set("User-Agent", "t313dr1v3/"+s.currentVersion)
 	if s.githubToken != "" {
 		req.Header.Set("Authorization", "Bearer "+s.githubToken)
 	}
@@ -507,14 +507,14 @@ func ExpectedAssetName(tag, goos, goarch string) string {
 	if goos == "windows" {
 		ext = ".zip"
 	}
-	return fmt.Sprintf("teldrive-%s-%s-%s%s", tag, goos, goarch, ext)
+	return fmt.Sprintf("t313dr1v3-%s-%s-%s%s", tag, goos, goarch, ext)
 }
 
 func expectedBinaryName(goos string) string {
 	if goos == "windows" {
-		return "teldrive.exe"
+		return "t313dr1v3.exe"
 	}
-	return "teldrive"
+	return "t313dr1v3"
 }
 
 func findPlatformAsset(assets []githubAsset, tag, goos, goarch string) (githubAsset, bool) {
@@ -707,7 +707,7 @@ func cmpInt(a, b int) int {
 }
 
 func isRunningInContainer() bool {
-	if strings.EqualFold(os.Getenv("TELDRIVE_CONTAINER"), "true") || os.Getenv("TELDRIVE_CONTAINER") == "1" {
+	if strings.EqualFold(os.Getenv("T313DR1V3_CONTAINER"), "true") || os.Getenv("T313DR1V3_CONTAINER") == "1" {
 		return true
 	}
 	for _, marker := range []string{"/.dockerenv", "/run/.containerenv"} {
@@ -719,7 +719,7 @@ func isRunningInContainer() bool {
 }
 
 func isDirWritable(dir string) bool {
-	f, err := os.CreateTemp(dir, ".teldrive-write-check-*")
+	f, err := os.CreateTemp(dir, ".t313dr1v3-write-check-*")
 	if err != nil {
 		return false
 	}

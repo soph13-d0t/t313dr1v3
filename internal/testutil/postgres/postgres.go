@@ -15,7 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
 )
 
 const testDatabaseEnv = "TEST_DATABASE_URL"
@@ -47,7 +47,7 @@ func New(t testing.TB) *Database {
 		t.Fatalf("connect to PostgreSQL admin database: %v", err)
 	}
 
-	databaseName := "teldrive_test_" + strings.ReplaceAll(uuid.NewString(), "-", "")
+	databaseName := "t313dr1v3_test_" + strings.ReplaceAll(uuid.NewString(), "-", "")
 	identifier := pgx.Identifier{databaseName}.Sanitize()
 	if _, err := admin.Exec(ctx, "CREATE DATABASE "+identifier); err != nil {
 		admin.Close(ctx)
@@ -67,7 +67,7 @@ func New(t testing.TB) *Database {
 
 	pool, err := database.Open(ctx, database.Config{
 		URL:             targetURL,
-		ApplicationName: "teldrive-integration-test",
+		ApplicationName: "t313dr1v3-integration-test",
 		MaxConnections:  8,
 		ConnectTimeout:  10 * time.Second,
 	})

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-image="${TELDRIVE_POSTGRES_IMAGE:-ghcr.io/tgdrive/postgres:18}"
-name="teldrive-test-${USER:-user}-$$"
-user="teldrive"
-password="teldrive"
-database="teldrive_test"
+image="${T313DR1V3_POSTGRES_IMAGE:-ghcr.io/tgdrive/postgres:18}"
+name="t313dr1v3-test-${USER:-user}-$$"
+user="t313dr1v3"
+password="t313dr1v3"
+database="t313dr1v3_test"
 
 if command -v podman >/dev/null 2>&1; then
   runtime=podman

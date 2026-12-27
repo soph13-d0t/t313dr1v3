@@ -18,11 +18,11 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/catalog"
-	"github.com/tgdrive/teldrive/v2/internal/channels"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/catalog"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/channels"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 var (
@@ -374,7 +374,7 @@ func splitCopyName(name string) (string, string) {
 }
 
 func copyDestinationLockID(userID int64, parentID *uuid.UUID) int64 {
-	input := []byte("teldrive/catalog-destination/")
+	input := []byte("t313dr1v3/catalog-destination/")
 	var user [8]byte
 	binary.BigEndian.PutUint64(user[:], uint64(userID))
 	input = append(input, user[:]...)
@@ -630,7 +630,7 @@ func pgUUIDs(ids []uuid.UUID) []pgtype.UUID {
 func purgeAdvisoryLockID(userID int64, fileID uuid.UUID) int64 {
 	var user [8]byte
 	binary.BigEndian.PutUint64(user[:], uint64(userID))
-	input := append([]byte("teldrive/purge/"), user[:]...)
+	input := append([]byte("t313dr1v3/purge/"), user[:]...)
 	input = append(input, fileID[:]...)
 	digest := sha256.Sum256(input)
 	return int64(binary.BigEndian.Uint64(digest[:8]))

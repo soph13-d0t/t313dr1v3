@@ -20,11 +20,11 @@ import (
 	"github.com/spf13/pflag"
 	stdmaps "maps"
 
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/size"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/size"
 )
 
-const defaultConfigPath = "$HOME/.teldrive/config.toml"
+const defaultConfigPath = "$HOME/.t313dr1v3/config.toml"
 
 var (
 	matchFirstCap = regexp.MustCompile("(.)([A-Z][a-z]+)")
@@ -52,7 +52,7 @@ func newLoader(lookup func(string) (string, bool), homeDir func() (string, error
 }
 
 // RegisterFlags exposes every configuration leaf as a kebab-case pflag. The
-// same path maps to a TOML/YAML key and TELDRIVE_ environment variable.
+// same path maps to a TOML/YAML key and T313DR1V3_ environment variable.
 func (l *Loader) RegisterFlags(flags *pflag.FlagSet) {
 	if flags == nil {
 		return
@@ -62,7 +62,7 @@ func (l *Loader) RegisterFlags(flags *pflag.FlagSet) {
 	l.registerStruct(flags, "", reflect.ValueOf(defaults), reflect.TypeFor[Config]())
 }
 
-// Load applies sources in the same precedence order as the original TelDrive:
+// Load applies sources in the same precedence order as the original t313dr1v3:
 // defaults < config file < environment variables < explicitly changed flags.
 func (l *Loader) Load(flags *pflag.FlagSet) (Config, error) {
 	cfg, err := l.load(flags)
@@ -152,7 +152,7 @@ func (l *Loader) load(flags *pflag.FlagSet) (Config, error) {
 // so explicit pflags retain highest precedence.
 func Load() (Config, error) {
 	loader := NewLoader()
-	flags := pflag.NewFlagSet("teldrive", pflag.ContinueOnError)
+	flags := pflag.NewFlagSet("t313dr1v3", pflag.ContinueOnError)
 	loader.RegisterFlags(flags)
 	return loader.Load(flags)
 }
@@ -162,7 +162,7 @@ func LoadFrom(lookup func(string) (string, bool)) (Config, error) {
 		return Config{}, fmt.Errorf("%w: environment lookup is nil", ErrInvalid)
 	}
 	loader := newLoader(lookup, func() (string, error) { return "", nil })
-	flags := pflag.NewFlagSet("teldrive", pflag.ContinueOnError)
+	flags := pflag.NewFlagSet("t313dr1v3", pflag.ContinueOnError)
 	loader.RegisterFlags(flags)
 	return loader.Load(flags)
 }
@@ -182,9 +182,9 @@ func (l *Loader) resolveConfigPath(flags *pflag.FlagSet) (string, error) {
 	candidates := []string{}
 	if home != "" {
 		candidates = append(candidates,
-			filepath.Join(home, ".teldrive", "config.toml"),
-			filepath.Join(home, ".teldrive", "config.yaml"),
-			filepath.Join(home, ".teldrive", "config.yml"),
+			filepath.Join(home, ".t313dr1v3", "config.toml"),
+			filepath.Join(home, ".t313dr1v3", "config.yaml"),
+			filepath.Join(home, ".t313dr1v3", "config.yml"),
 		)
 	}
 	candidates = append(candidates, "config.toml", "config.yaml", "config.yml")

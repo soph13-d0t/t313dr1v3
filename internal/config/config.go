@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/size"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/size"
 )
 
-const envPrefix = "TELDRIVE_"
+const envPrefix = "T313DR1V3_"
 
 var ErrInvalid = errors.New("invalid configuration")
 
@@ -64,7 +64,7 @@ type Telegram struct {
 	AutoChannelCreate    bool            `koanf:"auto-channel-create" default:"true" description:"Create storage channels automatically"`
 	BotRotationBackend   string          `koanf:"bot-rotation-backend" default:"memory" validate:"oneof=memory database" description:"Bot rotation backend: memory for single-instance speed or database for cluster-wide coordination"`
 	ChannelPartLimit     int64           `koanf:"channel-part-limit" default:"500000" validate:"gt=0" description:"Maximum parts stored in one Telegram channel"`
-	ChannelNamePrefix    string          `koanf:"channel-name-prefix" default:"teldrive" validate:"required" description:"Prefix for automatically created channels"`
+	ChannelNamePrefix    string          `koanf:"channel-name-prefix" default:"t313dr1v3" validate:"required" description:"Prefix for automatically created channels"`
 }
 
 type Encryption struct {
@@ -76,7 +76,7 @@ type Security struct {
 	SigningKey        string        `koanf:"signing-key" default:"" validate:"required,min=32" description:"JWT signing key"`
 	PublicFileContent bool          `koanf:"public-file-content" default:"false" description:"Allow unauthenticated GET/HEAD access to all file content URLs; anyone with a file ID can stream or download the file"`
 	DataKey           string        `koanf:"data-key" default:"" validate:"required" description:"Key used to encrypt stored Telegram credentials"`
-	Issuer            string        `koanf:"issuer" default:"teldrive-v2" validate:"required" description:"JWT issuer"`
+	Issuer            string        `koanf:"issuer" default:"t313dr1v3-v2" validate:"required" description:"JWT issuer"`
 	AllowedUsers      []string      `koanf:"allowed-users" default:"" description:"Allowed Telegram usernames; empty permits every user"`
 	AccessTokenTTL    time.Duration `koanf:"access-token-ttl" default:"15m" validate:"gt=0" description:"Access-token lifetime"`
 	RefreshTokenTTL   time.Duration `koanf:"refresh-token-ttl" default:"720h" validate:"gt=0" description:"Refresh-token lifetime"`
@@ -124,13 +124,13 @@ type Cache struct {
 }
 
 type ImageCache struct {
-	Directory string        `koanf:"directory" default:"~/.teldrive/cache/images" description:"Private disk cache for resized images; empty disables persistence. Use a separate directory per Teldrive process"`
+	Directory string        `koanf:"directory" default:"~/.t313dr1v3/cache/images" description:"Private disk cache for resized images; empty disables persistence. Use a separate directory per t313dr1v3 process"`
 	MaxSize   size.Size     `koanf:"max-size" default:"512MB" validate:"gt=0" description:"Maximum disk cache size for resized images"`
 	MaxAge    time.Duration `koanf:"max-age" default:"168h" validate:"gt=0" description:"Maximum age of a cached resized image"`
 }
 
 type DiskCache struct {
-	Directory      string        `koanf:"directory" default:"" description:"Private varc disk cache directory; empty disables caching; use a separate directory per Teldrive process"`
+	Directory      string        `koanf:"directory" default:"" description:"Private varc disk cache directory; empty disables caching; use a separate directory per t313dr1v3 process"`
 	MaxSize        size.Size     `koanf:"max-size" default:"10GB" validate:"gte=0" description:"Maximum cached bytes; zero means unlimited (not a hard disk quota)"`
 	MinFreeSpace   size.Size     `koanf:"min-free-space" default:"1GB" validate:"gte=0" description:"Minimum free disk space targeted by cache eviction; zero disables the target"`
 	MaxAge         time.Duration `koanf:"max-age" default:"24h" validate:"gte=0" description:"Evict unused cached files after this duration; zero disables age eviction"`
@@ -168,7 +168,7 @@ func Default() Config {
 
 func (c Config) Validate() error {
 	if strings.TrimSpace(c.Security.DataKey) == "" {
-		return fmt.Errorf("%w: security.data-key is required; set security.data-key or TELDRIVE_SECURITY_DATA_KEY before starting Teldrive", ErrInvalid)
+		return fmt.Errorf("%w: security.data-key is required; set security.data-key or T313DR1V3_SECURITY_DATA_KEY before starting t313dr1v3", ErrInvalid)
 	}
 	problems := validateTaggedFields(c)
 

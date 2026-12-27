@@ -1,5 +1,5 @@
 {
-  description = "Teldrive server binary";
+  description = "t313dr1v3 server binary";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -21,23 +21,23 @@
           buildDate = self.lastModifiedDate or "unknown";
 
           uiDist = pkgs.callPackage ./nix/ui.nix { inherit version; };
-          teldrive = pkgs.callPackage ./nix/package.nix {
+          t313dr1v3 = pkgs.callPackage ./nix/package.nix {
             inherit version commit buildDate uiDist;
           };
         in {
-          teldrive = teldrive;
-          teldrive-bin = pkgs.callPackage ./nix/package-bin.nix { };
-          default = teldrive;
+          t313dr1v3 = t313dr1v3;
+          t313dr1v3-bin = pkgs.callPackage ./nix/package-bin.nix { };
+          default = t313dr1v3;
         });
 
       overlays.default = final: prev: {
-        teldrive-bin = final.callPackage ./nix/package-bin.nix { };
-        teldrive-ui-dist = final.callPackage ./nix/ui.nix { inherit version; };
-        teldrive = final.callPackage ./nix/package.nix {
+        t313dr1v3-bin = final.callPackage ./nix/package-bin.nix { };
+        t313dr1v3-ui-dist = final.callPackage ./nix/ui.nix { inherit version; };
+        t313dr1v3 = final.callPackage ./nix/package.nix {
           inherit version;
           commit = "unknown";
           buildDate = "unknown";
-          uiDist = final.teldrive-ui-dist;
+          uiDist = final.t313dr1v3-ui-dist;
         };
       };
 
@@ -65,7 +65,7 @@
             PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
             shellHook = ''
-              echo "teldrive dev shell: $(go version | cut -d' ' -f3), bun $(bun --version), sqlc $(sqlc version 2>/dev/null | head -n1)"
+              echo "t313dr1v3 dev shell: $(go version | cut -d' ' -f3), bun $(bun --version), sqlc $(sqlc version 2>/dev/null | head -n1)"
               echo "run 'just --list' for workflows (try: just install-tools)"
             '';
           };

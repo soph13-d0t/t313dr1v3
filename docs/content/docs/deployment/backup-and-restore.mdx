@@ -3,7 +3,7 @@ title: Backup & restore
 description: Back up PostgreSQL with pg_dumpall and restic over any rclone remote, and verify full disaster recovery.
 ---
 
-A complete recovery set requires **both** a PostgreSQL backup and the Teldrive keys needed to decrypt stored sessions and files:
+A complete recovery set requires **both** a PostgreSQL backup and the t313dr1v3 keys needed to decrypt stored sessions and files:
 
 - PostgreSQL dump (`pg_dumpall`)
 - `security.data-key` and `security.signing-key`
@@ -23,30 +23,30 @@ Piping `pg_dumpall` (which includes databases, roles, and grants) into `restic` 
 ### Configure root-only credentials and initialize restic
 
 ```bash
-sudo install -d -m 0700 /etc/teldrive-backup
-sudo rclone config --config /etc/teldrive-backup/rclone.conf
-sudo chmod 0600 /etc/teldrive-backup/rclone.conf
+sudo install -d -m 0700 /etc/t313dr1v3-backup
+sudo rclone config --config /etc/t313dr1v3-backup/rclone.conf
+sudo chmod 0600 /etc/t313dr1v3-backup/rclone.conf
 
-openssl rand -base64 32 | sudo tee /etc/teldrive-backup/restic-password >/dev/null
-sudo chmod 0600 /etc/teldrive-backup/restic-password
+openssl rand -base64 32 | sudo tee /etc/t313dr1v3-backup/restic-password >/dev/null
+sudo chmod 0600 /etc/t313dr1v3-backup/restic-password
 ```
 
-Create `/etc/teldrive-backup/backup.env` (`chmod 0600`):
+Create `/etc/t313dr1v3-backup/backup.env` (`chmod 0600`):
 
 ```ini
-RESTIC_REPOSITORY=rclone:backup:teldrive/postgres
-RESTIC_PASSWORD_FILE=/etc/teldrive-backup/restic-password
-RCLONE_CONFIG=/etc/teldrive-backup/rclone.conf
-RESTIC_CACHE_DIR=/var/cache/teldrive-backup
+RESTIC_REPOSITORY=rclone:backup:t313dr1v3/postgres
+RESTIC_PASSWORD_FILE=/etc/t313dr1v3-backup/restic-password
+RCLONE_CONFIG=/etc/t313dr1v3-backup/rclone.conf
+RESTIC_CACHE_DIR=/var/cache/t313dr1v3-backup
 ```
 
 Initialize the repository:
 
 ```bash
 sudo env \
-  RESTIC_REPOSITORY='rclone:backup:teldrive/postgres' \
-  RESTIC_PASSWORD_FILE=/etc/teldrive-backup/restic-password \
-  RCLONE_CONFIG=/etc/teldrive-backup/rclone.conf \
+  RESTIC_REPOSITORY='rclone:backup:t313dr1v3/postgres' \
+  RESTIC_PASSWORD_FILE=/etc/t313dr1v3-backup/restic-password \
+  RCLONE_CONFIG=/etc/t313dr1v3-backup/rclone.conf \
   restic init
 ```
 </Step>
@@ -54,23 +54,23 @@ sudo env \
 <Step>
 ### Create the systemd service and daily timer
 
-`/etc/systemd/system/teldrive-backup.service` (adjust `/opt/teldrive/compose.yaml` or swap `docker compose` for `podman compose` / host `pg_dumpall` with `PGPASSFILE`):
+`/etc/systemd/system/t313dr1v3-backup.service` (adjust `/opt/t313dr1v3/compose.yaml` or swap `docker compose` for `podman compose` / host `pg_dumpall` with `PGPASSFILE`):
 
 ```ini
 [Unit]
-Description=Back up Teldrive PostgreSQL
+Description=Back up t313dr1v3 PostgreSQL
 Wants=network-online.target
 After=network-online.target docker.service
 
 [Service]
 Type=oneshot
-EnvironmentFile=/etc/teldrive-backup/backup.env
-CacheDirectory=teldrive-backup
+EnvironmentFile=/etc/t313dr1v3-backup/backup.env
+CacheDirectory=t313dr1v3-backup
 CacheDirectoryMode=0700
 UMask=0077
 
-ExecStart=/usr/bin/restic backup --stdin-from-command --stdin-filename teldrive-postgres.sql --tag teldrive-postgres -- /usr/bin/docker compose -f /opt/teldrive/compose.yaml exec -T postgres pg_dumpall -U teldrive --clean --if-exists
-ExecStart=/usr/bin/restic forget --tag teldrive-postgres --keep-daily 7 --keep-weekly 5 --keep-monthly 12 --keep-yearly 3 --prune
+ExecStart=/usr/bin/restic backup --stdin-from-command --stdin-filename t313dr1v3-postgres.sql --tag t313dr1v3-postgres -- /usr/bin/docker compose -f /opt/t313dr1v3/compose.yaml exec -T postgres pg_dumpall -U t313dr1v3 --clean --if-exists
+ExecStart=/usr/bin/restic forget --tag t313dr1v3-postgres --keep-daily 7 --keep-weekly 5 --keep-monthly 12 --keep-yearly 3 --prune
 
 PrivateTmp=true
 ProtectSystem=strict
@@ -85,11 +85,11 @@ LockPersonality=true
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 ```
 
-`/etc/systemd/system/teldrive-backup.timer`:
+`/etc/systemd/system/t313dr1v3-backup.timer`:
 
 ```ini
 [Unit]
-Description=Run Teldrive PostgreSQL backup daily
+Description=Run t313dr1v3 PostgreSQL backup daily
 
 [Timer]
 OnCalendar=*-*-* 03:15:00
@@ -104,9 +104,9 @@ Enable and run a test backup:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now teldrive-backup.timer
-sudo systemctl start teldrive-backup.service
-sudo journalctl -u teldrive-backup.service
+sudo systemctl enable --now t313dr1v3-backup.timer
+sudo systemctl start t313dr1v3-backup.service
+sudo journalctl -u t313dr1v3-backup.service
 ```
 </Step>
 
@@ -115,8 +115,8 @@ sudo journalctl -u teldrive-backup.service
 
 ```bash
 sudo -i
-set -a && . /etc/teldrive-backup/backup.env && set +a
-restic snapshots --tag teldrive-postgres
+set -a && . /etc/t313dr1v3-backup/backup.env && set +a
+restic snapshots --tag t313dr1v3-postgres
 restic check
 exit
 ```
@@ -125,39 +125,39 @@ exit
 
 ## Restore
 
-<Callout type="warn" title="Stop Teldrive first">
+<Callout type="warn" title="Stop t313dr1v3 first">
   The dump includes `--clean` statements that drop and recreate database objects. Never test a restore against a live production database.
 </Callout>
 
-1. Stop Teldrive:
+1. Stop t313dr1v3:
 
 ```bash
-docker compose -f /opt/teldrive/compose.yaml stop teldrive
+docker compose -f /opt/t313dr1v3/compose.yaml stop t313dr1v3
 ```
 
-2. In a root shell with `/etc/teldrive-backup/backup.env` sourced, dump the snapshot to a private directory:
+2. In a root shell with `/etc/t313dr1v3-backup/backup.env` sourced, dump the snapshot to a private directory:
 
 ```bash
-install -d -m 0700 /root/teldrive-restore
-cd /root/teldrive-restore
+install -d -m 0700 /root/t313dr1v3-restore
+cd /root/t313dr1v3-restore
 umask 077
-restic dump --tag teldrive-postgres latest teldrive-postgres.sql > teldrive-postgres.sql
+restic dump --tag t313dr1v3-postgres latest t313dr1v3-postgres.sql > t313dr1v3-postgres.sql
 ```
 
 3. Restore plain SQL with `psql` (not `pg_restore`):
 
 ```bash
-docker compose -f /opt/teldrive/compose.yaml exec -T postgres \
-  psql -X -U teldrive -d postgres < teldrive-postgres.sql
+docker compose -f /opt/t313dr1v3/compose.yaml exec -T postgres \
+  psql -X -U t313dr1v3 -d postgres < t313dr1v3-postgres.sql
 ```
 
 4. Ensure the original `security.data-key`, `security.signing-key`, and `encryption.keys` are in place, validate, and restart:
 
 ```bash
-docker compose -f /opt/teldrive/compose.yaml run --rm teldrive check
-docker compose -f /opt/teldrive/compose.yaml up -d teldrive
+docker compose -f /opt/t313dr1v3/compose.yaml run --rm t313dr1v3 check
+docker compose -f /opt/t313dr1v3/compose.yaml up -d t313dr1v3
 ```
 
-5. Delete `/root/teldrive-restore/teldrive-postgres.sql` once login, uploads, downloads, shares, and encrypted files are verified.
+5. Delete `/root/t313dr1v3-restore/t313dr1v3-postgres.sql` once login, uploads, downloads, shares, and encrypted files are verified.
 
 For point-in-time recovery (PITR), layer PostgreSQL WAL archiving alongside logical `pg_dumpall` backups.

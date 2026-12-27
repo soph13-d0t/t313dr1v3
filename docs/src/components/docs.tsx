@@ -40,10 +40,10 @@ export function Docs({
     >
       <DocsLayout
         tree={resolvedTree}
-        githubUrl="https://github.com/tgdrive/teldrive"
+        githubUrl="https://github.com/soph13-d0t/t313dr1v3"
         themeSwitch={{ enabled: true }}
         nav={{
-          title: 'Teldrive',
+          title: 't313dr1v3',
           url: import.meta.env.BASE_URL,
         }}
         sidebar={{

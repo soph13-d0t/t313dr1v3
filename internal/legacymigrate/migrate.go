@@ -12,9 +12,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
 )
 
 type Config struct {
@@ -67,7 +67,7 @@ func MigrateIfNeeded(ctx context.Context, cfg database.Config, dataKey string, v
 		return Report{}, false, nil
 	}
 	if strings.TrimSpace(dataKey) == "" {
-		return Report{}, false, errors.New("legacy database detected but security.data-key is empty; set security.data-key or TELDRIVE_SECURITY_DATA_KEY before starting Teldrive")
+		return Report{}, false, errors.New("legacy database detected but security.data-key is empty; set security.data-key or T313DR1V3_SECURITY_DATA_KEY before starting t313dr1v3")
 	}
 	if cfg.Schema != "" && cfg.Schema != database.DefaultSchema {
 		return Report{}, false, fmt.Errorf("legacy database migration requires database.schema=%q", database.DefaultSchema)
@@ -181,10 +181,10 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	}
 	defer sourceTx.Rollback(ctx)
 	if _, err := sourceTx.Exec(ctx, `LOCK TABLE
-teldrive.users,
-teldrive.channels,
-teldrive.bots,
-teldrive.files,
+t313dr1v3.users,
+t313dr1v3.channels,
+t313dr1v3.bots,
+t313dr1v3.files,
 public.goose_db_version
 IN ACCESS EXCLUSIVE MODE`); err != nil {
 		return Report{}, fmt.Errorf("lock legacy database: %w", err)
@@ -303,7 +303,7 @@ func verifyLegacy(ctx context.Context, conn *pgx.Conn) error {
 		return fmt.Errorf("inspect legacy migration table: %w", err)
 	}
 	if !legacy {
-		return errors.New("source is not a legacy TelDrive production database")
+		return errors.New("source is not a legacy t313dr1v3 production database")
 	}
 	return nil
 }
@@ -316,7 +316,7 @@ func legacyTimestamps(ctx context.Context, source legacyReader, table string) (s
 	if err := source.QueryRow(ctx, `SELECT
 EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass($1) AND attname = 'created_at' AND attnum > 0 AND NOT attisdropped),
 EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass($1) AND attname = 'updated_at' AND attnum > 0 AND NOT attisdropped)`,
-		"teldrive."+table).Scan(&hasCreated, &hasUpdated); err != nil {
+		"t313dr1v3."+table).Scan(&hasCreated, &hasUpdated); err != nil {
 		return "", "", fmt.Errorf("inspect legacy %s timestamp columns: %w", table, err)
 	}
 	created, updated := "NULL::timestamptz", "NULL::timestamptz"
@@ -333,8 +333,8 @@ EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass($1) AND attname 
 func inspect(ctx context.Context, source legacyReader) (Report, []legacyFile, error) {
 	var report Report
 	if err := source.QueryRow(ctx, `SELECT
-(SELECT count(*) FROM teldrive.users),
-(SELECT count(*) FROM teldrive.channels)`).Scan(&report.Users, &report.Channels); err != nil {
+(SELECT count(*) FROM t313dr1v3.users),
+(SELECT count(*) FROM t313dr1v3.channels)`).Scan(&report.Users, &report.Channels); err != nil {
 		return Report{}, nil, fmt.Errorf("count legacy rows: %w", err)
 	}
 	legacyBots, err := readLegacyBots(ctx, source)
@@ -352,7 +352,7 @@ func inspect(ctx context.Context, source legacyReader) (Report, []legacyFile, er
 	var hasHash bool
 	if err := source.QueryRow(ctx, `SELECT EXISTS (
 SELECT 1 FROM pg_attribute
-WHERE attrelid = 'teldrive.files'::regclass AND attname = 'hash'
+WHERE attrelid = 't313dr1v3.files'::regclass AND attname = 'hash'
   AND attnum > 0 AND NOT attisdropped
 )`).Scan(&hasHash); err != nil {
 		return Report{}, nil, fmt.Errorf("inspect legacy file hash column: %w", err)
@@ -369,7 +369,7 @@ WHERE attrelid = 'teldrive.files'::regclass AND attname = 'hash'
 SELECT id, name, type, mime_type, size, user_id, parent_id, status,
        channel_id, COALESCE(parts, '[]'::jsonb), COALESCE(encrypted, false),
         %s, %s AS created_at, %s AS updated_at
-FROM teldrive.files
+FROM t313dr1v3.files
 ORDER BY created_at, id`, hashColumn, created, updated))
 	if err != nil {
 		return Report{}, nil, fmt.Errorf("read legacy files: %w", err)
@@ -536,7 +536,7 @@ func migrateUsers(ctx context.Context, source legacyReader, tx pgx.Tx, schema st
 	rows, err := source.Query(ctx, fmt.Sprintf(`
 SELECT user_id, name, user_name, is_premium, %s, %s,
        CASE WHEN row_number() OVER (ORDER BY %s ASC, user_id ASC) = 1 THEN 'owner' ELSE 'user' END
-FROM teldrive.users
+FROM t313dr1v3.users
 ORDER BY user_id`, created, updated, created))
 	if err != nil {
 		return fmt.Errorf("read users: %w", err)
@@ -567,7 +567,7 @@ func migrateChannels(ctx context.Context, source legacyReader, tx pgx.Tx, schema
 	if err != nil {
 		return err
 	}
-	rows, err := source.Query(ctx, fmt.Sprintf(`SELECT channel_id,user_id,channel_name,COALESCE(selected,false),%s FROM teldrive.channels ORDER BY user_id,channel_id`, created))
+	rows, err := source.Query(ctx, fmt.Sprintf(`SELECT channel_id,user_id,channel_name,COALESCE(selected,false),%s FROM t313dr1v3.channels ORDER BY user_id,channel_id`, created))
 	if err != nil {
 		return fmt.Errorf("read channels: %w", err)
 	}
@@ -592,7 +592,7 @@ func migrateChannels(ctx context.Context, source legacyReader, tx pgx.Tx, schema
 }
 
 func readLegacyBots(ctx context.Context, source legacyReader) ([]legacyBot, error) {
-	rows, err := source.Query(ctx, `SELECT user_id,token,bot_id FROM teldrive.bots ORDER BY user_id,bot_id,token`)
+	rows, err := source.Query(ctx, `SELECT user_id,token,bot_id FROM t313dr1v3.bots ORDER BY user_id,bot_id,token`)
 	if err != nil {
 		return nil, fmt.Errorf("read bots: %w", err)
 	}

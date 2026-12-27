@@ -292,7 +292,7 @@ func (s *Server) handleAbortUploadRequest(args [1]string, argsEscaped bool, w ht
 
 // handleApplySystemUpdateRequest handles applySystemUpdate operation.
 //
-// Download, verify, and apply a TelDrive release update, then restart the server process.
+// Download, verify, and apply a t313dr1v3 release update, then restart the server process.
 //
 // POST /v1/system/update
 func (s *Server) handleApplySystemUpdateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -5663,9 +5663,9 @@ func (s *Server) handleDownloadPublicShareRequest(args [2]string, argsEscaped bo
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "Range",
 					In:   "header",
@@ -5767,9 +5767,9 @@ func (s *Server) handleDownloadPublicShareFileRequest(args [3]string, argsEscape
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "Range",
 					In:   "header",
@@ -5875,9 +5875,9 @@ func (s *Server) handleDownloadPublicShareFileLegacyRequest(args [2]string, args
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "Range",
 					In:   "header",
@@ -5979,9 +5979,9 @@ func (s *Server) handleDownloadPublicShareLegacyRequest(args [1]string, argsEsca
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "Range",
 					In:   "header",
@@ -7696,7 +7696,7 @@ func (s *Server) handleGetStorageStatsRequest(args [0]string, argsEscaped bool, 
 
 // handleGetSystemUpdateRequest handles getSystemUpdate operation.
 //
-// Check whether a newer TelDrive release is available and whether in-place self-update is supported.
+// Check whether a newer t313dr1v3 release is available and whether in-place self-update is supported.
 //
 // GET /v1/system/update
 func (s *Server) handleGetSystemUpdateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -8737,9 +8737,9 @@ func (s *Server) handleHeadPublicShareRequest(args [2]string, argsEscaped bool, 
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "token",
 					In:   "path",
@@ -8835,9 +8835,9 @@ func (s *Server) handleHeadPublicShareFileRequest(args [3]string, argsEscaped bo
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "token",
 					In:   "path",
@@ -8937,9 +8937,9 @@ func (s *Server) handleHeadPublicShareFileLegacyRequest(args [2]string, argsEsca
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "token",
 					In:   "path",
@@ -9035,9 +9035,9 @@ func (s *Server) handleHeadPublicShareLegacyRequest(args [1]string, argsEscaped 
 					In:   "header",
 				}: params.XSharePassword,
 				{
-					Name: "teldrive_share_download",
+					Name: "t313dr1v3_share_download",
 					In:   "cookie",
-				}: params.TeldriveShareDownload,
+				}: params.T313dr1v3ShareDownload,
 				{
 					Name: "token",
 					In:   "path",
@@ -11023,7 +11023,7 @@ func (s *Server) handleListPublicShareFilesRequest(args [1]string, argsEscaped b
 
 // handleListSessionsRequest handles listSessions operation.
 //
-// List all TelDrive sessions for the authenticated Telegram account.
+// List all t313dr1v3 sessions for the authenticated Telegram account.
 //
 // GET /v1/sessions
 func (s *Server) handleListSessionsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -13808,9 +13808,9 @@ func (s *Server) handleRefreshCookieSessionRequest(args [0]string, argsEscaped b
 			RawBody:          rawBody,
 			Params: middleware.Parameters{
 				{
-					Name: "teldrive_refresh",
+					Name: "t313dr1v3_refresh",
 					In:   "cookie",
-				}: params.TeldriveRefresh,
+				}: params.T313dr1v3Refresh,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -15411,7 +15411,7 @@ func (s *Server) handleRevokeFileAccessGrantRequest(args [1]string, argsEscaped 
 
 // handleRevokeSessionRequest handles revokeSession operation.
 //
-// Revoke one TelDrive session. Revoking the current session invalidates its bearer token immediately.
+// Revoke one t313dr1v3 session. Revoking the current session invalidates its bearer token immediately.
 //
 // DELETE /v1/sessions/{sessionId}
 func (s *Server) handleRevokeSessionRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

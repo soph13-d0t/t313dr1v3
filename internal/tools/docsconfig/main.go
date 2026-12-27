@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/config"
-	"github.com/tgdrive/teldrive/v2/internal/size"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/size"
 )
 
 type row struct {
@@ -29,9 +29,9 @@ func main() {
 	slices.SortFunc(rows, func(a, b row) int { return strings.Compare(a.configKey, b.configKey) })
 
 	var b strings.Builder
-	b.WriteString("---\ntitle: \"CLI, environment & config reference\"\ndescription: Complete generated mapping of Teldrive config keys to command-line flags and TELDRIVE_ environment variables.\n---\n\n")
+	b.WriteString("---\ntitle: \"CLI, environment & config reference\"\ndescription: Complete generated mapping of t313dr1v3 config keys to command-line flags and T313DR1V3_ environment variables.\n---\n\n")
 	b.WriteString("Generated from the server configuration structs. Precedence: **defaults < config file < environment < explicit CLI flags**.\n\n")
-	b.WriteString("Name mapping example: `http.address` → `TELDRIVE_HTTP_ADDRESS` → `--http-address`. Slices use comma-separated values; encryption maps use `version:key` entries.\n\n")
+	b.WriteString("Name mapping example: `http.address` → `T313DR1V3_HTTP_ADDRESS` → `--http-address`. Slices use comma-separated values; encryption maps use `version:key` entries.\n\n")
 	b.WriteString("Defaults are runtime values, not production recommendations.\n\n")
 
 	current := ""
@@ -76,7 +76,7 @@ func collect(v reflect.Value, t reflect.Type, path, section string) []row {
 			section:     childSection,
 			configKey:   childPath,
 			flag:        "--" + strings.ReplaceAll(childPath, ".", "-"),
-			env:         "TELDRIVE_" + strings.ToUpper(strings.NewReplacer(".", "_", "-", "_").Replace(childPath)),
+			env:         "T313DR1V3_" + strings.ToUpper(strings.NewReplacer(".", "_", "-", "_").Replace(childPath)),
 			defaultVal:  formatValue(fv),
 			description: f.Tag.Get("description"),
 		})

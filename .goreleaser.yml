@@ -1,5 +1,5 @@
 version: 2
-project_name: teldrive
+project_name: t313dr1v3
 
 before:
   hooks:
@@ -7,9 +7,9 @@ before:
     - "env VERSION={{ .Version }} bun run --cwd ui build"
 
 builds:
-  - id: teldrive
-    main: ./cmd/teldrive
-    binary: teldrive
+  - id: t313dr1v3
+    main: ./cmd/t313dr1v3
+    binary: t313dr1v3
     env:
       - CGO_ENABLED=0
     flags:
@@ -44,11 +44,11 @@ archives:
       - README*.md
 
 dockers_v2:
-  - id: teldrive
+  - id: t313dr1v3
     ids:
-      - teldrive
+      - t313dr1v3
     images:
-      - "ghcr.io/tgdrive/{{ .ProjectName }}"
+      - "ghcr.io/soph13-d0t/{{ .ProjectName }}"
     tags:
       - "{{ .Tag }}"
       - "{{ .Major }}"

@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const notificationChannel = "teldrive_events"
+const notificationChannel = "t313dr1v3_events"
 
 type listenerConfig struct {
 	ConnectTimeout time.Duration

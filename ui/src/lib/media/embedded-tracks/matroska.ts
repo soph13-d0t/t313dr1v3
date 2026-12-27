@@ -126,7 +126,7 @@ export type RangeReaderOptions = {
 };
 
 /**
- * Servers that fetch from remote storage (Teldrive reads from Telegram) take over a second to
+ * Servers that fetch from remote storage (t313dr1v3 reads from Telegram) take over a second to
  * answer the first byte, so the size of a request decides the speed: measured on such a server,
  * 512 KiB requests came in at 0.3 MB/s, 4 MiB at 2 MB/s and 16 MiB at 3.3 MB/s. Subtitles share
  * their clusters with the video and have no index, so reading a stretch of them means reading

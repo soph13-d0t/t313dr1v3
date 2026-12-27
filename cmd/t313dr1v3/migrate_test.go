@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
 )
 
 func TestMigrationCommandsAreRegistered(t *testing.T) {
@@ -21,8 +21,8 @@ func TestMigrationCommandsAreRegistered(t *testing.T) {
 
 func TestMigrationCommandUsesDatabaseConfigWithoutServerSecrets(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	t.Setenv("TELDRIVE_SECURITY_SIGNING_KEY", "")
-	t.Setenv("TELDRIVE_SECURITY_DATA_KEY", "")
+	t.Setenv("T313DR1V3_SECURITY_SIGNING_KEY", "")
+	t.Setenv("T313DR1V3_SECURITY_DATA_KEY", "")
 	for _, direction := range []string{"up", "down"} {
 		t.Run(direction, func(t *testing.T) {
 			called := false

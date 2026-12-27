@@ -17,10 +17,10 @@ import (
 	"github.com/gotd/td/tgerr"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 // Bots run through runBotFunc. A bot listed in failures fails before the

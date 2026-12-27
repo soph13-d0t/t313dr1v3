@@ -10,10 +10,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
-const FolderSizeRollupKind = "teldrive_rollup_folder_sizes"
+const FolderSizeRollupKind = "t313dr1v3_rollup_folder_sizes"
 
 var ErrFolderSizeRollupNotConfigured = errors.New("folder size rollup worker is not configured")
 

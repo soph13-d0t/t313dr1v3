@@ -349,7 +349,7 @@ CREATE TABLE /* TEMPLATE: schema */audit_events (
 CREATE INDEX audit_events_user_created_idx
     ON /* TEMPLATE: schema */audit_events (user_id, created_at DESC, id);
 
--- RiverPro owns and migrates its own tables. TelDrive does not duplicate them here.
+-- RiverPro owns and migrates its own tables. t313dr1v3 does not duplicate them here.
 
 -- +goose Down
 

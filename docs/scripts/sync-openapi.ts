@@ -1,7 +1,7 @@
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-const source = resolve(import.meta.dir, '../../openapi/teldrive.openapi.yaml');
+const source = resolve(import.meta.dir, '../../openapi/t313dr1v3.openapi.yaml');
 const yamlDest = resolve(import.meta.dir, '../public/openapi.yaml');
 const jsonDest = resolve(import.meta.dir, '../public/openapi.json');
 

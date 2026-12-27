@@ -15,12 +15,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/gotd/td/tgerr"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/shares"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	"github.com/tgdrive/teldrive/v2/internal/transfer"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/shares"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/transfer"
 )
 
 // RawHandler implements ogen raw response operations. The generated router owns
@@ -60,7 +60,7 @@ func (h *RawHandler) DownloadPublicShare(ctx context.Context, params gen.Downloa
 	if h.handler == nil || h.handler.Shares == nil || h.handler.Downloader == nil {
 		return mapServiceError(ErrOperationUnavailable)
 	}
-	input := shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or("")}
+	input := shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or("")}
 	resolved, err := h.handler.Shares.ResolveContent(ctx, input)
 	if err != nil {
 		return mapServiceError(err)
@@ -90,8 +90,8 @@ func (h *RawHandler) DownloadPublicShare(ctx context.Context, params gen.Downloa
 func (h *RawHandler) DownloadPublicShareLegacy(ctx context.Context, params gen.DownloadPublicShareLegacyParams, w http.ResponseWriter) error {
 	return h.DownloadPublicShare(ctx, gen.DownloadPublicShareParams{
 		XSharePassword: params.XSharePassword, Range: params.Range, IfNoneMatch: params.IfNoneMatch,
-		TeldriveShareDownload: params.TeldriveShareDownload,
-		Download:              params.Download, D: params.D, Token: params.Token,
+		T313dr1v3ShareDownload: params.T313dr1v3ShareDownload,
+		Download:               params.Download, D: params.D, Token: params.Token,
 	}, w)
 }
 
@@ -100,7 +100,7 @@ func (h *RawHandler) DownloadPublicShareFile(ctx context.Context, params gen.Dow
 		return mapServiceError(ErrOperationUnavailable)
 	}
 	fileID := googleUUID(params.FileId)
-	input := shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or(""), FileID: &fileID}
+	input := shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or(""), FileID: &fileID}
 	resolved, err := h.handler.Shares.ResolveContent(ctx, input)
 	if err != nil {
 		return mapServiceError(err)
@@ -125,8 +125,8 @@ func (h *RawHandler) DownloadPublicShareFile(ctx context.Context, params gen.Dow
 func (h *RawHandler) DownloadPublicShareFileLegacy(ctx context.Context, params gen.DownloadPublicShareFileLegacyParams, w http.ResponseWriter) error {
 	return h.DownloadPublicShareFile(ctx, gen.DownloadPublicShareFileParams{
 		XSharePassword: params.XSharePassword, Range: params.Range, IfNoneMatch: params.IfNoneMatch,
-		TeldriveShareDownload: params.TeldriveShareDownload,
-		Download:              params.Download, D: params.D, Token: params.Token, FileId: params.FileId,
+		T313dr1v3ShareDownload: params.T313dr1v3ShareDownload,
+		Download:               params.Download, D: params.D, Token: params.Token, FileId: params.FileId,
 	}, w)
 }
 

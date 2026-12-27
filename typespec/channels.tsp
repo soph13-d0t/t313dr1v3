@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 enum ChannelHealth {
   unknownState: "unknown",
@@ -69,7 +69,7 @@ model BotBulkProvisionResponse {
 
 @tag("Channels")
 @route("/v1/channels")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Channels {
   @get
   @operationId("listChannels")

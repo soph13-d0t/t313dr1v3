@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 model HealthStatus {
   status: "ok" | "degraded";
@@ -61,9 +61,9 @@ model SystemUpdateResult {
 
 @tag("System")
 @route("/v1/system")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace SystemUpdates {
-  /** Check whether a newer TelDrive release is available and whether in-place self-update is supported. */
+  /** Check whether a newer t313dr1v3 release is available and whether in-place self-update is supported. */
   @get
   @route("/update")
   @operationId("getSystemUpdate")
@@ -74,7 +74,7 @@ namespace SystemUpdates {
     | ErrorResponse<502>
     | ErrorResponse<503>;
 
-  /** Download, verify, and apply a TelDrive release update, then restart the server process. */
+  /** Download, verify, and apply a t313dr1v3 release update, then restart the server process. */
   @post
   @route("/update")
   @operationId("applySystemUpdate")

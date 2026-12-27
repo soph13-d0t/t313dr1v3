@@ -51,7 +51,7 @@ BEGIN
     ) USING NEW.user_id, NEW.id;
 
     PERFORM pg_notify(
-        'teldrive_events',
+        't313dr1v3_events',
         json_build_object('user_id', NEW.user_id)::text
     );
     RETURN NEW;

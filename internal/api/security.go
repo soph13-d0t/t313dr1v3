@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/principal"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/principal"
 )
 
 var (
@@ -58,7 +58,7 @@ func isFileContentOperation(operation gen.OperationName) bool {
 // A private request context marker prevents clients from forging the internal bypass credential.
 type publicFileContentContextKey struct{}
 
-const publicFileContentToken = "teldrive-internal-public-file-content"
+const publicFileContentToken = "t313dr1v3-internal-public-file-content"
 
 func isPublicFileContent(ctx context.Context) bool {
 	allowed, _ := ctx.Value(publicFileContentContextKey{}).(bool)

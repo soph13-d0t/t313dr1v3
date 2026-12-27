@@ -35,7 +35,7 @@ function generateSecrets(): Secrets {
 
 function buildCompose(secrets: Secrets, encryptionEnabled: boolean) {
   const encryption = encryptionEnabled
-    ? `\n      TELDRIVE_ENCRYPTION_ACTIVE_KEY_VERSION: "1"\n      TELDRIVE_ENCRYPTION_KEYS: "1:${secrets.encryptionKey}"`
+    ? `\n      T313DR1V3_ENCRYPTION_ACTIVE_KEY_VERSION: "1"\n      T313DR1V3_ENCRYPTION_KEYS: "1:${secrets.encryptionKey}"`
     : '';
 
   return `services:
@@ -43,19 +43,19 @@ function buildCompose(secrets: Secrets, encryptionEnabled: boolean) {
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: teldrive
-      POSTGRES_USER: teldrive
+      POSTGRES_DB: t313dr1v3
+      POSTGRES_USER: t313dr1v3
       POSTGRES_PASSWORD: ${secrets.databasePassword}
     volumes:
       - ./postgres-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U teldrive -d teldrive"]
+      test: ["CMD-SHELL", "pg_isready -U t313dr1v3 -d t313dr1v3"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  teldrive:
-    image: ghcr.io/tgdrive/teldrive:2
+  t313dr1v3:
+    image: ghcr.io/soph13-d0t/t313dr1v3:2
     restart: unless-stopped
     depends_on:
       postgres:
@@ -63,23 +63,23 @@ function buildCompose(secrets: Secrets, encryptionEnabled: boolean) {
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      TELDRIVE_HTTP_ADDRESS: "0.0.0.0:8080"
-      TELDRIVE_DATABASE_URL: "postgres://teldrive:${secrets.databasePassword}@postgres:5432/teldrive?sslmode=disable"
-      TELDRIVE_SECURITY_SIGNING_KEY: "${secrets.signingKey}"
-      TELDRIVE_SECURITY_DATA_KEY: "${secrets.dataKey}"${encryption}
+      T313DR1V3_HTTP_ADDRESS: "0.0.0.0:8080"
+      T313DR1V3_DATABASE_URL: "postgres://t313dr1v3:${secrets.databasePassword}@postgres:5432/t313dr1v3?sslmode=disable"
+      T313DR1V3_SECURITY_SIGNING_KEY: "${secrets.signingKey}"
+      T313DR1V3_SECURITY_DATA_KEY: "${secrets.dataKey}"${encryption}
 `;
 }
 
 function buildEnv(secrets: Secrets, encryptionEnabled: boolean) {
   const encryption = encryptionEnabled
-    ? `\nTELDRIVE_ENCRYPTION_ACTIVE_KEY_VERSION=1\nTELDRIVE_ENCRYPTION_KEYS=1:${secrets.encryptionKey}`
+    ? `\nT313DR1V3_ENCRYPTION_ACTIVE_KEY_VERSION=1\nT313DR1V3_ENCRYPTION_KEYS=1:${secrets.encryptionKey}`
     : '';
 
   return `POSTGRES_PASSWORD=${secrets.databasePassword}
-TELDRIVE_HTTP_ADDRESS=0.0.0.0:8080
-TELDRIVE_DATABASE_URL=postgres://teldrive:${secrets.databasePassword}@postgres:5432/teldrive?sslmode=disable
-TELDRIVE_SECURITY_SIGNING_KEY=${secrets.signingKey}
-TELDRIVE_SECURITY_DATA_KEY=${secrets.dataKey}${encryption}
+T313DR1V3_HTTP_ADDRESS=0.0.0.0:8080
+T313DR1V3_DATABASE_URL=postgres://t313dr1v3:${secrets.databasePassword}@postgres:5432/t313dr1v3?sslmode=disable
+T313DR1V3_SECURITY_SIGNING_KEY=${secrets.signingKey}
+T313DR1V3_SECURITY_DATA_KEY=${secrets.dataKey}${encryption}
 `;
 }
 
@@ -92,7 +92,7 @@ function buildYaml(secrets: Secrets, encryptionEnabled: boolean) {
   address: 0.0.0.0:8080
 
 database:
-  url: "postgres://teldrive:${secrets.databasePassword}@127.0.0.1:5432/teldrive?sslmode=disable"
+  url: "postgres://t313dr1v3:${secrets.databasePassword}@127.0.0.1:5432/t313dr1v3?sslmode=disable"
 
 security:
   signing-key: "${secrets.signingKey}"
@@ -105,9 +105,9 @@ function buildCli(secrets: Secrets, encryptionEnabled: boolean) {
     ? ` \\\n  --encryption-active-key-version 1 \\\n  --encryption-keys '1:${secrets.encryptionKey}'`
     : '';
 
-  return `teldrive run \\
+  return `t313dr1v3 run \\
   --http-address 0.0.0.0:8080 \\
-  --database-url 'postgres://teldrive:${secrets.databasePassword}@127.0.0.1:5432/teldrive?sslmode=disable' \
+  --database-url 'postgres://t313dr1v3:${secrets.databasePassword}@127.0.0.1:5432/t313dr1v3?sslmode=disable' \
   --security-signing-key '${secrets.signingKey}' \\
   --security-data-key '${secrets.dataKey}'${encryption}
 `;
@@ -184,7 +184,7 @@ export default function SetupGenerator() {
       <div className="border-b border-fd-border p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="m-0 text-lg font-semibold">Teldrive setup generator</h3>
+            <h3 className="m-0 text-lg font-semibold">t313dr1v3 setup generator</h3>
             <p className="mt-1 max-w-2xl text-sm text-fd-muted-foreground">
               Generates independent 256-bit secrets with the browser Web Crypto CSPRNG and encodes them as URL-safe Base64. Nothing is sent to a server.
             </p>
@@ -269,7 +269,7 @@ export default function SetupGenerator() {
         </pre>
 
         <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
-          <strong>Back up the generated data and encryption keys.</strong> Losing the data key prevents Teldrive from decrypting stored credentials. Losing a file-encryption key makes files encrypted with that key unrecoverable.
+          <strong>Back up the generated data and encryption keys.</strong> Losing the data key prevents t313dr1v3 from decrypting stored credentials. Losing a file-encryption key makes files encrypted with that key unrecoverable.
         </div>
       </div>
     </div>

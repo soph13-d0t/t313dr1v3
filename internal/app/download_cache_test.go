@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
 )
 
 func TestNewDownloadCacheDisabled(t *testing.T) {

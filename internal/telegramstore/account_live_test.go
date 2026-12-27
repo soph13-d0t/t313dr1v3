@@ -43,7 +43,7 @@ func TestLiveTelegramAccountSmoke(t *testing.T) {
 		AppID: appID, AppHash: appHash, DialTimeout: 15 * time.Second,
 		ReconnectTimeout: time.Minute, MaxRetries: 3,
 		RateLimit: true, RateInterval: 100 * time.Millisecond, RateBurst: 3,
-		Device: telegram.DeviceConfig{DeviceModel: "TelDrive live smoke test", AppVersion: "2"},
+		Device: telegram.DeviceConfig{DeviceModel: "t313dr1v3 live smoke test", AppVersion: "2"},
 	})
 	if err != nil {
 		t.Fatalf("create Telegram factory: %v", err)

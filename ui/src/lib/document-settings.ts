@@ -1,8 +1,8 @@
 import { useMemo, useSyncExternalStore } from "react";
 
 // These settings describe this browser's storage/display, not an account on the server.
-export const DOCUMENT_SETTINGS_KEY = "teldrive.document-settings.v1";
-const changed = "teldrive:document-settings";
+export const DOCUMENT_SETTINGS_KEY = "t313dr1v3.document-settings.v1";
+const changed = "t313dr1v3:document-settings";
 export type DocumentSettings = {
   cacheEnabled: boolean;
   cacheLimitMiB: number;

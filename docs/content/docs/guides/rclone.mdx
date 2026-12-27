@@ -1,6 +1,6 @@
 ---
 title: Rclone
-description: Connect the Teldrive rclone fork with an API key, manage trash, mount drives, and tune transfer concurrency.
+description: Connect the t313dr1v3 rclone fork with an API key, manage trash, mount drives, and tune transfer concurrency.
 ---
 
 <Callout type="warn" title="Requires the tgdrive/rclone fork">
@@ -29,7 +29,7 @@ rclone help backend teldrive
 <Step>
 ### Create an API key
 
-In Teldrive, open **Settings → API keys**, create a key, and copy the secret (shown once). Revoke unused or exposed keys from the same page.
+In t313dr1v3, open **Settings → API keys**, create a key, and copy the secret (shown once). Revoke unused or exposed keys from the same page.
 </Step>
 
 <Step>
@@ -38,14 +38,14 @@ In Teldrive, open **Settings → API keys**, create a key, and copy the secret (
 ```bash title="CLI (non-interactive)"
 rclone config create teldrive teldrive \
   api_host=https://drive.example.com \
-  api_key=YOUR_TELDRIVE_API_KEY
+  api_key=YOUR_T313DR1V3_API_KEY
 ```
 
 ```ini title="rclone.conf"
 [teldrive]
 type = teldrive
 api_host = https://drive.example.com
-api_key = YOUR_TELDRIVE_API_KEY
+api_key = YOUR_T313DR1V3_API_KEY
 ```
 </Step>
 
@@ -70,12 +70,12 @@ rclone copy teldrive:/rclone-test/example.txt ./download-test/
 | Upload host | `upload_host` | `RCLONE_TELDRIVE_UPLOAD_HOST` | — |
 | Chunk size | `chunk_size` | `RCLONE_TELDRIVE_CHUNK_SIZE` | `512Mi` |
 | Upload concurrency | `upload_concurrency` | `RCLONE_TELDRIVE_UPLOAD_CONCURRENCY` | `4` |
-| Teldrive encryption | `encrypt_files` | `RCLONE_TELDRIVE_ENCRYPT_FILES` | `false` |
+| t313dr1v3 encryption | `encrypt_files` | `RCLONE_TELDRIVE_ENCRYPT_FILES` | `false` |
 | BLAKE3 hashing | `hash_enabled` | `RCLONE_TELDRIVE_HASH_ENABLED` | `true` |
 | Page size | `page_size` | `RCLONE_TELDRIVE_PAGE_SIZE` | `200` |
 | Public-link password | `link_password` | `RCLONE_TELDRIVE_LINK_PASSWORD` | — |
 
-- **`upload_host`:** Optional dedicated endpoint for uploads (must expose the same Teldrive API and auth).
+- **`upload_host`:** Optional dedicated endpoint for uploads (must expose the same t313dr1v3 API and auth).
 - **`encrypt_files`:** Enables server-side content encryption for rclone uploads; requires `encryption.keys` on the server (see [Security & encryption](/configuration/security-and-encryption)).
 
 ## Trash commands
@@ -89,12 +89,12 @@ rclone backend purge teldrive: FILE_ID   # permanent
 ## Mounting and tuning
 
 ```bash title="Basic mount"
-mkdir -p ~/mnt/teldrive
-rclone mount teldrive: ~/mnt/teldrive
+mkdir -p ~/mnt/t313dr1v3
+rclone mount teldrive: ~/mnt/t313dr1v3
 ```
 
 ```bash title="With VFS cache (recommended for apps/media)"
-rclone mount teldrive: ~/mnt/teldrive \
+rclone mount teldrive: ~/mnt/t313dr1v3 \
   --vfs-cache-mode full \
   --vfs-cache-max-size 20Gi \
   --vfs-cache-max-age 24h

@@ -12,12 +12,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/catalog"
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	"github.com/tgdrive/teldrive/v2/internal/legacymigrate"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/catalog"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/legacymigrate"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestMigrateIfNeededCopiesLegacyDatabase(t *testing.T) {
@@ -36,32 +36,32 @@ func testMigrateLegacyDatabase(t *testing.T, hasHash bool, timestamps string) {
 	source := testpostgres.New(t)
 
 	if _, err := source.Pool.Exec(ctx, `
-DROP SCHEMA teldrive CASCADE;
-CREATE SCHEMA teldrive;
+DROP SCHEMA t313dr1v3 CASCADE;
+CREATE SCHEMA t313dr1v3;
 CREATE TABLE IF NOT EXISTS public.goose_db_version(id integer);
-CREATE TABLE teldrive.users (
+CREATE TABLE t313dr1v3.users (
     user_id bigint PRIMARY KEY, name text, user_name text NOT NULL,
     is_premium boolean NOT NULL, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL
 );
-CREATE TABLE teldrive.channels (
+CREATE TABLE t313dr1v3.channels (
     channel_id bigint PRIMARY KEY, channel_name text NOT NULL, user_id bigint NOT NULL,
     selected boolean, created_at timestamptz NOT NULL
 );
-CREATE TABLE teldrive.bots (
+CREATE TABLE t313dr1v3.bots (
     user_id bigint NOT NULL, token text NOT NULL, bot_id bigint NOT NULL,
     PRIMARY KEY(user_id, token)
 );
-CREATE TABLE teldrive.files (
+CREATE TABLE t313dr1v3.files (
     id uuid PRIMARY KEY, name text NOT NULL, type text NOT NULL, mime_type text NOT NULL,
     size bigint, user_id bigint NOT NULL, parent_id uuid, status text,
     channel_id bigint, parts jsonb, encrypted boolean NOT NULL DEFAULT false,
     hash text, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL
 );
-INSERT INTO teldrive.users VALUES
+INSERT INTO t313dr1v3.users VALUES
     (101, 'Owner', 'owner', true, now() - interval '1 hour', now() - interval '1 hour'),
     (102, 'User', 'user', false, now(), now());
-INSERT INTO teldrive.channels VALUES (201, 'Channel', 101, true, now());
-INSERT INTO teldrive.bots VALUES
+INSERT INTO t313dr1v3.channels VALUES (201, 'Channel', 101, true, now());
+INSERT INTO t313dr1v3.bots VALUES
     (101, '301:a-invalid', 301),
     (101, '301:b-valid', 301),
     (101, '301:legacy-zero', 0),
@@ -75,7 +75,7 @@ INSERT INTO teldrive.bots VALUES
 	fileID := uuid.New()
 	rootFileID := uuid.New()
 	if _, err := source.Pool.Exec(ctx, `
-INSERT INTO teldrive.files(id,name,type,mime_type,size,user_id,parent_id,status,channel_id,parts,encrypted,created_at,updated_at)
+INSERT INTO t313dr1v3.files(id,name,type,mime_type,size,user_id,parent_id,status,channel_id,parts,encrypted,created_at,updated_at)
 VALUES
 ($1,'root','folder','drive/folder',NULL,101,NULL,'active',NULL,'[]',false,now(),now()),
 ($2,'Folder','folder','application/octet-stream',NULL,101,$1,'active',NULL,'[]',false,now(),now()),
@@ -85,19 +85,19 @@ VALUES
 	}
 	const legacyHash = "legacy-file-hash"
 	if hasHash {
-		if _, err := source.Pool.Exec(ctx, `UPDATE teldrive.files SET hash=$1 WHERE id=$2`, legacyHash, fileID); err != nil {
+		if _, err := source.Pool.Exec(ctx, `UPDATE t313dr1v3.files SET hash=$1 WHERE id=$2`, legacyHash, fileID); err != nil {
 			t.Fatalf("seed legacy hash: %v", err)
 		}
-	} else if _, err := source.Pool.Exec(ctx, `ALTER TABLE teldrive.files DROP COLUMN hash`); err != nil {
+	} else if _, err := source.Pool.Exec(ctx, `ALTER TABLE t313dr1v3.files DROP COLUMN hash`); err != nil {
 		t.Fatalf("prepare pre-hash legacy schema: %v", err)
 	}
 
 	// Give every table distinct known timestamps so preservation and fallback
 	// can be checked independently of the migration's clock.
 	if _, err := source.Pool.Exec(ctx, `
-UPDATE teldrive.users SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01-01T00:00:00Z';
-UPDATE teldrive.channels SET created_at='2020-01-01T00:00:00Z';
-UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01-01T00:00:00Z'`); err != nil {
+UPDATE t313dr1v3.users SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01-01T00:00:00Z';
+UPDATE t313dr1v3.channels SET created_at='2020-01-01T00:00:00Z';
+UPDATE t313dr1v3.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01-01T00:00:00Z'`); err != nil {
 		t.Fatal(err)
 	}
 	for _, table := range []string{"users", "channels", "files"} {
@@ -191,7 +191,7 @@ UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01
 		t.Fatalf("dry-run report disagrees with migration: dry=%+v, applied=%+v", dryReport, report)
 	}
 	var hashAlgorithm, hashValue *string
-	if err := source.Pool.QueryRow(ctx, `SELECT hash_algorithm, hash_value FROM teldrive.files WHERE id=$1`, fileID).Scan(&hashAlgorithm, &hashValue); err != nil {
+	if err := source.Pool.QueryRow(ctx, `SELECT hash_algorithm, hash_value FROM t313dr1v3.files WHERE id=$1`, fileID).Scan(&hashAlgorithm, &hashValue); err != nil {
 		t.Fatalf("inspect migrated hash: %v", err)
 	}
 	if hasHash {
@@ -202,24 +202,24 @@ UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01
 		t.Fatalf("missing legacy hash was fabricated: algorithm=%v, value=%v", hashAlgorithm, hashValue)
 	}
 	var unhashed bool
-	if err := source.Pool.QueryRow(ctx, `SELECT hash_algorithm IS NULL AND hash_value IS NULL FROM teldrive.files WHERE id=$1`, rootFileID).Scan(&unhashed); err != nil || !unhashed {
+	if err := source.Pool.QueryRow(ctx, `SELECT hash_algorithm IS NULL AND hash_value IS NULL FROM t313dr1v3.files WHERE id=$1`, rootFileID).Scan(&unhashed); err != nil || !unhashed {
 		t.Fatalf("unhashed file gained a hash: unhashed=%v, err=%v", unhashed, err)
 	}
 
 	var users, channels, botCount, files, parts int
 	if err := source.Pool.QueryRow(ctx, `SELECT
-(SELECT count(*) FROM teldrive.users),
-(SELECT count(*) FROM teldrive.channels),
-(SELECT count(*) FROM teldrive.bots),
-(SELECT count(*) FROM teldrive.files),
-(SELECT count(*) FROM teldrive.file_parts)`).Scan(&users, &channels, &botCount, &files, &parts); err != nil {
+(SELECT count(*) FROM t313dr1v3.users),
+(SELECT count(*) FROM t313dr1v3.channels),
+(SELECT count(*) FROM t313dr1v3.bots),
+(SELECT count(*) FROM t313dr1v3.files),
+(SELECT count(*) FROM t313dr1v3.file_parts)`).Scan(&users, &channels, &botCount, &files, &parts); err != nil {
 		t.Fatalf("count target rows: %v", err)
 	}
 	if users != 2 || channels != 1 || botCount != 3 || files != 3 || parts != 1 {
 		t.Fatalf("target counts = %d,%d,%d,%d,%d", users, channels, botCount, files, parts)
 	}
 	var tokenCiphertext []byte
-	if err := source.Pool.QueryRow(ctx, `SELECT token_ciphertext FROM teldrive.bots WHERE user_id=101 AND bot_id=301`).Scan(&tokenCiphertext); err != nil {
+	if err := source.Pool.QueryRow(ctx, `SELECT token_ciphertext FROM t313dr1v3.bots WHERE user_id=101 AND bot_id=301`).Scan(&tokenCiphertext); err != nil {
 		t.Fatalf("load migrated bot token: %v", err)
 	}
 	cipher, err := secureblob.New("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
@@ -234,7 +234,7 @@ UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01
 		t.Fatalf("migrated bot token = %q, want valid duplicate", plainToken)
 	}
 	for _, botID := range []int64{302, 303} {
-		if err := source.Pool.QueryRow(ctx, `SELECT token_ciphertext FROM teldrive.bots WHERE user_id=101 AND bot_id=$1`, botID).Scan(&tokenCiphertext); err != nil {
+		if err := source.Pool.QueryRow(ctx, `SELECT token_ciphertext FROM t313dr1v3.bots WHERE user_id=101 AND bot_id=$1`, botID).Scan(&tokenCiphertext); err != nil {
 			t.Fatalf("load recovered bot %d: %v", botID, err)
 		}
 		plainToken, err := cipher.Open("bot-token", tokenCiphertext)
@@ -249,15 +249,15 @@ UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01
 
 	var ownerRole, userRole string
 	if err := source.Pool.QueryRow(ctx, `SELECT
-(SELECT role::text FROM teldrive.users WHERE user_id=101),
-(SELECT role::text FROM teldrive.users WHERE user_id=102)`).Scan(&ownerRole, &userRole); err != nil {
+(SELECT role::text FROM t313dr1v3.users WHERE user_id=101),
+(SELECT role::text FROM t313dr1v3.users WHERE user_id=102)`).Scan(&ownerRole, &userRole); err != nil {
 		t.Fatalf("inspect migrated roles: %v", err)
 	}
 	if ownerRole != "owner" || userRole != "user" {
 		t.Fatalf("migrated roles = %q, %q; want owner, user", ownerRole, userRole)
 	}
 	var rootParentMissing bool
-	if err := source.Pool.QueryRow(ctx, `SELECT parent_id IS NULL FROM teldrive.files WHERE id=$1`, rootFileID).Scan(&rootParentMissing); err != nil {
+	if err := source.Pool.QueryRow(ctx, `SELECT parent_id IS NULL FROM t313dr1v3.files WHERE id=$1`, rootFileID).Scan(&rootParentMissing); err != nil {
 		t.Fatalf("inspect top-level file: %v", err)
 	}
 	if !rootParentMissing {
@@ -265,16 +265,16 @@ UPDATE teldrive.files SET created_at='2020-01-01T00:00:00Z', updated_at='2021-01
 	}
 	var folderParentMissing, nestedFileParentPreserved, syntheticRootMissing bool
 	if err := source.Pool.QueryRow(ctx, `SELECT
-(SELECT parent_id IS NULL FROM teldrive.files WHERE id=$1),
-(SELECT parent_id = $1 FROM teldrive.files WHERE id=$2),
-NOT EXISTS (SELECT 1 FROM teldrive.files WHERE id=$3)`, folderID, fileID, syntheticRootID).Scan(&folderParentMissing, &nestedFileParentPreserved, &syntheticRootMissing); err != nil {
+(SELECT parent_id IS NULL FROM t313dr1v3.files WHERE id=$1),
+(SELECT parent_id = $1 FROM t313dr1v3.files WHERE id=$2),
+NOT EXISTS (SELECT 1 FROM t313dr1v3.files WHERE id=$3)`, folderID, fileID, syntheticRootID).Scan(&folderParentMissing, &nestedFileParentPreserved, &syntheticRootMissing); err != nil {
 		t.Fatalf("inspect migrated root hierarchy: %v", err)
 	}
 	if !folderParentMissing || !nestedFileParentPreserved || !syntheticRootMissing {
 		t.Fatalf("migrated root hierarchy = folder parent missing %v, nested parent preserved %v, synthetic root missing %v", folderParentMissing, nestedFileParentPreserved, syntheticRootMissing)
 	}
 	var unresolved bool
-	if err := source.Pool.QueryRow(ctx, `SELECT plain_size IS NULL AND stored_size IS NULL FROM teldrive.file_parts WHERE file_id=$1`, fileID).Scan(&unresolved); err != nil {
+	if err := source.Pool.QueryRow(ctx, `SELECT plain_size IS NULL AND stored_size IS NULL FROM t313dr1v3.file_parts WHERE file_id=$1`, fileID).Scan(&unresolved); err != nil {
 		t.Fatalf("inspect migrated part: %v", err)
 	}
 	if !unresolved {
@@ -310,8 +310,8 @@ WHERE attrelid = to_regclass($1) AND attname = 'hash'
 	}
 	var eventCount, streamStateCount int
 	if err := source.Pool.QueryRow(ctx, `SELECT
-(SELECT count(*) FROM teldrive.user_events),
-(SELECT count(*) FROM teldrive.user_event_stream_state)`).Scan(&eventCount, &streamStateCount); err != nil {
+(SELECT count(*) FROM t313dr1v3.user_events),
+(SELECT count(*) FROM t313dr1v3.user_event_stream_state)`).Scan(&eventCount, &streamStateCount); err != nil {
 		t.Fatalf("inspect migrated event history: %v", err)
 	}
 	if eventCount != 0 || streamStateCount != 0 {
@@ -322,22 +322,22 @@ WHERE attrelid = to_regclass($1) AND attname = 'hash'
 	if _, err := service.Move(ctx, 101, rootFileID, &folderID, nil); err != nil {
 		t.Fatalf("move file after schema cutover: %v", err)
 	}
-	if _, err := source.Pool.Exec(ctx, `UPDATE teldrive.channels SET health='healthy' WHERE user_id=101 AND channel_id=201`); err != nil {
+	if _, err := source.Pool.Exec(ctx, `UPDATE t313dr1v3.channels SET health='healthy' WHERE user_id=101 AND channel_id=201`); err != nil {
 		t.Fatalf("update channel after schema cutover: %v", err)
 	}
 	uploadID := uuid.New()
 	if _, err := source.Pool.Exec(ctx, `
-INSERT INTO teldrive.upload_sessions (
+INSERT INTO t313dr1v3.upload_sessions (
     id,user_id,parent_id,name,expected_size,mod_time,part_size,expires_at
 ) VALUES ($1,101,$2,'new.bin',1,now(),1,now()+interval '1 hour')`, uploadID, folderID); err != nil {
 		t.Fatalf("create upload after schema cutover: %v", err)
 	}
 	if _, err := source.Pool.Exec(ctx, `
-INSERT INTO teldrive.file_shares (file_id,owner_id,token_prefix,token_hash)
+INSERT INTO t313dr1v3.file_shares (file_id,owner_id,token_prefix,token_hash)
 VALUES ($1,101,'prefix',decode('01020304','hex'))`, rootFileID); err != nil {
 		t.Fatalf("create share after schema cutover: %v", err)
 	}
-	rows, err := source.Pool.Query(ctx, `SELECT event_type, count(*) FROM teldrive.user_events GROUP BY event_type`)
+	rows, err := source.Pool.Query(ctx, `SELECT event_type, count(*) FROM t313dr1v3.user_events GROUP BY event_type`)
 	if err != nil {
 		t.Fatalf("inspect post-cutover events: %v", err)
 	}
@@ -371,8 +371,8 @@ VALUES ($1,101,'prefix',decode('01020304','hex'))`, rootFileID); err != nil {
 	}
 	var streamAtLatest bool
 	if err := source.Pool.QueryRow(ctx, `SELECT
-(SELECT last_event_id FROM teldrive.user_event_stream_state WHERE user_id=101) =
-(SELECT max(id) FROM teldrive.user_events WHERE user_id=101)`).Scan(&streamAtLatest); err != nil {
+(SELECT last_event_id FROM t313dr1v3.user_event_stream_state WHERE user_id=101) =
+(SELECT max(id) FROM t313dr1v3.user_events WHERE user_id=101)`).Scan(&streamAtLatest); err != nil {
 		t.Fatalf("inspect post-cutover event stream state: %v", err)
 	}
 	if !streamAtLatest {

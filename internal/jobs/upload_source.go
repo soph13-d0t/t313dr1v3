@@ -28,11 +28,11 @@ import (
 	"github.com/riverqueue/river"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/tgdrive/teldrive/v2/internal/catalog"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/transfer"
-	"github.com/tgdrive/teldrive/v2/internal/uploads"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/catalog"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/transfer"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/uploads"
 )
 
 const (
@@ -44,8 +44,8 @@ const (
 var errInvalidUploadSource = errors.New("invalid upload source")
 
 const (
-	UploadBatchKind    = "teldrive_upload_batch"
-	UploadSourceKind   = "teldrive_upload_source"
+	UploadBatchKind    = "t313dr1v3_upload_batch"
+	UploadSourceKind   = "t313dr1v3_upload_source"
 	UploadQueue        = "uploads"
 	uploadChunkBlock   = int64(16 * 1024 * 1024)
 	minUploadChunk     = int64(64 * 1024 * 1024)

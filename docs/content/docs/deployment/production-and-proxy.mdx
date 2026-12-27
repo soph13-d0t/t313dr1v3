@@ -1,13 +1,13 @@
 ---
 title: Production & reverse proxy
-description: Configure Teldrive for internet-facing deployments and terminate HTTPS with Caddy or nginx without breaking cookies, uploads, or SSE.
+description: Configure t313dr1v3 for internet-facing deployments and terminate HTTPS with Caddy or nginx without breaking cookies, uploads, or SSE.
 ---
 
-Keep Teldrive and PostgreSQL on a private network and terminate TLS at a reverse proxy.
+Keep t313dr1v3 and PostgreSQL on a private network and terminate TLS at a reverse proxy.
 
 ## Production baseline
 
-Start from a pinned release tag (`ghcr.io/tgdrive/teldrive:X.Y.Z` or pinned binary/flake commit) and apply these baseline settings:
+Start from a pinned release tag (`ghcr.io/soph13-d0t/t313dr1v3:X.Y.Z` or pinned binary/flake commit) and apply these baseline settings:
 
 ```yaml title="config.yaml (production baseline)"
 http:
@@ -33,9 +33,9 @@ logging:
 
 ## Trusted proxies
 
-Set `http.trusted-proxies` to the exact IP or CIDR of the proxy connecting directly to Teldrive—never `0.0.0.0/0` or `::/0`.
+Set `http.trusted-proxies` to the exact IP or CIDR of the proxy connecting directly to t313dr1v3—never `0.0.0.0/0` or `::/0`.
 
-Teldrive honors `X-Forwarded-Proto: https` (required for secure auth cookies) only from trusted peers. For request logging, it reads `X-Forwarded-For` right-to-left skipping trusted hops so clients cannot spoof their IP. If a CDN sits in front of your reverse proxy, trust only the direct proxy peer and have that proxy sanitize incoming forwarding headers.
+t313dr1v3 honors `X-Forwarded-Proto: https` (required for secure auth cookies) only from trusted peers. For request logging, it reads `X-Forwarded-For` right-to-left skipping trusted hops so clients cannot spoof their IP. If a CDN sits in front of your reverse proxy, trust only the direct proxy peer and have that proxy sanitize incoming forwarding headers.
 
 ## Reverse proxy configuration
 
@@ -69,16 +69,16 @@ server {
 }
 ```
 
-When running the reverse proxy in a container network, pass the proxy network CIDR in `TELDRIVE_HTTP_TRUSTED_PROXIES`:
+When running the reverse proxy in a container network, pass the proxy network CIDR in `T313DR1V3_HTTP_TRUSTED_PROXIES`:
 
 ```yaml title="Compose"
 services:
-  teldrive:
+  t313dr1v3:
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      TELDRIVE_HTTP_ADDRESS: 0.0.0.0:8080
-      TELDRIVE_HTTP_TRUSTED_PROXIES: 172.18.0.0/16
+      T313DR1V3_HTTP_ADDRESS: 0.0.0.0:8080
+      T313DR1V3_HTTP_TRUSTED_PROXIES: 172.18.0.0/16
 ```
 
 ## Verify HTTPS

@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/localtelegram"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/localtelegram"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 func TestServerPersistsGotdStorageLifecycle(t *testing.T) {

@@ -20,13 +20,13 @@ COPY --from=ui-build /src/ui/dist ./ui/dist
 RUN mkdir -p /out/cache/images
 RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.date=${BUILD_DATE}" \
-    -o /out/teldrive ./cmd/teldrive
+    -o /out/t313dr1v3 ./cmd/t313dr1v3
 
 FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build --chown=65532:65532 /out/cache/ /var/cache/teldrive/
-ENV TELDRIVE_CACHE_IMAGES_DIRECTORY=/var/cache/teldrive/images
-COPY --from=build /out/teldrive /usr/bin/teldrive
+COPY --from=build --chown=65532:65532 /out/cache/ /var/cache/t313dr1v3/
+ENV T313DR1V3_CACHE_IMAGES_DIRECTORY=/var/cache/t313dr1v3/images
+COPY --from=build /out/t313dr1v3 /usr/bin/t313dr1v3
 EXPOSE 8080
 USER nonroot:nonroot
-ENTRYPOINT ["/usr/bin/teldrive"]
+ENTRYPOINT ["/usr/bin/t313dr1v3"]
 CMD ["serve"]

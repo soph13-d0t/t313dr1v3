@@ -42,8 +42,8 @@ jobs:
       - name: Build docs
         working-directory: docs
         env:
-          DOCS_SITE: https://tgdrive.github.io
-          DOCS_BASE: /teldrive
+          DOCS_SITE: https://soph13-d0t.github.io
+          DOCS_BASE: /t313dr1v3
         run: bun run build
 
       - name: Upload Pages artifact

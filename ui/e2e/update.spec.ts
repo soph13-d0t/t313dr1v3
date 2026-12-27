@@ -73,7 +73,7 @@ test("shows new update chip next to version and triggers update on click", async
       updateAvailable: true,
       canSelfUpdate: true,
       platform: "linux/amd64",
-      releaseUrl: "https://github.com/tgdrive/teldrive/releases/tag/v2.5.0",
+      releaseUrl: "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.5.0",
       releaseNotes: "Added cross-platform self-update.",
     },
     onApply: (body) => {
@@ -124,7 +124,7 @@ test("shows container instructions without install button when self-update is bl
       canSelfUpdate: false,
       blockReason: "container",
       platform: "linux/arm64",
-      releaseUrl: "https://github.com/tgdrive/teldrive/releases/tag/v2.5.0",
+      releaseUrl: "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.5.0",
     },
   });
 

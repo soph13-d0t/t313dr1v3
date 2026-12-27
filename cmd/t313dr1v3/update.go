@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/tgdrive/teldrive/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
 )
 
 func newUpdateCommand() *cobra.Command {
@@ -22,8 +22,8 @@ func newUpdateCommandWithFactory(newService func(currentVersion string) *updater
 
 	cmd := &cobra.Command{
 		Use:   "update",
-		Short: "Check for and install TelDrive updates",
-		Long:  "Checks GitHub Releases for a newer TelDrive binary for the current OS/architecture, verifies its SHA-256 checksum, and atomically replaces the executable.",
+		Short: "Check for and install t313dr1v3 updates",
+		Long:  "Checks GitHub Releases for a newer t313dr1v3 binary for the current OS/architecture, verifies its SHA-256 checksum, and atomically replaces the executable.",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			out := cmd.OutOrStdout()
@@ -52,9 +52,9 @@ func newUpdateCommandWithFactory(newService func(currentVersion string) *updater
 
 			target := strings.TrimSpace(targetVersion)
 			if target != "" {
-				fmt.Fprintf(out, "Updating TelDrive from %s to %s (%s)...\n", svc.CurrentVersion(), target, svc.Platform())
+				fmt.Fprintf(out, "Updating t313dr1v3 from %s to %s (%s)...\n", svc.CurrentVersion(), target, svc.Platform())
 			} else {
-				fmt.Fprintf(out, "Checking for TelDrive updates (%s, %s)...\n", svc.CurrentVersion(), svc.Platform())
+				fmt.Fprintf(out, "Checking for t313dr1v3 updates (%s, %s)...\n", svc.CurrentVersion(), svc.Platform())
 			}
 
 			result, err := svc.Apply(cmd.Context(), updater.ApplyOptions{
@@ -66,18 +66,18 @@ func newUpdateCommandWithFactory(newService func(currentVersion string) *updater
 			}
 
 			if result.Status == "up_to_date" {
-				fmt.Fprintf(out, "TelDrive is already up to date (%s).\n", result.TargetVersion)
+				fmt.Fprintf(out, "t313dr1v3 is already up to date (%s).\n", result.TargetVersion)
 				return nil
 			}
 
-			fmt.Fprintf(out, "Updated TelDrive: %s -> %s\n", result.PreviousVersion, result.TargetVersion)
+			fmt.Fprintf(out, "Updated t313dr1v3: %s -> %s\n", result.PreviousVersion, result.TargetVersion)
 			if result.ExecutablePath != "" {
 				fmt.Fprintf(out, "Binary replaced:  %s\n", result.ExecutablePath)
 			}
 			if result.ReleaseURL != "" {
 				fmt.Fprintf(out, "Release notes:    %s\n", result.ReleaseURL)
 			}
-			fmt.Fprintln(out, "Restart any running TelDrive service to use the new version.")
+			fmt.Fprintln(out, "Restart any running t313dr1v3 service to use the new version.")
 			return nil
 		},
 	}

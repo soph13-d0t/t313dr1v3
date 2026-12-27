@@ -17,10 +17,10 @@ using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
 /**
- * Backend-first API for rclone and other TelDrive clients. Upload sessions are
+ * Backend-first API for rclone and other t313dr1v3 clients. Upload sessions are
  * durable, API instances are stateless, and completed files are immediately readable.
  */
-@service(#{ title: "TelDrive API" })
+@service(#{ title: "t313dr1v3 API" })
 @info(#{ version: "1.0.0", summary: "Telegram-backed cloud drive API" })
-@server("/api", "Current TelDrive server")
-namespace TelDrive;
+@server("/api", "Current t313dr1v3 server")
+namespace t313dr1v3;

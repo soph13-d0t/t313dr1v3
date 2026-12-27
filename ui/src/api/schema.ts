@@ -45,10 +45,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Check whether a newer TelDrive release is available and whether in-place self-update is supported. */
+        /** @description Check whether a newer t313dr1v3 release is available and whether in-place self-update is supported. */
         get: operations["getSystemUpdate"];
         put?: never;
-        /** @description Download, verify, and apply a TelDrive release update, then restart the server process. */
+        /** @description Download, verify, and apply a t313dr1v3 release update, then restart the server process. */
         post: operations["applySystemUpdate"];
         delete?: never;
         options?: never;
@@ -415,7 +415,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description List all TelDrive sessions for the authenticated Telegram account. */
+        /** @description List all t313dr1v3 sessions for the authenticated Telegram account. */
         get: operations["listSessions"];
         put?: never;
         post?: never;
@@ -435,7 +435,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** @description Revoke one TelDrive session. Revoking the current session invalidates its bearer token immediately. */
+        /** @description Revoke one t313dr1v3 session. Revoking the current session invalidates its bearer token immediately. */
         delete: operations["revokeSession"];
         options?: never;
         head?: never;
@@ -3456,7 +3456,7 @@ export interface operations {
             header?: never;
             path?: never;
             cookie: {
-                teldrive_refresh: components["parameters"]["RefreshCookie"];
+                t313dr1v3_refresh: components["parameters"]["RefreshCookie"];
             };
         };
         requestBody?: never;
@@ -7315,7 +7315,7 @@ export interface operations {
                 fileName: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7424,7 +7424,7 @@ export interface operations {
                 fileName: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7506,7 +7506,7 @@ export interface operations {
                 fileName: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7614,7 +7614,7 @@ export interface operations {
                 fileName: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7696,7 +7696,7 @@ export interface operations {
                 fileId: components["schemas"]["Uuid"];
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7804,7 +7804,7 @@ export interface operations {
                 fileId: components["schemas"]["Uuid"];
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7885,7 +7885,7 @@ export interface operations {
                 token: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;
@@ -7992,7 +7992,7 @@ export interface operations {
                 token: string;
             };
             cookie?: {
-                teldrive_share_download?: components["parameters"]["ShareDownloadCookie"];
+                t313dr1v3_share_download?: components["parameters"]["ShareDownloadCookie"];
             };
         };
         requestBody?: never;

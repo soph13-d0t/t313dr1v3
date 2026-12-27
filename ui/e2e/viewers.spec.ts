@@ -331,13 +331,13 @@ test("PDF text can be selected and copied without enabling editing", async ({ pa
   const dialog = await openPdf(page);
   const word = dialog
     .locator('.pdfViewer .page[data-page-number="1"] .textLayer')
-    .getByText(/TelDrive PDF Reader/);
+    .getByText(/t313dr1v3 PDF Reader/);
   const box = (await word.boundingBox())!;
   await page.mouse.dblclick(box.x + 10, box.y + box.height / 2);
   await page.keyboard.press("Control+c");
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toContain("TelDrive");
+    .toContain("t313dr1v3");
   await expect(dialog.locator('[contenteditable="true"]')).toHaveCount(0);
 });
 
@@ -918,7 +918,7 @@ test("caption settings save on the account and control the player instead of bro
   );
   await page.addInitScript(() =>
     localStorage.setItem(
-      "teldrive-player-caption-settings",
+      "t313dr1v3-player-caption-settings",
       JSON.stringify({ fontFamily: "monospace", fontScale: 180 }),
     ),
   );
@@ -994,7 +994,7 @@ test("caption settings save on the account and control the player instead of bro
   await player.locator("video").evaluate((video: HTMLVideoElement) => {
     const track = [...video.textTracks].find((track) => track.label === "test");
     track?.addCue(new VTTCue(5, 6, "Later cue"));
-    video.dispatchEvent(new Event("teldrive:subtitle-cues-change"));
+    video.dispatchEvent(new Event("t313dr1v3:subtitle-cues-change"));
   });
   await expect
     .poll(() =>
@@ -1042,9 +1042,9 @@ test("failed caption saves keep the account preferences unchanged and can be ret
 
 async function seedDocumentSettings(page: Page) {
   await page.addInitScript(() => {
-    if (window === parent && !localStorage.getItem("teldrive.document-settings.v1")) {
+    if (window === parent && !localStorage.getItem("t313dr1v3.document-settings.v1")) {
       localStorage.setItem(
-        "teldrive.document-settings.v1",
+        "t313dr1v3.document-settings.v1",
         JSON.stringify({ cacheEnabled: true, cacheLimitMiB: 32, pdfBrightness: 100 }),
       );
     }
@@ -1053,9 +1053,9 @@ async function seedDocumentSettings(page: Page) {
 
 async function cachedDocuments(page: Page) {
   return page.evaluate(async () => {
-    if (!(await indexedDB.databases()).some((db) => db.name === "teldrive-documents-v1")) return [];
+    if (!(await indexedDB.databases()).some((db) => db.name === "t313dr1v3-documents-v1")) return [];
     return new Promise<Array<{ key: string; etag: string; size: number }>>((resolve, reject) => {
-      const request = indexedDB.open("teldrive-documents-v1", 1);
+      const request = indexedDB.open("t313dr1v3-documents-v1", 1);
       request.onerror = () => reject(request.error);
       request.onsuccess = () => {
         const db = request.result;
@@ -1148,7 +1148,7 @@ test("document content cache follows settings despite HTTP no-store, revalidates
   await dialog.getByRole("button", { name: "Close PDF reader", exact: true }).click();
   // The file list deliberately still has its old generation. Server validation wins.
   etag = '"v2"';
-  body = Buffer.from(pdf.toString().replace("TelDrive PDF Reader", "NewDrive PDF Reader"));
+  body = Buffer.from(pdf.toString().replace("t313dr1v3 PDF Reader", "NewDrive PDF Reader"));
   dialog = await openPreparedPdf(page);
   expect(downloads).toBe(2);
   await dialog.getByRole("button", { name: "Search in PDF", exact: true }).click();
@@ -1389,7 +1389,7 @@ test("document cache evicts least recently opened content when its size limit sh
   await page.evaluate(
     () =>
       new Promise<void>((resolve, reject) => {
-        const request = indexedDB.open("teldrive-documents-v1", 1);
+        const request = indexedDB.open("t313dr1v3-documents-v1", 1);
         request.onerror = () => reject(request.error);
         request.onsuccess = () => {
           const db = request.result;
@@ -1527,7 +1527,7 @@ test("EPUB renders in its dedicated reader, navigates without persisting, and cl
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("[data-epub-reader]")).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Open ebook navigation" })).toBeVisible();
-  await expect(dialog.getByText("TelDrive Reader Fixture").first()).toBeVisible();
+  await expect(dialog.getByText("t313dr1v3 Reader Fixture").first()).toBeVisible();
   const foliate = dialog.locator("foliate-view");
   await expect
     .poll(() =>
@@ -1536,7 +1536,7 @@ test("EPUB renders in its dedicated reader, navigates without persisting, and cl
           `${String(element.book?.metadata?.title || "")}:${element.book?.sections?.length ?? 0}`,
       ),
     )
-    .toBe("TelDrive Reader Fixture:2");
+    .toBe("t313dr1v3 Reader Fixture:2");
   await expect(foliate).toHaveAttribute("data-rendered-content", /A Quiet Beginning/);
   await expect
     .poll(() =>

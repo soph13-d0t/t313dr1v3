@@ -90,35 +90,35 @@ func TestValidateRejectsInvalidTrustedProxy(t *testing.T) {
 func TestLoadFromAppliesEnvironment(t *testing.T) {
 	t.Parallel()
 	values := map[string]string{
-		"TELDRIVE_DATABASE_URL":                    "postgres://example/teldrive",
-		"TELDRIVE_TELEGRAM_APP_ID":                 "12345",
-		"TELDRIVE_TELEGRAM_APP_HASH":               "telegram-app-hash",
-		"TELDRIVE_SECURITY_SIGNING_KEY":            "0123456789abcdef0123456789abcdef",
-		"TELDRIVE_SECURITY_PUBLIC_FILE_CONTENT":    "true",
-		"TELDRIVE_SECURITY_DATA_KEY":               "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-		"TELDRIVE_HTTP_ADDRESS":                    "0.0.0.0:9090",
-		"TELDRIVE_DATABASE_MAX_CONNECTIONS":        "12",
-		"TELDRIVE_DATABASE_MIN_CONNECTIONS":        "3",
-		"TELDRIVE_DATABASE_AUTO_MIGRATE_LEGACY":    "false",
-		"TELDRIVE_TELEGRAM_UPLOAD_THREADS":         "6",
-		"TELDRIVE_TELEGRAM_DOWNLOAD_BOTS":          "3",
-		"TELDRIVE_TELEGRAM_DOWNLOAD_READ_BUFFERS":  "24",
-		"TELDRIVE_TELEGRAM_DOWNLOAD_READ_PARALLEL": "8",
-		"TELDRIVE_TELEGRAM_RANDOMIZE_PART_NAMES":   "false",
-		"TELDRIVE_TELEGRAM_AUTO_CHANNEL_CREATE":    "false",
-		"TELDRIVE_TELEGRAM_CHANNEL_PART_LIMIT":     "12345",
-		"TELDRIVE_TELEGRAM_CLIENT_LOGGING":         "true",
-		"TELDRIVE_TELEGRAM_NTP":                    "true",
-		"TELDRIVE_TELEGRAM_NTP_SERVER":             "time.example.org",
-		"TELDRIVE_ENCRYPTION_ACTIVE_KEY_VERSION":   "2",
-		"TELDRIVE_ENCRYPTION_KEYS":                 "1:first-secret,2:second-secret",
-		"TELDRIVE_UPLOADS_SESSION_TTL":             "72h",
-		"TELDRIVE_UPLOADS_HASHING_ENABLED":         "false",
-		"TELDRIVE_UPLOADS_ENCRYPTION_REQUIRED":     "true",
-		"TELDRIVE_JOBS_RUN_WORKERS":                "false",
-		"TELDRIVE_LOGGING_LOG_LEVEL":               "debug",
-		"TELDRIVE_LOGGING_LOG_FORMAT":              "text",
-		"TELDRIVE_LOGGING_LOG_FILE":                "/var/log/teldrive.log",
+		"T313DR1V3_DATABASE_URL":                    "postgres://example/t313dr1v3",
+		"T313DR1V3_TELEGRAM_APP_ID":                 "12345",
+		"T313DR1V3_TELEGRAM_APP_HASH":               "telegram-app-hash",
+		"T313DR1V3_SECURITY_SIGNING_KEY":            "0123456789abcdef0123456789abcdef",
+		"T313DR1V3_SECURITY_PUBLIC_FILE_CONTENT":    "true",
+		"T313DR1V3_SECURITY_DATA_KEY":               "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+		"T313DR1V3_HTTP_ADDRESS":                    "0.0.0.0:9090",
+		"T313DR1V3_DATABASE_MAX_CONNECTIONS":        "12",
+		"T313DR1V3_DATABASE_MIN_CONNECTIONS":        "3",
+		"T313DR1V3_DATABASE_AUTO_MIGRATE_LEGACY":    "false",
+		"T313DR1V3_TELEGRAM_UPLOAD_THREADS":         "6",
+		"T313DR1V3_TELEGRAM_DOWNLOAD_BOTS":          "3",
+		"T313DR1V3_TELEGRAM_DOWNLOAD_READ_BUFFERS":  "24",
+		"T313DR1V3_TELEGRAM_DOWNLOAD_READ_PARALLEL": "8",
+		"T313DR1V3_TELEGRAM_RANDOMIZE_PART_NAMES":   "false",
+		"T313DR1V3_TELEGRAM_AUTO_CHANNEL_CREATE":    "false",
+		"T313DR1V3_TELEGRAM_CHANNEL_PART_LIMIT":     "12345",
+		"T313DR1V3_TELEGRAM_CLIENT_LOGGING":         "true",
+		"T313DR1V3_TELEGRAM_NTP":                    "true",
+		"T313DR1V3_TELEGRAM_NTP_SERVER":             "time.example.org",
+		"T313DR1V3_ENCRYPTION_ACTIVE_KEY_VERSION":   "2",
+		"T313DR1V3_ENCRYPTION_KEYS":                 "1:first-secret,2:second-secret",
+		"T313DR1V3_UPLOADS_SESSION_TTL":             "72h",
+		"T313DR1V3_UPLOADS_HASHING_ENABLED":         "false",
+		"T313DR1V3_UPLOADS_ENCRYPTION_REQUIRED":     "true",
+		"T313DR1V3_JOBS_RUN_WORKERS":                "false",
+		"T313DR1V3_LOGGING_LOG_LEVEL":               "debug",
+		"T313DR1V3_LOGGING_LOG_FORMAT":              "text",
+		"T313DR1V3_LOGGING_LOG_FILE":                "/var/log/t313dr1v3.log",
 	}
 	cfg, err := LoadFrom(func(key string) (string, bool) {
 		value, ok := values[key]
@@ -127,7 +127,7 @@ func TestLoadFromAppliesEnvironment(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadFrom() error = %v", err)
 	}
-	if cfg.HTTP.Address != "0.0.0.0:9090" || cfg.Database.URL != values["TELDRIVE_DATABASE_URL"] {
+	if cfg.HTTP.Address != "0.0.0.0:9090" || cfg.Database.URL != values["T313DR1V3_DATABASE_URL"] {
 		t.Fatalf("loaded addresses = %#v", cfg)
 		if !cfg.Security.PublicFileContent {
 			t.Fatal("security public file content option was not loaded from environment")
@@ -145,7 +145,7 @@ func TestLoadFromAppliesEnvironment(t *testing.T) {
 	if !cfg.Telegram.NTP || cfg.Telegram.NTPServer != "time.example.org" {
 		t.Fatalf("Telegram NTP environment config = enabled %t, server %q", cfg.Telegram.NTP, cfg.Telegram.NTPServer)
 	}
-	if cfg.Logging.LogLevel != "debug" || cfg.Logging.LogFormat != "text" || cfg.Logging.LogFile != values["TELDRIVE_LOGGING_LOG_FILE"] {
+	if cfg.Logging.LogLevel != "debug" || cfg.Logging.LogFormat != "text" || cfg.Logging.LogFile != values["T313DR1V3_LOGGING_LOG_FILE"] {
 		t.Fatalf("logging config = %#v", cfg.Logging)
 	}
 	if cfg.Uploads.SessionTTL != 72*time.Hour || cfg.Uploads.HashingEnabled || !cfg.Uploads.EncryptionRequired {
@@ -161,9 +161,9 @@ func TestLoadFromRejectsInvalidValuesWithoutLeakingSecrets(t *testing.T) {
 	secret := "do-not-print-this-secret"
 	_, err := LoadFrom(func(key string) (string, bool) {
 		switch key {
-		case "TELDRIVE_DATABASE_URL":
-			return "postgres://example/teldrive", true
-		case "TELDRIVE_ENCRYPTION_KEYS":
+		case "T313DR1V3_DATABASE_URL":
+			return "postgres://example/t313dr1v3", true
+		case "T313DR1V3_ENCRYPTION_KEYS":
 			return "bad-version:" + secret, true
 		default:
 			return "", false
@@ -180,7 +180,7 @@ func TestLoadFromRejectsInvalidValuesWithoutLeakingSecrets(t *testing.T) {
 func TestValidateRequiresConfiguredActiveEncryptionKey(t *testing.T) {
 	t.Parallel()
 	cfg := Default()
-	cfg.Database.URL = "postgres://example/teldrive"
+	cfg.Database.URL = "postgres://example/t313dr1v3"
 	cfg.Encryption.ActiveKeyVersion = 3
 	cfg.Encryption.Keys = map[int32]string{2: "other"}
 	if err := cfg.Validate(); !errors.Is(err, ErrInvalid) {
@@ -244,12 +244,12 @@ func TestParseEncryptionKeysRejectsDuplicates(t *testing.T) {
 }
 
 func TestLoadUsesProcessEnvironment(t *testing.T) {
-	t.Setenv("TELDRIVE_DATABASE_URL", "postgres://example/process")
-	t.Setenv("TELDRIVE_TELEGRAM_APP_ID", "12345")
-	t.Setenv("TELDRIVE_TELEGRAM_APP_HASH", "telegram-app-hash")
-	t.Setenv("TELDRIVE_SECURITY_SIGNING_KEY", "0123456789abcdef0123456789abcdef")
-	t.Setenv("TELDRIVE_SECURITY_DATA_KEY", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
-	t.Setenv("TELDRIVE_TELEGRAM_UPLOAD_THREADS", "4")
+	t.Setenv("T313DR1V3_DATABASE_URL", "postgres://example/process")
+	t.Setenv("T313DR1V3_TELEGRAM_APP_ID", "12345")
+	t.Setenv("T313DR1V3_TELEGRAM_APP_HASH", "telegram-app-hash")
+	t.Setenv("T313DR1V3_SECURITY_SIGNING_KEY", "0123456789abcdef0123456789abcdef")
+	t.Setenv("T313DR1V3_SECURITY_DATA_KEY", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+	t.Setenv("T313DR1V3_TELEGRAM_UPLOAD_THREADS", "4")
 	cfg, err := Load()
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
@@ -266,17 +266,17 @@ func TestLoadFromRejectsMalformedScalarValues(t *testing.T) {
 		key   string
 		value string
 	}{
-		{name: "duration", key: "TELDRIVE_HTTP_READ_TIMEOUT", value: "tomorrow"},
-		{name: "boolean", key: "TELDRIVE_TELEGRAM_AUTO_CHANNEL_CREATE", value: "sometimes"},
-		{name: "integer", key: "TELDRIVE_TELEGRAM_UPLOAD_THREADS", value: "many"},
-		{name: "int32", key: "TELDRIVE_DATABASE_MAX_CONNECTIONS", value: "huge"},
-		{name: "int64", key: "TELDRIVE_TELEGRAM_CHANNEL_PART_LIMIT", value: "lots"},
+		{name: "duration", key: "T313DR1V3_HTTP_READ_TIMEOUT", value: "tomorrow"},
+		{name: "boolean", key: "T313DR1V3_TELEGRAM_AUTO_CHANNEL_CREATE", value: "sometimes"},
+		{name: "integer", key: "T313DR1V3_TELEGRAM_UPLOAD_THREADS", value: "many"},
+		{name: "int32", key: "T313DR1V3_DATABASE_MAX_CONNECTIONS", value: "huge"},
+		{name: "int64", key: "T313DR1V3_TELEGRAM_CHANNEL_PART_LIMIT", value: "lots"},
 	}
 	for _, test := range invalid {
 		t.Run(test.name, func(t *testing.T) {
 			_, err := LoadFrom(func(key string) (string, bool) {
-				if key == "TELDRIVE_DATABASE_URL" {
-					return "postgres://example/teldrive", true
+				if key == "T313DR1V3_DATABASE_URL" {
+					return "postgres://example/t313dr1v3", true
 				}
 				if key == test.key {
 					return test.value, true
@@ -323,7 +323,7 @@ func TestValidateCoversAllCriticalStartupConstraints(t *testing.T) {
 	}
 
 	valid := Default()
-	valid.Database.URL = "postgres://example/teldrive"
+	valid.Database.URL = "postgres://example/t313dr1v3"
 	valid.Telegram.AppID = 12345
 	valid.Telegram.AppHash = "telegram-app-hash"
 	valid.Security.SigningKey = "0123456789abcdef0123456789abcdef"
@@ -341,7 +341,7 @@ func TestLoaderPrecedenceFileEnvironmentAndFlags(t *testing.T) {
 http:
   address: "127.0.0.1:7000"
 database:
-  url: "postgres://file/teldrive"
+  url: "postgres://file/t313dr1v3"
 telegram:
   app-id: 100
   app-hash: "from-file"
@@ -354,8 +354,8 @@ security:
 		t.Fatal(err)
 	}
 	env := map[string]string{
-		"TELDRIVE_HTTP_ADDRESS":            "127.0.0.1:8000",
-		"TELDRIVE_TELEGRAM_UPLOAD_THREADS": "5",
+		"T313DR1V3_HTTP_ADDRESS":            "127.0.0.1:8000",
+		"T313DR1V3_TELEGRAM_UPLOAD_THREADS": "5",
 	}
 	loader := newLoader(func(key string) (string, bool) {
 		value, ok := env[key]
@@ -383,7 +383,7 @@ security:
 	if cfg.Jobs.RunWorkers {
 		t.Fatal("jobs-run-workers flag was not applied")
 	}
-	if cfg.Database.URL != "postgres://file/teldrive" || cfg.Telegram.AppHash != "from-file" {
+	if cfg.Database.URL != "postgres://file/t313dr1v3" || cfg.Telegram.AppHash != "from-file" {
 		t.Fatalf("config file values not loaded: %#v", cfg)
 	}
 }

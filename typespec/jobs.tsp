@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 enum JobState {
   available: "available",
@@ -167,7 +167,7 @@ model PeriodicJobUpdate {
 
 @tag("Jobs")
 @route("/v1/jobs")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Jobs {
   @get
   @operationId("listJobs")
@@ -256,7 +256,7 @@ namespace Jobs {
 
 @tag("Periodic Jobs")
 @route("/v1/periodic-jobs")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace PeriodicJobs {
   @get
   @operationId("listPeriodicJobs")

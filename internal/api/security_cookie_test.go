@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
 )
 
 type cookieTestAuthenticator struct {

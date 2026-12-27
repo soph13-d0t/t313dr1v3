@@ -21,7 +21,7 @@ type Handler interface {
 	AbortUpload(ctx context.Context, params AbortUploadParams) (AbortUploadRes, error)
 	// ApplySystemUpdate implements applySystemUpdate operation.
 	//
-	// Download, verify, and apply a TelDrive release update, then restart the server process.
+	// Download, verify, and apply a t313dr1v3 release update, then restart the server process.
 	//
 	// POST /v1/system/update
 	ApplySystemUpdate(ctx context.Context, req OptSystemUpdateRequest) (ApplySystemUpdateRes, error)
@@ -240,7 +240,7 @@ type Handler interface {
 	GetStorageStats(ctx context.Context) (GetStorageStatsRes, error)
 	// GetSystemUpdate implements getSystemUpdate operation.
 	//
-	// Check whether a newer TelDrive release is available and whether in-place self-update is supported.
+	// Check whether a newer t313dr1v3 release is available and whether in-place self-update is supported.
 	//
 	// GET /v1/system/update
 	GetSystemUpdate(ctx context.Context, params GetSystemUpdateParams) (GetSystemUpdateRes, error)
@@ -352,7 +352,7 @@ type Handler interface {
 	ListPublicShareFiles(ctx context.Context, params ListPublicShareFilesParams) (ListPublicShareFilesRes, error)
 	// ListSessions implements listSessions operation.
 	//
-	// List all TelDrive sessions for the authenticated Telegram account.
+	// List all t313dr1v3 sessions for the authenticated Telegram account.
 	//
 	// GET /v1/sessions
 	ListSessions(ctx context.Context, params ListSessionsParams) (ListSessionsRes, error)
@@ -495,7 +495,7 @@ type Handler interface {
 	RevokeFileAccessGrant(ctx context.Context, params RevokeFileAccessGrantParams) (RevokeFileAccessGrantRes, error)
 	// RevokeSession implements revokeSession operation.
 	//
-	// Revoke one TelDrive session. Revoking the current session invalidates its bearer token immediately.
+	// Revoke one t313dr1v3 session. Revoking the current session invalidates its bearer token immediately.
 	//
 	// DELETE /v1/sessions/{sessionId}
 	RevokeSession(ctx context.Context, params RevokeSessionParams) (RevokeSessionRes, error)

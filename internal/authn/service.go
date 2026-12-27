@@ -18,10 +18,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/principal"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/principal"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
 )
 
 var (
@@ -761,7 +761,7 @@ func hashToken(value string) []byte {
 }
 
 func flowLockID(id uuid.UUID) int64 {
-	digest := sha256.Sum256(append([]byte("teldrive/login-flow/"), id[:]...))
+	digest := sha256.Sum256(append([]byte("t313dr1v3/login-flow/"), id[:]...))
 	return int64(binary.BigEndian.Uint64(digest[:8]))
 }
 

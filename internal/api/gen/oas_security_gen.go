@@ -424,7 +424,7 @@ func (s *Server) securityBearerAuth(ctx context.Context, operationName Operation
 
 func (s *Server) securityCookieAuth(ctx context.Context, operationName OperationName, req *http.Request) (context.Context, bool, error) {
 	var t CookieAuth
-	const parameterName = "teldrive_access"
+	const parameterName = "t313dr1v3_access"
 	var value string
 	switch cookie, err := req.Cookie(parameterName); {
 	case err == nil: // if NO error

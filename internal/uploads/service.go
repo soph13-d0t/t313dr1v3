@@ -16,9 +16,9 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/treehash"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/treehash"
 )
 
 const (
@@ -705,8 +705,8 @@ func splitUploadName(name string) (string, string) {
 }
 
 func uploadDestinationLockID(session *sqlcgen.UploadSession) int64 {
-	input := make([]byte, 0, 8+16+len("teldrive/upload-destination/"))
-	input = append(input, []byte("teldrive/upload-destination/")...)
+	input := make([]byte, 0, 8+16+len("t313dr1v3/upload-destination/"))
+	input = append(input, []byte("t313dr1v3/upload-destination/")...)
 	var user [8]byte
 	binary.BigEndian.PutUint64(user[:], uint64(session.UserID))
 	input = append(input, user[:]...)

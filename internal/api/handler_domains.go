@@ -11,15 +11,15 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/authn"
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/channels"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/fileops"
-	"github.com/tgdrive/teldrive/v2/internal/shares"
-	"github.com/tgdrive/teldrive/v2/internal/transfer"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/channels"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/fileops"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/shares"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/transfer"
 )
 
 func (h *Handler) TelegramLoginStart(ctx context.Context, req *gen.TelegramLoginStartRequest, params gen.TelegramLoginStartParams) (gen.TelegramLoginStartRes, error) {
@@ -742,7 +742,7 @@ func (h *Handler) HeadPublicShare(ctx context.Context, params gen.HeadPublicShar
 	if h.Shares == nil {
 		return nil, mapServiceError(ErrOperationUnavailable)
 	}
-	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or("")})
+	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or("")})
 	if err != nil {
 		return nil, mapServiceError(err)
 	}
@@ -760,7 +760,7 @@ func (h *Handler) HeadPublicShareLegacy(ctx context.Context, params gen.HeadPubl
 	if h.Shares == nil {
 		return nil, mapServiceError(ErrOperationUnavailable)
 	}
-	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or("")})
+	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or("")})
 	if err != nil {
 		return nil, mapServiceError(err)
 	}
@@ -779,7 +779,7 @@ func (h *Handler) HeadPublicShareFile(ctx context.Context, params gen.HeadPublic
 		return nil, mapServiceError(ErrOperationUnavailable)
 	}
 	fileID := googleUUID(params.FileId)
-	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or(""), FileID: &fileID})
+	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or(""), FileID: &fileID})
 	if err != nil {
 		return nil, mapServiceError(err)
 	}
@@ -798,7 +798,7 @@ func (h *Handler) HeadPublicShareFileLegacy(ctx context.Context, params gen.Head
 		return nil, mapServiceError(ErrOperationUnavailable)
 	}
 	fileID := googleUUID(params.FileId)
-	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.TeldriveShareDownload.Or(""), FileID: &fileID})
+	resolved, err := h.Shares.ResolveContent(ctx, shares.ContentRequest{Token: params.Token, Password: params.XSharePassword.Or(""), Session: params.T313dr1v3ShareDownload.Or(""), FileID: &fileID})
 	if err != nil {
 		return nil, mapServiceError(err)
 	}

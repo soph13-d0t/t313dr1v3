@@ -11,7 +11,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	embeddedui "github.com/tgdrive/teldrive/v2/ui"
+	embeddedui "github.com/soph13-d0t/t313dr1v3/v2/ui"
 )
 
 func newWebUIHandler() (http.Handler, error) {

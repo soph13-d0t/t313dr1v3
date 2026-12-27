@@ -6,10 +6,10 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
 )
 
-const shareDownloadCookieName = "teldrive_share_download"
+const shareDownloadCookieName = "t313dr1v3_share_download"
 
 func (h *Handler) AuthorizePublicShareDownload(ctx context.Context, params gen.AuthorizePublicShareDownloadParams) (gen.AuthorizePublicShareDownloadRes, error) {
 	if h.Shares == nil {

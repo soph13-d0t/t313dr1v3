@@ -1,10 +1,11 @@
 openapi: 3.0.0
 info:
-  title: TelDrive API
+  title: t313dr1v3 API
   version: 1.0.0
   summary: Telegram-backed cloud drive API
   description: >-
-    Backend-first API for rclone and other TelDrive clients. Upload sessions are
+    Backend-first API for rclone and other t313dr1v3 clients. Upload sessions
+    are
 
     durable, API instances are stateless, and completed files are immediately
     readable.
@@ -69,7 +70,7 @@ paths:
   /v1/system/update:
     get:
       operationId: getSystemUpdate
-      description: Check whether a newer TelDrive release is available and whether
+      description: Check whether a newer t313dr1v3 release is available and whether
         in-place self-update is supported.
       parameters:
         - name: refresh
@@ -117,8 +118,8 @@ paths:
         - ExternalApiKeyAuth: []
     post:
       operationId: applySystemUpdate
-      description: Download, verify, and apply a TelDrive release update, then restart
-        the server process.
+      description: Download, verify, and apply a t313dr1v3 release update, then
+        restart the server process.
       parameters: []
       responses:
         "200":
@@ -1164,7 +1165,7 @@ paths:
   /v1/sessions:
     get:
       operationId: listSessions
-      description: List all TelDrive sessions for the authenticated Telegram account.
+      description: List all t313dr1v3 sessions for the authenticated Telegram account.
       parameters:
         - $ref: "#/components/parameters/CursorQuery.cursor"
         - $ref: "#/components/parameters/CursorQuery.limit"
@@ -1198,7 +1199,7 @@ paths:
   /v1/sessions/{sessionId}:
     delete:
       operationId: revokeSession
-      description: Revoke one TelDrive session. Revoking the current session
+      description: Revoke one t313dr1v3 session. Revoking the current session
         invalidates its bearer token immediately.
       parameters:
         - name: sessionId
@@ -6114,7 +6115,7 @@ components:
       schema:
         $ref: "#/components/schemas/Uuid"
     RefreshCookie:
-      name: teldrive_refresh
+      name: t313dr1v3_refresh
       in: cookie
       required: true
       schema:
@@ -6388,7 +6389,7 @@ components:
         maxLength: 512
       explode: false
     ShareDownloadCookie:
-      name: teldrive_share_download
+      name: t313dr1v3_share_download
       in: cookie
       required: false
       schema:
@@ -8555,7 +8556,7 @@ components:
     CookieAuth:
       type: apiKey
       in: cookie
-      name: teldrive_access
+      name: t313dr1v3_access
     ExternalApiKeyAuth:
       type: apiKey
       in: header
@@ -8566,5 +8567,5 @@ components:
       name: ticket
 servers:
   - url: /api
-    description: Current TelDrive server
+    description: Current t313dr1v3 server
     variables: {}

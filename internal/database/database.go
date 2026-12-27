@@ -15,30 +15,32 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/riverqueue/river/rivermigrate"
 
-	"github.com/tgdrive/teldrive/v2/db/migrations"
+	"github.com/soph13-d0t/t313dr1v3/v2/db/migrations"
 )
 
 const (
 	defaultConnectTimeout = 10 * time.Second
-	DefaultSchema         = "teldrive"
+	// Storage layout, not branding: databases created before the rename
+	// live in this schema, so the default stays unchanged.
+	DefaultSchema = "teldrive"
 )
 
 var schemaNamePattern = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
 
-var ErrLegacySchema = errors.New("legacy TelDrive schema detected")
+var ErrLegacySchema = errors.New("legacy t313dr1v3 schema detected")
 
-// Config controls the PostgreSQL connection pool used by TelDrive.
+// Config controls the PostgreSQL connection pool used by t313dr1v3.
 type Config struct {
 	URL                 string        `koanf:"url" default:"" validate:"required" description:"PostgreSQL connection URL"`
-	Schema              string        `koanf:"schema" default:"teldrive" validate:"required" description:"PostgreSQL schema for all TelDrive and River tables"`
-	ApplicationName     string        `koanf:"application-name" default:"teldrive-v2" validate:"required" description:"PostgreSQL application name"`
+	Schema              string        `koanf:"schema" default:"teldrive" validate:"required" description:"PostgreSQL schema for all t313dr1v3 and River tables"`
+	ApplicationName     string        `koanf:"application-name" default:"t313dr1v3-v2" validate:"required" description:"PostgreSQL application name"`
 	MaxConnections      int32         `koanf:"max-connections" default:"25" validate:"gte=1" description:"Maximum PostgreSQL connections"`
 	MinConnections      int32         `koanf:"min-connections" default:"2" validate:"gte=0" description:"Minimum PostgreSQL connections"`
 	MaxConnectionIdle   time.Duration `koanf:"max-connection-idle" default:"5m" validate:"gte=0" description:"Maximum idle time for a PostgreSQL connection"`
 	MaxConnectionLife   time.Duration `koanf:"max-connection-life" default:"30m" validate:"gte=0" description:"Maximum lifetime for a PostgreSQL connection"`
 	HealthCheckInterval time.Duration `koanf:"health-check-interval" default:"30s" validate:"gt=0" description:"PostgreSQL pool health-check interval"`
 	ConnectTimeout      time.Duration `koanf:"connect-timeout" default:"10s" validate:"gt=0" description:"PostgreSQL connection timeout"`
-	AutoMigrateLegacy   bool          `koanf:"auto-migrate-legacy" default:"true" description:"Automatically migrate a detected TelDrive v1 database during startup"`
+	AutoMigrateLegacy   bool          `koanf:"auto-migrate-legacy" default:"true" description:"Automatically migrate a detected t313dr1v3 v1 database during startup"`
 	AllowLegacySchema   bool          `koanf:"-"`
 }
 
@@ -115,7 +117,7 @@ func Open(ctx context.Context, cfg Config) (*pgxpool.Pool, error) {
 	return pool, nil
 }
 
-// Migrate applies the embedded TelDrive, River, and RiverPro migrations. Every
+// Migrate applies the embedded t313dr1v3, River, and RiverPro migrations. Every
 // migration line is versioned and safe to call repeatedly.
 func Migrate(ctx context.Context, cfg Config) error {
 	cfg = cfg.withDefaults()

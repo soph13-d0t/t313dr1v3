@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
 type StorageDashboard struct {

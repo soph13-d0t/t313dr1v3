@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/riverqueue/river"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestRunPeriodicJobPreservesScheduleAndUsesSavedSettings(t *testing.T) {

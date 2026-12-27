@@ -16,7 +16,7 @@ export { APP_LOCALES };
 
 // Outside an account this is the only locale source; signed-in pages use the
 // server value and mirror it here for first paint.
-const STORAGE_KEY = "teldrive-locale";
+const STORAGE_KEY = "t313dr1v3-locale";
 
 function detectLocale(): AppLocale {
   try {

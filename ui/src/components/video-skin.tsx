@@ -140,12 +140,12 @@ export function VideoSkin({
     video.textTracks.addEventListener("change", apply);
     video.textTracks.addEventListener("addtrack", apply);
     video.addEventListener("loadedmetadata", apply);
-    video.addEventListener("teldrive:subtitle-cues-change", apply);
+    video.addEventListener("t313dr1v3:subtitle-cues-change", apply);
     return () => {
       video.textTracks.removeEventListener("change", apply);
       video.textTracks.removeEventListener("addtrack", apply);
       video.removeEventListener("loadedmetadata", apply);
-      video.removeEventListener("teldrive:subtitle-cues-change", apply);
+      video.removeEventListener("t313dr1v3:subtitle-cues-change", apply);
       for (const track of captionTracks())
         for (const cue of track.cues ?? []) {
           const original = originals.get(cue);

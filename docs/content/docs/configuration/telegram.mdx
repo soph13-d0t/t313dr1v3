@@ -3,7 +3,7 @@ title: Telegram
 description: Configure Telegram app credentials, rate limiting, NTP clock sync, concurrency, bot rotation, and proxies.
 ---
 
-Teldrive ships with public Telegram application credentials and works out of the box. See the [configuration reference](/configuration/reference#telegram) for every default value.
+t313dr1v3 ships with public Telegram application credentials and works out of the box. See the [configuration reference](/configuration/reference#telegram) for every default value.
 
 ## Custom Telegram application (optional)
 
@@ -22,8 +22,8 @@ app-hash = "0123456789abcdef0123456789abcdef"
 ```
 
 ```bash title="Environment"
-TELDRIVE_TELEGRAM_APP_ID=12345678
-TELDRIVE_TELEGRAM_APP_HASH=0123456789abcdef0123456789abcdef
+T313DR1V3_TELEGRAM_APP_ID=12345678
+T313DR1V3_TELEGRAM_APP_HASH=0123456789abcdef0123456789abcdef
 ```
 
 Keep `app-hash` private.
@@ -31,7 +31,7 @@ Keep `app-hash` private.
 ## Connection, rate limiting, and NTP
 
 - **Client-side rate limiting** (`telegram.rate-limit`, disabled by default): when enabled, enforces `rate-interval` and `rate-burst` **per Telegram account**—your user account and each bot get independent budgets, so adding bots increases total request capacity.
-- **NTP clock offset** (`telegram.ntp`, disabled by default): enable if host clock drift causes Telegram to reject messages (`telegram.ntp-server` defaults to `pool.ntp.org`). Teldrive queries NTP once at startup over direct outbound UDP (port 123, bypassing any Telegram proxy) and shares the offset across clients without altering the OS clock. If the initial query fails, startup fails; restart Teldrive to refresh the offset.
+- **NTP clock offset** (`telegram.ntp`, disabled by default): enable if host clock drift causes Telegram to reject messages (`telegram.ntp-server` defaults to `pool.ntp.org`). t313dr1v3 queries NTP once at startup over direct outbound UDP (port 123, bypassing any Telegram proxy) and shares the offset across clients without altering the OS clock. If the initial query fails, startup fails; restart t313dr1v3 to refresh the offset.
 
 ## Uploads and downloads
 
@@ -48,10 +48,10 @@ Key transfer concurrency knobs:
 
 ## Bot rotation and failure handling
 
-Teldrive routes each upload or download to the eligible bot with the fewest active connections on the current instance. Ties break using `telegram.bot-rotation-backend`:
+t313dr1v3 routes each upload or download to the eligible bot with the fewest active connections on the current instance. Ties break using `telegram.bot-rotation-backend`:
 
 - `memory` (default) — single-instance deployments
-- `database` — coordinates tie-breaking across multiple Teldrive instances
+- `database` — coordinates tie-breaking across multiple t313dr1v3 instances
 
 How bot errors are handled:
 

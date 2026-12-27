@@ -8,11 +8,11 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
-const BotHealthKind = "teldrive_check_bot_health"
+const BotHealthKind = "t313dr1v3_check_bot_health"
 
 type BotHealthArgs struct{}
 

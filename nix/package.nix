@@ -1,6 +1,6 @@
 { lib, stdenv, installShellFiles, buildGoModule, version, commit, buildDate, uiDist }:
 buildGoModule {
-  pname = "teldrive";
+  pname = "t313dr1v3";
   inherit version;
   src = lib.cleanSourceWith {
     src = ../.;
@@ -15,7 +15,7 @@ buildGoModule {
       ]);
   };
   vendorHash = "sha256-djM9xjlFwxNY9VaKZYQBBaJZGvExbnCgiwfsYAnvRZA=";
-  subPackages = [ "cmd/teldrive" ];
+  subPackages = [ "cmd/t313dr1v3" ];
   env.CGO_ENABLED = "0";
   ldflags = [
     "-s"
@@ -31,9 +31,9 @@ buildGoModule {
   doCheck = false;
   nativeBuildInputs = [ installShellFiles ];
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd teldrive \
-      --bash <($out/bin/teldrive completion bash) \
-      --zsh <($out/bin/teldrive completion zsh) \
-      --fish <($out/bin/teldrive completion fish)
+    installShellCompletion --cmd t313dr1v3 \
+      --bash <($out/bin/t313dr1v3 completion bash) \
+      --zsh <($out/bin/t313dr1v3 completion zsh) \
+      --fish <($out/bin/t313dr1v3 completion fish)
   '';
 }

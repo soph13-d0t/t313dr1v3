@@ -12,12 +12,12 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
 )
 
 const (
-	PurgeSweepKind = "teldrive_purge_pending_files"
+	PurgeSweepKind = "t313dr1v3_purge_pending_files"
 	PurgeQueue     = CleanupQueue
 )
 

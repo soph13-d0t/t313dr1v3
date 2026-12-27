@@ -16,9 +16,9 @@ import (
 	"github.com/gotd/td/tg"
 	"github.com/gotd/td/tgerr"
 
-	"github.com/tgdrive/teldrive/v2/internal/authn"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	"github.com/tgdrive/teldrive/v2/internal/telethonsession"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telethonsession"
 )
 
 type loginState struct {

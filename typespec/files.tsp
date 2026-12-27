@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 enum FileKind {
   file: "file",
@@ -368,7 +368,7 @@ model FileHeadResponse {
 
 @tag("Files")
 @route("/v1/files")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Files {
   /** List one folder or search within the authenticated user's drive. */
   @get
@@ -614,7 +614,7 @@ namespace Files {
 
 @tag("Folders")
 @route("/v1/folders")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Folders {
   @post
   @operationId("createFolder")

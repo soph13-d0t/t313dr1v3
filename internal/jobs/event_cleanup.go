@@ -10,10 +10,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
-const EventCleanupKind = "teldrive_cleanup_user_events"
+const EventCleanupKind = "t313dr1v3_cleanup_user_events"
 
 var ErrEventCleanupNotConfigured = errors.New("event cleanup worker is not configured")
 

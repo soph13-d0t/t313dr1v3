@@ -3495,10 +3495,10 @@ func decodeDownloadFileLegacyParams(args [1]string, argsEscaped bool, r *http.Re
 
 // DownloadPublicShareParams is parameters of downloadPublicShare operation.
 type DownloadPublicShareParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Range                 OptString `json:",omitempty,omitzero"`
-	IfNoneMatch           OptETag   `json:",omitempty,omitzero"`
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Range                  OptString `json:",omitempty,omitzero"`
+	IfNoneMatch            OptETag   `json:",omitempty,omitzero"`
 	// Force a browser download instead of inline display.
 	Download OptFileContentRequestOptionsDownload `json:",omitempty,omitzero"`
 	// Alias for download=1.
@@ -3519,11 +3519,11 @@ func unpackDownloadPublicShareParams(packed middleware.Parameters) (params Downl
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -3622,15 +3622,15 @@ func decodeDownloadPublicShareParams(args [2]string, argsEscaped bool, r *http.R
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -3642,12 +3642,12 @@ func decodeDownloadPublicShareParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -3656,7 +3656,7 @@ func decodeDownloadPublicShareParams(args [2]string, argsEscaped bool, r *http.R
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -3953,10 +3953,10 @@ func decodeDownloadPublicShareParams(args [2]string, argsEscaped bool, r *http.R
 
 // DownloadPublicShareFileParams is parameters of downloadPublicShareFile operation.
 type DownloadPublicShareFileParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Range                 OptString `json:",omitempty,omitzero"`
-	IfNoneMatch           OptETag   `json:",omitempty,omitzero"`
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Range                  OptString `json:",omitempty,omitzero"`
+	IfNoneMatch            OptETag   `json:",omitempty,omitzero"`
 	// Force a browser download instead of inline display.
 	Download OptFileContentRequestOptionsDownload `json:",omitempty,omitzero"`
 	// Alias for download=1.
@@ -3978,11 +3978,11 @@ func unpackDownloadPublicShareFileParams(packed middleware.Parameters) (params D
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -4088,15 +4088,15 @@ func decodeDownloadPublicShareFileParams(args [3]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -4108,12 +4108,12 @@ func decodeDownloadPublicShareFileParams(args [3]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -4122,7 +4122,7 @@ func decodeDownloadPublicShareFileParams(args [3]string, argsEscaped bool, r *ht
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -4471,10 +4471,10 @@ func decodeDownloadPublicShareFileParams(args [3]string, argsEscaped bool, r *ht
 
 // DownloadPublicShareFileLegacyParams is parameters of downloadPublicShareFileLegacy operation.
 type DownloadPublicShareFileLegacyParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Range                 OptString `json:",omitempty,omitzero"`
-	IfNoneMatch           OptETag   `json:",omitempty,omitzero"`
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Range                  OptString `json:",omitempty,omitzero"`
+	IfNoneMatch            OptETag   `json:",omitempty,omitzero"`
 	// Force a browser download instead of inline display.
 	Download OptFileContentRequestOptionsDownload `json:",omitempty,omitzero"`
 	// Alias for download=1.
@@ -4495,11 +4495,11 @@ func unpackDownloadPublicShareFileLegacyParams(packed middleware.Parameters) (pa
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -4598,15 +4598,15 @@ func decodeDownloadPublicShareFileLegacyParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -4618,12 +4618,12 @@ func decodeDownloadPublicShareFileLegacyParams(args [2]string, argsEscaped bool,
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -4632,7 +4632,7 @@ func decodeDownloadPublicShareFileLegacyParams(args [2]string, argsEscaped bool,
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -4936,10 +4936,10 @@ func decodeDownloadPublicShareFileLegacyParams(args [2]string, argsEscaped bool,
 
 // DownloadPublicShareLegacyParams is parameters of downloadPublicShareLegacy operation.
 type DownloadPublicShareLegacyParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Range                 OptString `json:",omitempty,omitzero"`
-	IfNoneMatch           OptETag   `json:",omitempty,omitzero"`
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Range                  OptString `json:",omitempty,omitzero"`
+	IfNoneMatch            OptETag   `json:",omitempty,omitzero"`
 	// Force a browser download instead of inline display.
 	Download OptFileContentRequestOptionsDownload `json:",omitempty,omitzero"`
 	// Alias for download=1.
@@ -4959,11 +4959,11 @@ func unpackDownloadPublicShareLegacyParams(packed middleware.Parameters) (params
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -5055,15 +5055,15 @@ func decodeDownloadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -5075,12 +5075,12 @@ func decodeDownloadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -5089,7 +5089,7 @@ func decodeDownloadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -6092,10 +6092,10 @@ func decodeHeadFileLegacyParams(args [1]string, argsEscaped bool, r *http.Reques
 
 // HeadPublicShareParams is parameters of headPublicShare operation.
 type HeadPublicShareParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Token                 string
-	FileName              string
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Token                  string
+	FileName               string
 }
 
 func unpackHeadPublicShareParams(packed middleware.Parameters) (params HeadPublicShareParams) {
@@ -6110,11 +6110,11 @@ func unpackHeadPublicShareParams(packed middleware.Parameters) (params HeadPubli
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -6176,15 +6176,15 @@ func decodeHeadPublicShareParams(args [2]string, argsEscaped bool, r *http.Reque
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -6196,12 +6196,12 @@ func decodeHeadPublicShareParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -6210,7 +6210,7 @@ func decodeHeadPublicShareParams(args [2]string, argsEscaped bool, r *http.Reque
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -6310,11 +6310,11 @@ func decodeHeadPublicShareParams(args [2]string, argsEscaped bool, r *http.Reque
 
 // HeadPublicShareFileParams is parameters of headPublicShareFile operation.
 type HeadPublicShareFileParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Token                 string
-	FileId                UUID
-	FileName              string
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Token                  string
+	FileId                 UUID
+	FileName               string
 }
 
 func unpackHeadPublicShareFileParams(packed middleware.Parameters) (params HeadPublicShareFileParams) {
@@ -6329,11 +6329,11 @@ func unpackHeadPublicShareFileParams(packed middleware.Parameters) (params HeadP
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -6402,15 +6402,15 @@ func decodeHeadPublicShareFileParams(args [3]string, argsEscaped bool, r *http.R
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -6422,12 +6422,12 @@ func decodeHeadPublicShareFileParams(args [3]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -6436,7 +6436,7 @@ func decodeHeadPublicShareFileParams(args [3]string, argsEscaped bool, r *http.R
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -6588,10 +6588,10 @@ func decodeHeadPublicShareFileParams(args [3]string, argsEscaped bool, r *http.R
 
 // HeadPublicShareFileLegacyParams is parameters of headPublicShareFileLegacy operation.
 type HeadPublicShareFileLegacyParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Token                 string
-	FileId                UUID
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Token                  string
+	FileId                 UUID
 }
 
 func unpackHeadPublicShareFileLegacyParams(packed middleware.Parameters) (params HeadPublicShareFileLegacyParams) {
@@ -6606,11 +6606,11 @@ func unpackHeadPublicShareFileLegacyParams(packed middleware.Parameters) (params
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -6672,15 +6672,15 @@ func decodeHeadPublicShareFileLegacyParams(args [2]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -6692,12 +6692,12 @@ func decodeHeadPublicShareFileLegacyParams(args [2]string, argsEscaped bool, r *
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -6706,7 +6706,7 @@ func decodeHeadPublicShareFileLegacyParams(args [2]string, argsEscaped bool, r *
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -6813,9 +6813,9 @@ func decodeHeadPublicShareFileLegacyParams(args [2]string, argsEscaped bool, r *
 
 // HeadPublicShareLegacyParams is parameters of headPublicShareLegacy operation.
 type HeadPublicShareLegacyParams struct {
-	XSharePassword        OptString `json:",omitempty,omitzero"`
-	TeldriveShareDownload OptString `json:",omitempty,omitzero"`
-	Token                 string
+	XSharePassword         OptString `json:",omitempty,omitzero"`
+	T313dr1v3ShareDownload OptString `json:",omitempty,omitzero"`
+	Token                  string
 }
 
 func unpackHeadPublicShareLegacyParams(packed middleware.Parameters) (params HeadPublicShareLegacyParams) {
@@ -6830,11 +6830,11 @@ func unpackHeadPublicShareLegacyParams(packed middleware.Parameters) (params Hea
 	}
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 		}
 		if v, ok := packed[key]; ok {
-			params.TeldriveShareDownload = v.(OptString)
+			params.T313dr1v3ShareDownload = v.(OptString)
 		}
 	}
 	{
@@ -6889,15 +6889,15 @@ func decodeHeadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *http
 			Err:  err,
 		}
 	}
-	// Decode cookie: teldrive_share_download.
+	// Decode cookie: t313dr1v3_share_download.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_share_download",
+			Name:    "t313dr1v3_share_download",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
 			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotTeldriveShareDownloadVal string
+				var paramsDotT313dr1v3ShareDownloadVal string
 				if err := func() error {
 					val, err := d.DecodeValue()
 					if err != nil {
@@ -6909,12 +6909,12 @@ func decodeHeadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *http
 						return err
 					}
 
-					paramsDotTeldriveShareDownloadVal = c
+					paramsDotT313dr1v3ShareDownloadVal = c
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.TeldriveShareDownload.SetTo(paramsDotTeldriveShareDownloadVal)
+				params.T313dr1v3ShareDownload.SetTo(paramsDotT313dr1v3ShareDownloadVal)
 				return nil
 			}); err != nil {
 				return err
@@ -6923,7 +6923,7 @@ func decodeHeadPublicShareLegacyParams(args [1]string, argsEscaped bool, r *http
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_share_download",
+			Name: "t313dr1v3_share_download",
 			In:   "cookie",
 			Err:  err,
 		}
@@ -11576,26 +11576,26 @@ func decodePutUploadPartParams(args [2]string, argsEscaped bool, r *http.Request
 
 // RefreshCookieSessionParams is parameters of refreshCookieSession operation.
 type RefreshCookieSessionParams struct {
-	TeldriveRefresh string
+	T313dr1v3Refresh string
 }
 
 func unpackRefreshCookieSessionParams(packed middleware.Parameters) (params RefreshCookieSessionParams) {
 	{
 		key := middleware.ParameterKey{
-			Name: "teldrive_refresh",
+			Name: "t313dr1v3_refresh",
 			In:   "cookie",
 		}
-		params.TeldriveRefresh = packed[key].(string)
+		params.T313dr1v3Refresh = packed[key].(string)
 	}
 	return params
 }
 
 func decodeRefreshCookieSessionParams(args [0]string, argsEscaped bool, r *http.Request) (params RefreshCookieSessionParams, _ error) {
 	c := uri.NewCookieDecoder(r)
-	// Decode cookie: teldrive_refresh.
+	// Decode cookie: t313dr1v3_refresh.
 	if err := func() error {
 		cfg := uri.CookieParameterDecodingConfig{
-			Name:    "teldrive_refresh",
+			Name:    "t313dr1v3_refresh",
 			Explode: false,
 		}
 		if err := c.HasParam(cfg); err == nil {
@@ -11610,7 +11610,7 @@ func decodeRefreshCookieSessionParams(args [0]string, argsEscaped bool, r *http.
 					return err
 				}
 
-				params.TeldriveRefresh = c
+				params.T313dr1v3Refresh = c
 				return nil
 			}); err != nil {
 				return err
@@ -11621,7 +11621,7 @@ func decodeRefreshCookieSessionParams(args [0]string, argsEscaped bool, r *http.
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
-			Name: "teldrive_refresh",
+			Name: "t313dr1v3_refresh",
 			In:   "cookie",
 			Err:  err,
 		}

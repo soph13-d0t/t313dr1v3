@@ -13,10 +13,10 @@ import (
 	"github.com/google/uuid"
 	varccache "github.com/tgdrive/varc/cache"
 
-	"github.com/tgdrive/teldrive/v2/internal/cache"
-	"github.com/tgdrive/teldrive/v2/internal/contentcrypto"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/cache"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/contentcrypto"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 var (

@@ -14,7 +14,7 @@ let
     ];
   };
   bunDeps = stdenv.mkDerivation {
-    pname = "teldrive-ui-node_modules";
+    pname = "t313dr1v3-ui-node_modules";
     inherit version;
     src = depsSrc;
     nativeBuildInputs = [ bun nodejs ];
@@ -44,7 +44,7 @@ let
   };
 in
 stdenv.mkDerivation {
-  pname = "teldrive-ui-dist";
+  pname = "t313dr1v3-ui-dist";
   inherit version;
   inherit src;
   nativeBuildInputs = [ bun nodejs ];

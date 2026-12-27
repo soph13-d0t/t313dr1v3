@@ -17,15 +17,15 @@ import (
 	"github.com/google/uuid"
 	varccache "github.com/tgdrive/varc/cache"
 
-	api "github.com/tgdrive/teldrive/v2/internal/api"
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/catalog"
-	"github.com/tgdrive/teldrive/v2/internal/health"
-	"github.com/tgdrive/teldrive/v2/internal/shares"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
-	"github.com/tgdrive/teldrive/v2/internal/transfer"
-	"github.com/tgdrive/teldrive/v2/internal/uploads"
+	api "github.com/soph13-d0t/t313dr1v3/v2/internal/api"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/catalog"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/health"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/shares"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/transfer"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/uploads"
 )
 
 func TestGeneratedServerUploadCompleteAndRangeDownload(t *testing.T) {
@@ -228,7 +228,7 @@ func testServerUploadCompleteAndRangeDownload(t *testing.T, cached bool) {
 		t.Fatalf("download authorization = %d, %s", authorized.Code, authorized.Body.String())
 	}
 	cookies := authorized.Result().Cookies()
-	if len(cookies) != 1 || cookies[0].Name != "teldrive_share_download" || !cookies[0].HttpOnly || cookies[0].Path != "/api"+sharePath+"/" {
+	if len(cookies) != 1 || cookies[0].Name != "t313dr1v3_share_download" || !cookies[0].HttpOnly || cookies[0].Path != "/api"+sharePath+"/" {
 		t.Fatalf("download cookies = %#v", cookies)
 	}
 	cookieHeader := cookies[0].Name + "=" + cookies[0].Value

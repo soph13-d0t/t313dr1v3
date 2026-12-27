@@ -17,14 +17,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	"github.com/tgdrive/teldrive/v2/internal/principal"
-	"github.com/tgdrive/teldrive/v2/internal/updater"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/principal"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/updater"
 )
 
 func TestSystemUpdateHandlers(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive")
+	exePath := filepath.Join(dir, "t313dr1v3")
 	if err := os.WriteFile(exePath, []byte("old-server"), 0o755); err != nil {
 		t.Fatalf("write old binary: %v", err)
 	}
@@ -33,26 +33,26 @@ func TestSystemUpdateHandlers(t *testing.T) {
 	gzw := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gzw)
 	payload := []byte("new-server-v2.3.0")
-	_ = tw.WriteHeader(&tar.Header{Name: "teldrive", Mode: 0o755, Size: int64(len(payload))})
+	_ = tw.WriteHeader(&tar.Header{Name: "t313dr1v3", Mode: 0o755, Size: int64(len(payload))})
 	_, _ = tw.Write(payload)
 	_ = tw.Close()
 	_ = gzw.Close()
 	archive := buf.Bytes()
 	sum := sha256.Sum256(archive)
-	assetName := "teldrive-v2.3.0-linux-amd64.tar.gz"
+	assetName := "t313dr1v3-v2.3.0-linux-amd64.tar.gz"
 	checksums := fmt.Sprintf("%s  %s\n", hex.EncodeToString(sum[:]), assetName)
 
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/repos/tgdrive/teldrive/releases/latest":
+		case "/repos/soph13-d0t/t313dr1v3/releases/latest":
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"tag_name": "v2.3.0",
-				"html_url": "https://github.com/tgdrive/teldrive/releases/tag/v2.3.0",
+				"html_url": "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.3.0",
 				"body":     "Release notes",
 				"assets": []map[string]string{
 					{"name": assetName, "browser_download_url": srv.URL + "/dl/" + assetName},
-					{"name": "teldrive_checksums.txt", "browser_download_url": srv.URL + "/dl/checksums"},
+					{"name": "t313dr1v3_checksums.txt", "browser_download_url": srv.URL + "/dl/checksums"},
 				},
 			})
 		case "/dl/" + assetName:

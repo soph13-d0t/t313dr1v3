@@ -52,10 +52,10 @@ func TestIsSupportedPlatformAndAssetName(t *testing.T) {
 	if IsSupportedPlatform("windows", "arm") || IsSupportedPlatform("freebsd", "amd64") {
 		t.Fatal("expected windows/arm and freebsd/amd64 to be unsupported")
 	}
-	if got := ExpectedAssetName("v2.3.0", "linux", "arm64"); got != "teldrive-v2.3.0-linux-arm64.tar.gz" {
+	if got := ExpectedAssetName("v2.3.0", "linux", "arm64"); got != "t313dr1v3-v2.3.0-linux-arm64.tar.gz" {
 		t.Fatalf("unexpected linux asset name: %s", got)
 	}
-	if got := ExpectedAssetName("v2.3.0", "windows", "amd64"); got != "teldrive-v2.3.0-windows-amd64.zip" {
+	if got := ExpectedAssetName("v2.3.0", "windows", "amd64"); got != "t313dr1v3-v2.3.0-windows-amd64.zip" {
 		t.Fatalf("unexpected windows asset name: %s", got)
 	}
 }
@@ -108,14 +108,14 @@ func sha256Hex(data []byte) string {
 
 func TestCheckAndApplyTarGz(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive")
+	exePath := filepath.Join(dir, "t313dr1v3")
 	if err := os.WriteFile(exePath, []byte("old-binary"), 0o755); err != nil {
 		t.Fatalf("write old binary: %v", err)
 	}
 
 	newPayload := []byte("new-binary-v2.1.0")
-	assetName := "teldrive-v2.1.0-linux-amd64.tar.gz"
-	archiveBytes := buildTarGz(t, "teldrive", newPayload)
+	assetName := "t313dr1v3-v2.1.0-linux-amd64.tar.gz"
+	archiveBytes := buildTarGz(t, "t313dr1v3", newPayload)
 	checksums := fmt.Sprintf("%s  %s\n", sha256Hex(archiveBytes), assetName)
 
 	var releaseHits atomic.Int32
@@ -124,11 +124,11 @@ func TestCheckAndApplyTarGz(t *testing.T) {
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/repos/tgdrive/teldrive/releases/latest":
+		case "/repos/soph13-d0t/t313dr1v3/releases/latest":
 			releaseHits.Add(1)
 			_ = json.NewEncoder(w).Encode(githubRelease{
 				TagName:     "v2.1.0",
-				HTMLURL:     "https://github.com/tgdrive/teldrive/releases/tag/v2.1.0",
+				HTMLURL:     "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.1.0",
 				Body:        "Bug fixes and self-update support.",
 				PublishedAt: &publishedAt,
 				Assets: []githubAsset{
@@ -189,14 +189,14 @@ func TestCheckAndApplyTarGz(t *testing.T) {
 
 func TestApplyZipAndChecksumMismatch(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive.exe")
+	exePath := filepath.Join(dir, "t313dr1v3.exe")
 	if err := os.WriteFile(exePath, []byte("old-win"), 0o755); err != nil {
 		t.Fatalf("write old binary: %v", err)
 	}
 
 	newPayload := []byte("new-win-v2.2.0")
-	assetName := "teldrive-v2.2.0-windows-amd64.zip"
-	archiveBytes := buildZip(t, "teldrive.exe", newPayload)
+	assetName := "t313dr1v3-v2.2.0-windows-amd64.zip"
+	archiveBytes := buildZip(t, "t313dr1v3.exe", newPayload)
 	badChecksums := fmt.Sprintf("%s  %s\n", sha256Hex([]byte("tampered")), assetName)
 	goodChecksums := fmt.Sprintf("%s  %s\n", sha256Hex(archiveBytes), assetName)
 
@@ -204,10 +204,10 @@ func TestApplyZipAndChecksumMismatch(t *testing.T) {
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/repos/tgdrive/teldrive/releases/tags/v2.2.0":
+		case "/repos/soph13-d0t/t313dr1v3/releases/tags/v2.2.0":
 			_ = json.NewEncoder(w).Encode(githubRelease{
 				TagName: "v2.2.0",
-				HTMLURL: "https://github.com/tgdrive/teldrive/releases/tag/v2.2.0",
+				HTMLURL: "https://github.com/soph13-d0t/t313dr1v3/releases/tag/v2.2.0",
 				Assets: []githubAsset{
 					{Name: assetName, BrowserDownloadURL: srv.URL + "/download/" + assetName},
 					{Name: checksumsAssetName, BrowserDownloadURL: srv.URL + "/download/" + checksumsAssetName},
@@ -260,7 +260,7 @@ func TestApplyZipAndChecksumMismatch(t *testing.T) {
 
 func TestEnvironmentBlocks(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive")
+	exePath := filepath.Join(dir, "t313dr1v3")
 	_ = os.WriteFile(exePath, []byte("bin"), 0o755)
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -310,18 +310,18 @@ func TestEnvironmentBlocks(t *testing.T) {
 
 func TestReleaseChannelOnlyRejectsPrereleases(t *testing.T) {
 	dir := t.TempDir()
-	exePath := filepath.Join(dir, "teldrive")
+	exePath := filepath.Join(dir, "t313dr1v3")
 	_ = os.WriteFile(exePath, []byte("bin"), 0o755)
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/repos/tgdrive/teldrive/releases/tags/v2.9.0-rc.1":
+		case "/repos/soph13-d0t/t313dr1v3/releases/tags/v2.9.0-rc.1":
 			_ = json.NewEncoder(w).Encode(githubRelease{
 				TagName:    "v2.9.0-rc.1",
 				Prerelease: true,
 				HTMLURL:    "https://example.com/v2.9.0-rc.1",
 			})
-		case "/repos/tgdrive/teldrive/releases/latest":
+		case "/repos/soph13-d0t/t313dr1v3/releases/latest":
 			_ = json.NewEncoder(w).Encode(githubRelease{
 				TagName: "v2.9.0",
 				HTMLURL: "https://example.com/v2.9.0",

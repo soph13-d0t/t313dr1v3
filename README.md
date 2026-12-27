@@ -1,4 +1,4 @@
-# Teldrive
+# t313dr1v3
 
 Telegram-backed file storage with a web interface, an HTTP API, and rclone integration.
 
@@ -6,14 +6,14 @@ Telegram-backed file storage with a web interface, an HTTP API, and rclone integ
 
 ## Install
 
-Teldrive requires PostgreSQL and a Telegram account. Choose a deployment method:
+t313dr1v3 requires PostgreSQL and a Telegram account. Choose a deployment method:
 
-- [Docker or Podman (Quick start)](https://tgdrive.github.io/teldrive/getting-started/quick-start)
-- [Linux, macOS, and Windows binaries](https://tgdrive.github.io/teldrive/getting-started/binary)
-- [Nix, NixOS, and Home Manager](https://tgdrive.github.io/teldrive/getting-started/nix)
-- [Build from source](https://tgdrive.github.io/teldrive/getting-started/from-source)
+- [Docker or Podman (Quick start)](https://soph13-d0t.github.io/t313dr1v3/getting-started/quick-start)
+- [Linux, macOS, and Windows binaries](https://soph13-d0t.github.io/t313dr1v3/getting-started/binary)
+- [Nix, NixOS, and Home Manager](https://soph13-d0t.github.io/t313dr1v3/getting-started/nix)
+- [Build from source](https://soph13-d0t.github.io/t313dr1v3/getting-started/from-source)
 
-See the [documentation](https://tgdrive.github.io/teldrive/) for configuration, upgrades, and operations.
+See the [documentation](https://soph13-d0t.github.io/t313dr1v3/) for configuration, upgrades, and operations.
 
 ## Data safety
 
@@ -23,16 +23,12 @@ Follow Telegram's terms and API limits. Accounts and stored files can become una
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Supported development commands are in `justfile`.
 
-## Donate
-
-If you find Teldrive useful, consider a [PayPal donation](https://paypal.me/redux234).
-
 ## Star History
 
-<a href="https://www.star-history.com/#tgdrive/teldrive&Date">
+<a href="https://www.star-history.com/#soph13-d0t/t313dr1v3&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=tgdrive/teldrive&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=tgdrive/teldrive&type=Date&theme=light" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=tgdrive/teldrive&type=Date&theme=light" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=soph13-d0t/t313dr1v3&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=soph13-d0t/t313dr1v3&type=Date&theme=light" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=soph13-d0t/t313dr1v3&type=Date&theme=light" />
   </picture>
 </a>

@@ -17,20 +17,20 @@ func TestDiskCacheDefaults(t *testing.T) {
 
 func TestLoadDiskCacheEnvironment(t *testing.T) {
 	values := map[string]string{
-		"TELDRIVE_DATABASE_URL":             "postgres://example/teldrive",
-		"TELDRIVE_SECURITY_SIGNING_KEY":     "0123456789abcdef0123456789abcdef",
-		"TELDRIVE_SECURITY_DATA_KEY":        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-		"TELDRIVE_CACHE_DISK_DIRECTORY":     "/var/cache/teldrive",
-		"TELDRIVE_CACHE_DISK_MAX_SIZE":      "20GB",
-		"TELDRIVE_CACHE_DISK_CHUNK_STREAMS": "3",
-		"TELDRIVE_CACHE_DISK_READ_AHEAD":    "8MB",
-		"TELDRIVE_CACHE_DISK_MAX_AGE":       "12h",
+		"T313DR1V3_DATABASE_URL":             "postgres://example/t313dr1v3",
+		"T313DR1V3_SECURITY_SIGNING_KEY":     "0123456789abcdef0123456789abcdef",
+		"T313DR1V3_SECURITY_DATA_KEY":        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+		"T313DR1V3_CACHE_DISK_DIRECTORY":     "/var/cache/t313dr1v3",
+		"T313DR1V3_CACHE_DISK_MAX_SIZE":      "20GB",
+		"T313DR1V3_CACHE_DISK_CHUNK_STREAMS": "3",
+		"T313DR1V3_CACHE_DISK_READ_AHEAD":    "8MB",
+		"T313DR1V3_CACHE_DISK_MAX_AGE":       "12h",
 	}
 	cfg, err := LoadFrom(func(key string) (string, bool) { value, ok := values[key]; return value, ok })
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Cache.Disk.Directory != "/var/cache/teldrive" || cfg.Cache.Disk.MaxSize != 20<<30 || cfg.Cache.Disk.ChunkStreams != 3 || cfg.Cache.Disk.ReadAhead != 8<<20 || cfg.Cache.Disk.MaxAge != 12*time.Hour {
+	if cfg.Cache.Disk.Directory != "/var/cache/t313dr1v3" || cfg.Cache.Disk.MaxSize != 20<<30 || cfg.Cache.Disk.ChunkStreams != 3 || cfg.Cache.Disk.ReadAhead != 8<<20 || cfg.Cache.Disk.MaxAge != 12*time.Hour {
 		t.Fatalf("loaded disk cache = %#v", cfg.Cache.Disk)
 	}
 }
@@ -51,7 +51,7 @@ func TestValidateDiskCache(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cfg := validTestConfig()
-			cfg.Cache.Disk.Directory = "/var/cache/teldrive"
+			cfg.Cache.Disk.Directory = "/var/cache/t313dr1v3"
 			tc.mutate(&cfg.Cache.Disk)
 			if err := cfg.Validate(); err == nil {
 				t.Fatal("invalid disk cache configuration accepted")

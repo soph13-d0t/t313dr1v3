@@ -9,15 +9,15 @@ import (
 	"github.com/gotd/td/telegram"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tgdrive/teldrive/v2/internal/authn"
-	"github.com/tgdrive/teldrive/v2/internal/botgateway"
-	"github.com/tgdrive/teldrive/v2/internal/bots"
-	"github.com/tgdrive/teldrive/v2/internal/cache"
-	"github.com/tgdrive/teldrive/v2/internal/config"
-	"github.com/tgdrive/teldrive/v2/internal/localtelegram"
-	"github.com/tgdrive/teldrive/v2/internal/logingateway"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/botgateway"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/cache"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/config"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/localtelegram"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/logingateway"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
 type telegramComponents struct {

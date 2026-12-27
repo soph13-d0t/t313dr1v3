@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 enum UploadState {
   open: "open",
@@ -148,7 +148,7 @@ model UploadCompletedResponse {
 
 @tag("Uploads")
 @route("/v1/uploads")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Uploads {
   /** List resumable upload sessions owned by the authenticated user. */
   @get

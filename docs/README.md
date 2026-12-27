@@ -1,4 +1,4 @@
-# Teldrive documentation
+# t313dr1v3 documentation
 
 Static documentation site built with Astro and Fumadocs UI.
 
@@ -24,7 +24,7 @@ bun run dev
 direnv exec . just docs-build
 ```
 
-`just docs-build` regenerates `openapi/teldrive.openapi.yaml` and `docs/content/docs/configuration/reference.mdx`, then writes the static site to `docs/dist/`.
+`just docs-build` regenerates `openapi/t313dr1v3.openapi.yaml` and `docs/content/docs/configuration/reference.mdx`, then writes the static site to `docs/dist/`.
 
 ## Content structure
 

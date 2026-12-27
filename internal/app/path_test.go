@@ -23,7 +23,7 @@ func TestExpandHomePath(t *testing.T) {
 	if want := filepath.Join(home, "cache"); got != want {
 		t.Fatalf("expandHomePath() = %q, want %q", got, want)
 	}
-	if got, err := expandHomePath("/var/cache/teldrive"); err != nil || got != "/var/cache/teldrive" {
+	if got, err := expandHomePath("/var/cache/t313dr1v3"); err != nil || got != "/var/cache/t313dr1v3" {
 		t.Fatalf("plain path = %q, %v", got, err)
 	}
 	if _, err := expandHomePath("~other/cache"); err == nil {

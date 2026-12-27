@@ -1,9 +1,9 @@
 set dotenv-load := true
 
-openapi_spec := "openapi/teldrive.openapi.yaml"
+openapi_spec := "openapi/t313dr1v3.openapi.yaml"
 ui_dir := "ui"
 docs_dir := "docs"
-binary := "bin/teldrive"
+binary := "bin/t313dr1v3"
 version := env_var_or_default("VERSION", "dev")
 default_commit := `git rev-parse --short HEAD 2>/dev/null || echo unknown`
 default_build_date := `date -u +%Y-%m-%dT%H:%M:%SZ`
@@ -76,7 +76,7 @@ docs-build: docs-generate
 build: generate-ui
     VERSION="{{version}}" bun run --cwd {{ui_dir}} build
     mkdir -p bin
-    CGO_ENABLED=0 go build -trimpath -ldflags '{{ldflags}}' -o {{binary}} ./cmd/teldrive
+    CGO_ENABLED=0 go build -trimpath -ldflags '{{ldflags}}' -o {{binary}} ./cmd/t313dr1v3
 
 # Regenerate the Nix module options from the Go config structs.
 nix-generate:
@@ -86,12 +86,12 @@ nix-generate:
 update-ui-deps-hash:
     #!/usr/bin/env bash
     set -euo pipefail
-    out=$(nix build .#teldrive 2>&1 || true)
+    out=$(nix build .#t313dr1v3 2>&1 || true)
     echo "$out"
     got=$(echo "$out" | grep -oP 'got:\s+\Ksha256-[A-Za-z0-9+/=]+' | head -n1 || true)
     if [ -n "$got" ]; then
       sed -i "s|outputHash = \"sha256-[^\"]*\";|outputHash = \"${got}\";|" nix/ui.nix
-      echo "patched nix/ui.nix to $got — re-run nix build .#teldrive"
+      echo "patched nix/ui.nix to $got — re-run nix build .#t313dr1v3"
     fi
 
 # Fast re-pin of the Go vendor hash without a full `nix build`.
@@ -139,7 +139,7 @@ dev:
     trap 'cleanup; exit 143' TERM
     trap cleanup EXIT
 
-    go run ./cmd/teldrive run &
+    go run ./cmd/t313dr1v3 run &
     backend_pid=$!
 
 
@@ -155,7 +155,7 @@ dev:
     exit "$status"
 
 image:
-    podman build --build-arg VERSION={{version}} --build-arg COMMIT={{commit}} --build-arg BUILD_DATE={{build_date}} -t teldrive-backend:{{version}} .
+    podman build --build-arg VERSION={{version}} --build-arg COMMIT={{commit}} --build-arg BUILD_DATE={{build_date}} -t t313dr1v3-backend:{{version}} .
 
 test-unit:
     go test ./...
@@ -163,13 +163,13 @@ test-unit:
 # Apply all pending database migrations without starting the server.
 [positional-arguments]
 migrate-up *args:
-    go run ./cmd/teldrive migrate up "$@"
+    go run ./cmd/t313dr1v3 migrate up "$@"
 
 # Undo one application migration. Stop the server first; rollback can delete data.
 # Server startup reapplies pending migrations. River migrations are not downgraded.
 [positional-arguments]
 migrate-down *args:
-    go run ./cmd/teldrive migrate down "$@"
+    go run ./cmd/t313dr1v3 migrate down "$@"
 
 # Preview a stable SemVer release; pass --tag or --push to opt into mutation.
 release version *args:

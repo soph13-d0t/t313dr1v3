@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/db/migrations"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/db/migrations"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestPreferencesDocumentCleanStart(t *testing.T) {

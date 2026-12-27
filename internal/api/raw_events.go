@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
-	userevents "github.com/tgdrive/teldrive/v2/internal/events"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
+	userevents "github.com/soph13-d0t/t313dr1v3/v2/internal/events"
 )
 
 type streamEventEnvelope struct {

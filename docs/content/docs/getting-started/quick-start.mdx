@@ -1,6 +1,6 @@
 ---
 title: Quick start
-description: Start Teldrive with PostgreSQL using Docker or Podman Compose, then verify login and persistence.
+description: Start t313dr1v3 with PostgreSQL using Docker or Podman Compose, then verify login and persistence.
 ---
 
 import SetupGenerator from '../../../src/components/setup-generator';
@@ -12,7 +12,7 @@ Requires Docker or Podman and a Telegram account. Built-in public Telegram app c
 ### Create a directory and generate configuration
 
 ```bash
-mkdir -p ~/teldrive && cd ~/teldrive
+mkdir -p ~/t313dr1v3 && cd ~/t313dr1v3
 ```
 
 Use the generator below to create random secrets and a ready-to-run `compose.yaml` (it can also output `.env`, `YAML`, or CLI flags for non-Compose installs, with optional file-content encryption):
@@ -22,7 +22,7 @@ Use the generator below to create random secrets and a ready-to-run `compose.yam
 Save the **Compose** tab as `compose.yaml`.
 
 <Callout type="warn" title="Save your generated keys">
-  Keep a copy of `TELDRIVE_SECURITY_DATA_KEY` (and `TELDRIVE_ENCRYPTION_KEYS` if enabled) outside the database—losing them makes encrypted sessions or files unrecoverable. See [Security & encryption](/configuration/security-and-encryption).
+  Keep a copy of `T313DR1V3_SECURITY_DATA_KEY` (and `T313DR1V3_ENCRYPTION_KEYS` if enabled) outside the database—losing them makes encrypted sessions or files unrecoverable. See [Security & encryption](/configuration/security-and-encryption).
 </Callout>
 </Step>
 
@@ -30,12 +30,12 @@ Save the **Compose** tab as `compose.yaml`.
 ### Validate and start
 
 ```bash title="Docker Compose (for Podman, replace docker with podman)"
-docker compose run --rm teldrive check
+docker compose run --rm t313dr1v3 check
 docker compose up -d
-docker compose logs -f teldrive
+docker compose logs -f t313dr1v3
 ```
 
-`teldrive check` waits for PostgreSQL, validates configuration, and applies required schema migrations before exiting.
+`t313dr1v3 check` waits for PostgreSQL, validates configuration, and applies required schema migrations before exiting.
 </Step>
 
 <Step>
@@ -47,7 +47,7 @@ Open `http://127.0.0.1:8080` and sign in with your Telegram account.
 2. Restart both services to confirm persistence:
 
 ```bash
-docker compose restart teldrive
+docker compose restart t313dr1v3
 docker compose restart postgres
 ```
 
@@ -55,4 +55,4 @@ Reload the UI after PostgreSQL is healthy and confirm your session and files rem
 </Step>
 </Steps>
 
-The generated Compose file publishes Teldrive on `127.0.0.1:8080` only. Before exposing it on the internet, put it behind HTTPS and restrict login in [Production & reverse proxy](/deployment/production-and-proxy).
+The generated Compose file publishes t313dr1v3 on `127.0.0.1:8080` only. Before exposing it on the internet, put it behind HTTPS and restrict login in [Production & reverse proxy](/deployment/production-and-proxy).

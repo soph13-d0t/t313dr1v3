@@ -1,4 +1,4 @@
-const KEY = "teldrive-media-preferences";
+const KEY = "t313dr1v3-media-preferences";
 
 type PlaybackPreferences = {
   volume?: number;

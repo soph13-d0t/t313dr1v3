@@ -1,4 +1,4 @@
-module github.com/tgdrive/teldrive/v2
+module github.com/soph13-d0t/t313dr1v3/v2
 
 go 1.26.4
 

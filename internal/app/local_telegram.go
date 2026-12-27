@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/tgdrive/teldrive/v2/internal/authn"
-	"github.com/tgdrive/teldrive/v2/internal/bots"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/authn"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/bots"
 )
 
 var ErrLocalTelegramLoginUnavailable = errors.New("Telegram login is unavailable with the filesystem backend")

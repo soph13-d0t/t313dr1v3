@@ -25,18 +25,18 @@ func TestContainerImageCacheDefaults(t *testing.T) {
 			if !strings.Contains(string(content), "RUN mkdir -p "+image.directory+"/images") {
 				t.Fatal("build stage must create the image cache directory")
 			}
-			if !strings.Contains(string(content), "COPY --from="+image.stage+" --chown=65532:65532 "+image.directory+"/ /var/cache/teldrive/") {
+			if !strings.Contains(string(content), "COPY --from="+image.stage+" --chown=65532:65532 "+image.directory+"/ /var/cache/t313dr1v3/") {
 				t.Fatal("image must provision cache owned by nonroot")
 			}
-			if !strings.Contains(string(content), "ENV TELDRIVE_CACHE_IMAGES_DIRECTORY=/var/cache/teldrive/images") {
+			if !strings.Contains(string(content), "ENV T313DR1V3_CACHE_IMAGES_DIRECTORY=/var/cache/t313dr1v3/images") {
 				t.Fatal("image must use the dedicated Linux cache directory")
 			}
-			for _, override := range []string{"/var/cache/teldrive/images", "/var/cache/custom-images", ""} {
+			for _, override := range []string{"/var/cache/t313dr1v3/images", "/var/cache/custom-images", ""} {
 				values := map[string]string{
-					"TELDRIVE_DATABASE_URL":           "postgres://example/teldrive",
-					"TELDRIVE_SECURITY_SIGNING_KEY":   "0123456789abcdef0123456789abcdef",
-					"TELDRIVE_SECURITY_DATA_KEY":      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-					"TELDRIVE_CACHE_IMAGES_DIRECTORY": override,
+					"T313DR1V3_DATABASE_URL":           "postgres://example/t313dr1v3",
+					"T313DR1V3_SECURITY_SIGNING_KEY":   "0123456789abcdef0123456789abcdef",
+					"T313DR1V3_SECURITY_DATA_KEY":      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"T313DR1V3_CACHE_IMAGES_DIRECTORY": override,
 				}
 				cfg, err := LoadFrom(func(key string) (string, bool) { v, ok := values[key]; return v, ok })
 				if err != nil {
@@ -52,16 +52,16 @@ func TestContainerImageCacheDefaults(t *testing.T) {
 
 func TestImageCacheDefaultsAndOverrides(t *testing.T) {
 	cfg := Default().Cache.Images
-	if cfg.Directory != "~/.teldrive/cache/images" || cfg.MaxSize != 512<<20 || cfg.MaxAge != 168*time.Hour {
+	if cfg.Directory != "~/.t313dr1v3/cache/images" || cfg.MaxSize != 512<<20 || cfg.MaxAge != 168*time.Hour {
 		t.Fatalf("defaults=%+v", cfg)
 	}
 	values := map[string]string{
-		"TELDRIVE_DATABASE_URL":           "postgres://example/teldrive",
-		"TELDRIVE_SECURITY_SIGNING_KEY":   "0123456789abcdef0123456789abcdef",
-		"TELDRIVE_SECURITY_DATA_KEY":      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-		"TELDRIVE_CACHE_IMAGES_DIRECTORY": "/var/cache/images",
-		"TELDRIVE_CACHE_IMAGES_MAX_SIZE":  "1GB",
-		"TELDRIVE_CACHE_IMAGES_MAX_AGE":   "12h",
+		"T313DR1V3_DATABASE_URL":           "postgres://example/t313dr1v3",
+		"T313DR1V3_SECURITY_SIGNING_KEY":   "0123456789abcdef0123456789abcdef",
+		"T313DR1V3_SECURITY_DATA_KEY":      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+		"T313DR1V3_CACHE_IMAGES_DIRECTORY": "/var/cache/images",
+		"T313DR1V3_CACHE_IMAGES_MAX_SIZE":  "1GB",
+		"T313DR1V3_CACHE_IMAGES_MAX_AGE":   "12h",
 	}
 	loaded, err := LoadFrom(func(key string) (string, bool) { v, ok := values[key]; return v, ok })
 	if err != nil {

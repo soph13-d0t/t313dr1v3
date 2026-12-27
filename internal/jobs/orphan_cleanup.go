@@ -13,12 +13,12 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
 )
 
-const OrphanCleanupKind = "teldrive_cleanup_orphaned_telegram_parts"
+const OrphanCleanupKind = "t313dr1v3_cleanup_orphaned_telegram_parts"
 
 // maxOrphanOutputBytes bounds the recorded job output well below River's
 // 32MB limit, so a badly damaged channel degrades to counters instead of

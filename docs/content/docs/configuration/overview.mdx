@@ -3,20 +3,20 @@ title: Overview
 description: Config file discovery, TOML/YAML/env/flag precedence, required values, and validation.
 ---
 
-Teldrive loads settings in the following order (later sources win):
+t313dr1v3 loads settings in the following order (later sources win):
 
 ```text
-built-in defaults < config file < TELDRIVE_* environment variables < CLI flags
+built-in defaults < config file < T313DR1V3_* environment variables < CLI flags
 ```
 
 ## Config file discovery
 
-Without `--config`, Teldrive checks these paths in order:
+Without `--config`, t313dr1v3 checks these paths in order:
 
 ```text
-~/.teldrive/config.toml
-~/.teldrive/config.yaml
-~/.teldrive/config.yml
+~/.t313dr1v3/config.toml
+~/.t313dr1v3/config.yaml
+~/.t313dr1v3/config.yml
 ./config.toml
 ./config.yaml
 ./config.yml
@@ -25,14 +25,14 @@ Without `--config`, Teldrive checks these paths in order:
 Pass an explicit path with `--config`:
 
 ```bash
-teldrive run --config /etc/teldrive/config.toml
+t313dr1v3 run --config /etc/t313dr1v3/config.toml
 ```
 
 In the official container image, `~` is `/home/nonroot`; see [Containers](/getting-started/containers#mount-a-config-file) for mount paths and permissions.
 
 ## Format and name mapping
 
-Every config key maps predictably across TOML, YAML, environment variables (`TELDRIVE_` + uppercase underscores), and CLI flags (nested keys flattened with hyphens):
+Every config key maps predictably across TOML, YAML, environment variables (`T313DR1V3_` + uppercase underscores), and CLI flags (nested keys flattened with hyphens):
 
 ```yaml title="config.yaml"
 telegram:
@@ -45,22 +45,22 @@ upload-threads = 8
 ```
 
 ```bash title="Environment"
-TELDRIVE_TELEGRAM_UPLOAD_THREADS=8
+T313DR1V3_TELEGRAM_UPLOAD_THREADS=8
 ```
 
 ```bash title="CLI flag"
-teldrive run --telegram-upload-threads 8
+t313dr1v3 run --telegram-upload-threads 8
 ```
 
-Match your file extension (`.toml`, `.yaml`, or `.yml`) to its syntax. Slices in environment variables use comma-separated values (`TELDRIVE_SECURITY_ALLOWED_USERS=alice,bob`), and encryption key maps use `version:key` entries.
+Match your file extension (`.toml`, `.yaml`, or `.yml`) to its syntax. Slices in environment variables use comma-separated values (`T313DR1V3_SECURITY_ALLOWED_USERS=alice,bob`), and encryption key maps use `version:key` entries.
 
 ## Required values
 
-Only three settings are required to start Teldrive:
+Only three settings are required to start t313dr1v3:
 
 ```yaml
 database:
-  url: postgres://teldrive:password@127.0.0.1:5432/teldrive?sslmode=disable
+  url: postgres://t313dr1v3:password@127.0.0.1:5432/t313dr1v3?sslmode=disable
 
 security:
   signing-key: YOUR_SIGNING_KEY   # >= 32 characters
@@ -70,11 +70,11 @@ security:
 ## Validate configuration
 
 ```bash title="Binary"
-teldrive check --config /etc/teldrive/config.toml
+t313dr1v3 check --config /etc/t313dr1v3/config.toml
 ```
 
 ```bash title="Compose"
-docker compose run --rm teldrive check
+docker compose run --rm t313dr1v3 check
 ```
 
 ## Configuration sections

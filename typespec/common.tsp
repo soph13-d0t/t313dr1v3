@@ -1,6 +1,6 @@
 using TypeSpec.Http;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 @format("uuid")
 scalar Uuid extends string;
@@ -12,12 +12,12 @@ scalar Cursor extends string;
 scalar ETag extends string;
 scalar Checksum extends string;
 
-model CookieAuth is ApiKeyAuth<ApiKeyLocation.cookie, "teldrive_access">;
+model CookieAuth is ApiKeyAuth<ApiKeyLocation.cookie, "t313dr1v3_access">;
 model ExternalApiKeyAuth is ApiKeyAuth<ApiKeyLocation.header, "X-Api-Key">;
 
 alias BearerOrCookieAuth = BearerAuth | CookieAuth;
 
-alias TelDriveAuth = BearerAuth | CookieAuth | ExternalApiKeyAuth;
+alias t313dr1v3Auth = BearerAuth | CookieAuth | ExternalApiKeyAuth;
 
 model ErrorDetail {
   /** Stable machine-readable error code. */

@@ -136,7 +136,7 @@ export function useEmbeddedMedia({
     }
     // Native tracks do not emit an event when cues are added or removed.
     // Apply timing settings on actual embedded-cue updates, not every timeupdate.
-    if (changed) video?.dispatchEvent(new Event("teldrive:subtitle-cues-change"));
+    if (changed) video?.dispatchEvent(new Event("t313dr1v3:subtitle-cues-change"));
   }, [player, snapshot, video]);
 
   useEffect(() => {

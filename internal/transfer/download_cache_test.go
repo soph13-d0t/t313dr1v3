@@ -13,8 +13,8 @@ import (
 	varccache "github.com/tgdrive/varc/cache"
 	"github.com/tgdrive/varc/source"
 
-	"github.com/tgdrive/teldrive/v2/internal/contentcrypto"
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/contentcrypto"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
 )
 
 type cachedFileCatalog struct {

@@ -1,6 +1,6 @@
 ---
 title: Build from source
-description: Build, run, and validate Teldrive directly from the Git repository.
+description: Build, run, and validate t313dr1v3 directly from the Git repository.
 ---
 
 ## Requirements
@@ -17,11 +17,11 @@ If you use Nix and direnv, the repository's `flake.nix` and `.envrc` provide the
 ## Build
 
 ```bash
-git clone https://github.com/tgdrive/teldrive.git
-cd teldrive
+git clone https://github.com/soph13-d0t/t313dr1v3.git
+cd t313dr1v3
 just install-tools
 just build
-./bin/teldrive version
+./bin/t313dr1v3 version
 ```
 
 `just build` generates the UI API client, compiles the Vite/React frontend, and embeds `ui/dist` into the Go binary.

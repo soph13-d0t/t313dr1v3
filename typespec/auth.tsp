@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 model TelegramLoginStartRequest {
   /** Phone number in E.164 format. */
@@ -51,7 +51,7 @@ model RefreshTokenRequest {
 }
 
 model RefreshCookie {
-  @cookie("teldrive_refresh")
+  @cookie("t313dr1v3_refresh")
   refreshToken: string;
 }
 
@@ -479,7 +479,7 @@ namespace Authentication {
 
 @tag("Account")
 @route("/v1")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Account {
   /** Return the authenticated user profile. */
   @get
@@ -520,7 +520,7 @@ namespace Account {
 
 @tag("Users")
 @route("/v1/users")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Users {
   @get
   @route("/search")
@@ -538,7 +538,7 @@ namespace Users {
 
 @tag("Administration")
 @route("/v1/admin/users")
-@useAuth(TelDriveAuth)
+@useAuth(t313dr1v3Auth)
 namespace Administration {
   @get
   @operationId("listAdminUsers")
@@ -598,14 +598,14 @@ namespace ApiKeys {
 @route("/v1/sessions")
 @useAuth(BearerOrCookieAuth)
 namespace Sessions {
-  /** List all TelDrive sessions for the authenticated Telegram account. */
+  /** List all t313dr1v3 sessions for the authenticated Telegram account. */
   @get
   @operationId("listSessions")
   op list(...CursorQuery):
     | JsonResponse<200, CursorPage<SessionSummary>>
     | ErrorResponse<401>;
 
-  /** Revoke one TelDrive session. Revoking the current session invalidates its bearer token immediately. */
+  /** Revoke one t313dr1v3 session. Revoking the current session invalidates its bearer token immediately. */
   @delete
   @route("/{sessionId}")
   @operationId("revokeSession")

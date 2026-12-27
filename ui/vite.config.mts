@@ -21,7 +21,7 @@ function foliatePatches() {
         book = await makePDF(file)
     }`,
           `    else if (await isPDF(file)) {
-        throw new UnsupportedTypeError('PDF files use the Teldrive PDF reader')
+        throw new UnsupportedTypeError('PDF files use the t313dr1v3 PDF reader')
     }`,
         );
       }
@@ -87,7 +87,7 @@ function pdfAssets(): Plugin {
   };
 }
 export default defineConfig(() => {
-  const backendAddress = process.env.TELDRIVE_HTTP_ADDRESS ?? "127.0.0.1:8080";
+  const backendAddress = process.env.T313DR1V3_HTTP_ADDRESS ?? "127.0.0.1:8080";
   const backendHost = backendAddress.startsWith("0.0.0.0:")
     ? `127.0.0.1:${backendAddress.slice("0.0.0.0:".length)}`
     : backendAddress;

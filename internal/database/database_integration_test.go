@@ -10,9 +10,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/pressly/goose/v3"
-	"github.com/tgdrive/teldrive/v2/db/migrations"
-	"github.com/tgdrive/teldrive/v2/internal/database"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/db/migrations"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/database"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestMigrateAndOpenAgainstPostgres18(t *testing.T) {
@@ -35,7 +35,7 @@ func TestMigrateAndOpenAgainstPostgres18(t *testing.T) {
 	if err := db.Pool.QueryRow(ctx, `
 SELECT count(*)
 FROM information_schema.tables
-WHERE table_schema = 'teldrive'
+WHERE table_schema = 't313dr1v3'
   AND table_type = 'BASE TABLE'
   AND table_name IN (
     'users', 'sessions', 'api_keys', 'bots', 'channels',
@@ -62,7 +62,7 @@ WHERE table_schema = 'public'
 	}
 
 	var migrationVersion int64
-	if err := db.Pool.QueryRow(ctx, "SELECT max(version_id) FROM teldrive.migrations WHERE is_applied").Scan(&migrationVersion); err != nil {
+	if err := db.Pool.QueryRow(ctx, "SELECT max(version_id) FROM t313dr1v3.migrations WHERE is_applied").Scan(&migrationVersion); err != nil {
 		t.Fatalf("read migration version: %v", err)
 	}
 	if want := latestEmbeddedMigrationVersion(t); migrationVersion != want {
@@ -73,7 +73,7 @@ WHERE table_schema = 'public'
 	if err := db.Pool.QueryRow(ctx, `
 SELECT count(*)
 FROM information_schema.columns
-WHERE table_schema = 'teldrive'
+WHERE table_schema = 't313dr1v3'
   AND table_name IN ('files', 'upload_sessions')
   AND column_name = 'normalized_name'`).Scan(&normalizedNameColumns); err != nil {
 		t.Fatalf("count normalized name columns: %v", err)
@@ -106,7 +106,7 @@ func latestEmbeddedMigrationVersion(t *testing.T) int64 {
 func TestMigrateCustomSchema(t *testing.T) {
 	db := testpostgres.New(t)
 	ctx := context.Background()
-	const schema = "teldrive_custom_test"
+	const schema = "t313dr1v3_custom_test"
 
 	if err := database.Migrate(ctx, database.Config{URL: db.URL, Schema: schema}); err != nil {
 		t.Fatalf("migrate custom schema: %v", err)
@@ -168,7 +168,7 @@ func TestRollbackOneMigrationAndReapply(t *testing.T) {
 			}
 			if schema != database.DefaultSchema {
 				var other int64
-				if err := db.Pool.QueryRow(ctx, "SELECT max(version_id) FROM teldrive.migrations WHERE is_applied").Scan(&other); err != nil {
+				if err := db.Pool.QueryRow(ctx, "SELECT max(version_id) FROM t313dr1v3.migrations WHERE is_applied").Scan(&other); err != nil {
 					t.Fatal(err)
 				}
 				if other != latest {

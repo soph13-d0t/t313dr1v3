@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/tgdrive/teldrive/v2/internal/health"
-	testpostgres "github.com/tgdrive/teldrive/v2/internal/testutil/postgres"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/health"
+	testpostgres "github.com/soph13-d0t/t313dr1v3/v2/internal/testutil/postgres"
 )
 
 func TestReadyAgainstRealPostgres(t *testing.T) {

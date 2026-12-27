@@ -1,9 +1,9 @@
 ---
 title: Upgrading & v1 migration
-description: Upgrade Teldrive safely with database backups and rollbacks, or migrate a legacy Teldrive v1 PostgreSQL database to v2.
+description: Upgrade t313dr1v3 safely with database backups and rollbacks, or migrate a legacy t313dr1v3 v1 PostgreSQL database to v2.
 ---
 
-Both `teldrive run` and `teldrive check` can apply Teldrive, River, and RiverPro database migrations on startup. Always back up PostgreSQL **before** running a new version.
+Both `t313dr1v3 run` and `t313dr1v3 check` can apply t313dr1v3, River, and RiverPro database migrations on startup. Always back up PostgreSQL **before** running a new version.
 
 ## Standard upgrades
 
@@ -12,27 +12,27 @@ Both `teldrive run` and `teldrive check` can apply Teldrive, River, and RiverPro
 3. Update the pinned image tag or side-by-side binary, run `check`, and restart:
 
 ```bash title="Compose"
-docker compose pull teldrive
-docker compose run --rm teldrive check
-docker compose up -d teldrive
-docker compose logs --tail=250 teldrive
+docker compose pull t313dr1v3
+docker compose run --rm t313dr1v3 check
+docker compose up -d t313dr1v3
+docker compose logs --tail=250 t313dr1v3
 ```
 
 ```bash title="Binary"
-/usr/local/lib/teldrive/teldrive-X.Y.Z check --config /etc/teldrive/config.toml
+/usr/local/lib/t313dr1v3/t313dr1v3-X.Y.Z check --config /etc/t313dr1v3/config.toml
 # Swap symlink or ExecStart, then restart the service
-sudo systemctl restart teldrive
+sudo systemctl restart t313dr1v3
 ```
 
 4. Smoke-test `/health/live`, `/health/ready`, login, file listing, upload/download, tasks, and shares/rclone if used.
 
 ### Rollback
 
-An older binary may not work against a migrated schema. To roll back cleanly: stop the new version, restore the pre-upgrade PostgreSQL backup, restore the previous image/binary and config, and run `teldrive check` before serving traffic.
+An older binary may not work against a migrated schema. To roll back cleanly: stop the new version, restore the pre-upgrade PostgreSQL backup, restore the previous image/binary and config, and run `t313dr1v3 check` before serving traffic.
 
-## Migrating from Teldrive v1
+## Migrating from t313dr1v3 v1
 
-Teldrive v2 automatically detects a v1 database by the legacy `public.goose_db_version` table when `database.auto-migrate-legacy: true` (the default). Set `auto-migrate-legacy: false` if you want v1 detection to fail startup instead.
+t313dr1v3 v2 automatically detects a v1 database by the legacy `public.goose_db_version` table when `database.auto-migrate-legacy: true` (the default). Set `auto-migrate-legacy: false` if you want v1 detection to fail startup instead.
 
 ### Prerequisites
 
@@ -50,11 +50,11 @@ The migrator acquires an advisory lock, converts data into `teldrive_v2_staging_
 ### Run and verify
 
 ```bash title="Binary"
-teldrive check --config /etc/teldrive/config.toml
+t313dr1v3 check --config /etc/t313dr1v3/config.toml
 ```
 
 ```bash title="Compose"
-docker compose run --rm teldrive check
+docker compose run --rm t313dr1v3 check
 ```
 
 Look for `database.legacy_migration.completed` and the migrated row counts in the logs. Start v2 and verify users, channels, bots, folders, and downloads before dropping `teldrive_legacy_backup_*`.

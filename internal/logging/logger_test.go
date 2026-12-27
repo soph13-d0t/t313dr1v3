@@ -16,7 +16,7 @@ func TestLoggerWithFile(t *testing.T) {
 	t.Parallel()
 	for _, format := range []string{"text", "json"} {
 		t.Run(format, func(t *testing.T) {
-			path := filepath.Join(t.TempDir(), "teldrive.log")
+			path := filepath.Join(t.TempDir(), "t313dr1v3.log")
 			var console bytes.Buffer
 			for range 2 {
 				logger, closeLog, err := NewLoggerWithFile(&console, "info", format, path)
@@ -66,11 +66,11 @@ func TestLoggerWithFileDisabled(t *testing.T) {
 func TestLoggerWithFileErrors(t *testing.T) {
 	t.Parallel()
 	var console bytes.Buffer
-	path := filepath.Join(t.TempDir(), "missing", "teldrive.log")
+	path := filepath.Join(t.TempDir(), "missing", "t313dr1v3.log")
 	if _, _, err := NewLoggerWithFile(&console, "info", "json", path); err == nil {
 		t.Fatal("missing parent directory should fail")
 	}
-	path = filepath.Join(t.TempDir(), "teldrive.log")
+	path = filepath.Join(t.TempDir(), "t313dr1v3.log")
 	if _, _, err := NewLoggerWithFile(&console, "invalid", "json", path); err == nil {
 		t.Fatal("invalid level should fail")
 	}

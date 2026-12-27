@@ -18,7 +18,7 @@ func TestWebUIHandlerServesAssetsAndHistoryFallback(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(root, "assets"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "index.html"), []byte("<main>Teldrive UI</main>"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "index.html"), []byte("<main>t313dr1v3 UI</main>"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(root, "assets", "app-deadbeef.js"), []byte("console.log('ok')"), 0o644); err != nil {
@@ -32,8 +32,8 @@ func TestWebUIHandlerServesAssetsAndHistoryFallback(t *testing.T) {
 		body        string
 		cachePrefix string
 	}{
-		{path: "/", status: http.StatusOK, body: "Teldrive UI", cachePrefix: "no-cache"},
-		{path: "/files/deep/folder", status: http.StatusOK, body: "Teldrive UI", cachePrefix: "no-cache"},
+		{path: "/", status: http.StatusOK, body: "t313dr1v3 UI", cachePrefix: "no-cache"},
+		{path: "/files/deep/folder", status: http.StatusOK, body: "t313dr1v3 UI", cachePrefix: "no-cache"},
 		{path: "/assets/app-deadbeef.js", status: http.StatusOK, body: "console.log", cachePrefix: "public, max-age=31536000"},
 		{path: "/assets/missing.js", status: http.StatusNotFound, body: "404 page not found"},
 	} {

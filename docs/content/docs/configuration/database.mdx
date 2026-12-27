@@ -3,15 +3,15 @@ title: Database
 description: Configure PostgreSQL connectivity, schema, migrations, connection pooling, TLS, and optional PgDog.
 ---
 
-Teldrive stores all metadata, auth state, encrypted Telegram credentials, shares, uploads, events, and River/RiverPro job queues in PostgreSQL.
+t313dr1v3 stores all metadata, auth state, encrypted Telegram credentials, shares, uploads, events, and River/RiverPro job queues in PostgreSQL.
 
 ## Basic configuration
 
 ```yaml
 database:
-  url: postgres://teldrive:password@127.0.0.1:5432/teldrive?sslmode=disable
+  url: postgres://t313dr1v3:password@127.0.0.1:5432/t313dr1v3?sslmode=disable
   schema: teldrive
-  application-name: teldrive-v2
+  application-name: t313dr1v3-v2
   auto-migrate-legacy: true
 ```
 
@@ -21,29 +21,29 @@ database:
 
 ## Migrations
 
-Teldrive runs application, River, and RiverPro migrations automatically during `teldrive run` and `teldrive check`. Do not apply migration SQL manually.
+t313dr1v3 runs application, River, and RiverPro migrations automatically during `t313dr1v3 run` and `t313dr1v3 check`. Do not apply migration SQL manually.
 
-`database.auto-migrate-legacy: true` automatically detects and migrates a Teldrive v1 database (`public.goose_db_version`). See [Upgrading & v1 migration](/deployment/upgrading-and-migration#migrating-from-teldrive-v1).
+`database.auto-migrate-legacy: true` automatically detects and migrates a t313dr1v3 v1 database (`public.goose_db_version`). See [Upgrading & v1 migration](/deployment/upgrading-and-migration#migrating-from-t313dr1v3-v1).
 
 ## Connection pool
 
 Pool defaults are listed in the [configuration reference](/configuration/reference#database) (`max-connections`, `min-connections`, `max-connection-idle`, `max-connection-life`, `health-check-interval`, `connect-timeout`).
 
-Each Teldrive process maintains its own pool. When running multiple instances, budget the sum of all process pools against PostgreSQL's `max_connections` (leaving room for admin and `LISTEN`/`NOTIFY` connections).
+Each t313dr1v3 process maintains its own pool. When running multiple instances, budget the sum of all process pools against PostgreSQL's `max_connections` (leaving room for admin and `LISTEN`/`NOTIFY` connections).
 
 ## Optional: PgDog connection pooler
 
-Direct PostgreSQL connections are the simplest and fully tested setup. You can optionally place [PgDog](https://docs.pgdog.dev/) between Teldrive and PostgreSQL using transaction pooling, passthrough auth, and pub/sub.
+Direct PostgreSQL connections are the simplest and fully tested setup. You can optionally place [PgDog](https://docs.pgdog.dev/) between t313dr1v3 and PostgreSQL using transaction pooling, passthrough auth, and pub/sub.
 
 <Callout type="info">
-  PgDog is not covered by Teldrive's integration test suite. Validate migrations, uploads/downloads, live SSE updates, and periodic jobs before using it in production.
+  PgDog is not covered by t313dr1v3's integration test suite. Validate migrations, uploads/downloads, live SSE updates, and periodic jobs before using it in production.
 </Callout>
 
 <Steps>
 <Step>
 ### Keep PgDog and PostgreSQL private
 
-Allow Teldrive to reach PgDog on port `6432` and PgDog to reach PostgreSQL on port `5432` over a private network. The PostgreSQL login role must have permission to run startup migrations in the configured schema.
+Allow t313dr1v3 to reach PgDog on port `6432` and PgDog to reach PostgreSQL on port `5432` over a private network. The PostgreSQL login role must have permission to run startup migrations in the configured schema.
 </Step>
 
 <Step>
@@ -64,29 +64,29 @@ tls_private_key = "/etc/pgdog/server.key"
 tls_client_required = true
 
 [[databases]]
-name = "teldrive"
+name = "t313dr1v3"
 host = "postgres"
 port = 5432
-database_name = "teldrive"
+database_name = "t313dr1v3"
 role = "primary"
 ```
 
-- `pub_sub_channel_size` is required because Teldrive and River/RiverPro rely on PostgreSQL `LISTEN`/`NOTIFY`.
+- `pub_sub_channel_size` is required because t313dr1v3 and River/RiverPro rely on PostgreSQL `LISTEN`/`NOTIFY`.
 - `passthrough_auth = "enabled_plain"` avoids static entries in `users.toml`; pair it with TLS (`tls_client_required = true`) on untrusted networks and configure PgDog → PostgreSQL TLS separately per the [PgDog docs](https://docs.pgdog.dev/configuration/pgdog.toml/general/).
-- `default_pool_size` applies per user/database; budget against PostgreSQL capacity and route Teldrive to the `primary` role only.
+- `default_pool_size` applies per user/database; budget against PostgreSQL capacity and route t313dr1v3 to the `primary` role only.
 </Step>
 
 <Step>
-### Start PgDog and point Teldrive at it
+### Start PgDog and point t313dr1v3 at it
 
 ```bash
 pgdog --config /etc/pgdog/pgdog.toml
 ```
 
 ```bash
-export TELDRIVE_DATABASE_URL='postgres://teldrive:URL_ENCODED_PASSWORD@pgdog:6432/teldrive?sslmode=verify-full'
-teldrive check
-teldrive run
+export T313DR1V3_DATABASE_URL='postgres://t313dr1v3:URL_ENCODED_PASSWORD@pgdog:6432/t313dr1v3?sslmode=verify-full'
+t313dr1v3 check
+t313dr1v3 run
 ```
 
 For local development only, you can omit the PgDog TLS keys and use `sslmode=disable`.

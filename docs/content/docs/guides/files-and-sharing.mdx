@@ -21,7 +21,7 @@ Configure preview behavior per account in **Settings → Appearance → Image th
 Previews are generated in-process via `gimg` and cached on disk (configured under [`cache.images`](/configuration/reference#cache)).
 
 <Callout type="warn" title="Image cache stores decoded thumbnails">
-  Resized thumbnails are cached in plaintext even when the source upload is encrypted. Keep `cache.images.directory` private and use a separate directory per Teldrive instance. Set `cache.images.directory` to an empty string to disable disk persistence.
+  Resized thumbnails are cached in plaintext even when the source upload is encrypted. Keep `cache.images.directory` private and use a separate directory per t313dr1v3 instance. Set `cache.images.directory` to an empty string to disable disk persistence.
 </Callout>
 
 Authenticated clients can also request resized WebP output directly from the content endpoint:
@@ -36,7 +36,7 @@ Authenticated clients can also request resized WebP output directly from the con
 
 ## Sharing
 
-Teldrive supports **public links** for external access and **user grants** for other accounts on the same server.
+t313dr1v3 supports **public links** for external access and **user grants** for other accounts on the same server.
 
 ### Public links
 
@@ -52,6 +52,6 @@ Changing the password, revoking the share, expiring it, or hitting its download 
 
 ### User grants and revocation
 
-To share with another user on the same Teldrive server without creating a public link, grant them `read` or `edit` access; shared items appear under **Shared with me**. Revoking any share or grant removes access without deleting the underlying files.
+To share with another user on the same t313dr1v3 server without creating a public link, grant them `read` or `edit` access; shared items appear under **Shared with me**. Revoking any share or grant removes access without deleting the underlying files.
 
 For exact request and response schemas, see the [API Reference](/api/).

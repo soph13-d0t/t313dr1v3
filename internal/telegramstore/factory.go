@@ -29,11 +29,11 @@ import (
 	"golang.org/x/sync/semaphore"
 	"golang.org/x/time/rate"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/dbtypes"
-	"github.com/tgdrive/teldrive/v2/internal/principal"
-	"github.com/tgdrive/teldrive/v2/internal/secureblob"
-	"github.com/tgdrive/teldrive/v2/internal/telethonsession"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/dbtypes"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/principal"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/secureblob"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telethonsession"
 )
 
 var ErrTelegramConfiguration = errors.New("Telegram client factory is not configured")
@@ -90,7 +90,7 @@ func newFactory(config FactoryConfig, newNTP func(...string) (clock.Clock, error
 		return nil, fmt.Errorf("%w: max retries cannot be negative", ErrTelegramConfiguration)
 	}
 	if config.Device.SystemVersion == "" {
-		config.Device.SystemVersion = "TelDrive Backend v2"
+		config.Device.SystemVersion = "t313dr1v3 Backend v2"
 	}
 	if config.Device.AppVersion == "" {
 		config.Device.AppVersion = "2"

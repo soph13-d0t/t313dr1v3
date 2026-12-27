@@ -9,9 +9,10 @@ shutdown-timeout = "10s"
 trusted-proxies = []
 
 [database]
+# Historical schema name, kept as the default so existing databases keep working.
 schema = "teldrive"
-url = "postgres://postgres:postgres@127.0.0.1:5432/teldrive?sslmode=disable"
-application-name = "teldrive-v2"
+url = "postgres://postgres:postgres@127.0.0.1:5432/t313dr1v3?sslmode=disable"
+application-name = "t313dr1v3-v2"
 max-connections = 25
 min-connections = 2
 max-connection-idle = "5m"
@@ -49,7 +50,7 @@ randomize-part-names = true
 auto-channel-create = true
 bot-rotation-backend = "memory"
 channel-part-limit = 500000
-channel-name-prefix = "teldrive"
+channel-name-prefix = "t313dr1v3"
 
 [telegram.mtproxy]
 address = ""
@@ -63,7 +64,7 @@ keys = ""
 [security]
 signing-key = ""
 data-key = ""
-issuer = "teldrive-v2"
+issuer = "t313dr1v3-v2"
 # Empty permits every Telegram username. Usernames are case-insensitive and may include @.
 allowed-users = []
 access-token-ttl = "15m"

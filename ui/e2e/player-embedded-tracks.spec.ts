@@ -11,7 +11,7 @@ import { installPreferencesApi } from "./fixtures/preferences";
 const now = "2026-10-21T12:00:00Z";
 const token = "tds_trackToken123";
 const folderId = "a1111111-1111-4111-8111-111111111111";
-const LEGACY_SETTING = "teldrive-player-embedded-tracks";
+const LEGACY_SETTING = "t313dr1v3-player-embedded-tracks";
 
 const bytes = (name: string) => readFileSync(new URL(`./fixtures/player/${name}`, import.meta.url));
 

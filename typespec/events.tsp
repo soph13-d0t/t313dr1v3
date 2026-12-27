@@ -1,7 +1,7 @@
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace TelDrive;
+namespace t313dr1v3;
 
 model EventTicketAuth is ApiKeyAuth<ApiKeyLocation.query, "ticket">;
 alias EventStreamAuth = BearerAuth | ExternalApiKeyAuth | EventTicketAuth;
@@ -34,7 +34,7 @@ namespace Events {
   @post
   @route("/ticket")
   @operationId("createEventStreamTicket")
-  @useAuth(TelDriveAuth)
+  @useAuth(t313dr1v3Auth)
   op createTicket():
     | JsonResponse<200, EventStreamTicket>
     | ErrorResponse<401>

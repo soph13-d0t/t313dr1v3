@@ -22,21 +22,21 @@ func TestEventDefaults(t *testing.T) {
 func TestLoadFromParsesEventEnvironment(t *testing.T) {
 	t.Parallel()
 	values := map[string]string{
-		"TELDRIVE_DATABASE_URL":                    "postgres://example/teldrive",
-		"TELDRIVE_TELEGRAM_APP_ID":                 "12345",
-		"TELDRIVE_TELEGRAM_APP_HASH":               "telegram-app-hash",
-		"TELDRIVE_SECURITY_SIGNING_KEY":            "0123456789abcdef0123456789abcdef",
-		"TELDRIVE_SECURITY_DATA_KEY":               "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-		"TELDRIVE_EVENTS_BATCH_SIZE":               "250",
-		"TELDRIVE_EVENTS_MAX_CONNECTIONS_PER_USER": "7",
-		"TELDRIVE_EVENTS_HEARTBEAT":                "15s",
-		"TELDRIVE_EVENTS_WRITE_TIMEOUT":            "4s",
-		"TELDRIVE_EVENTS_TICKET_TTL":               "90s",
-		"TELDRIVE_EVENTS_CLEANUP_INTERVAL":         "30m",
-		"TELDRIVE_EVENTS_CONNECT_TIMEOUT":          "3s",
-		"TELDRIVE_EVENTS_PING_INTERVAL":            "2s",
-		"TELDRIVE_EVENTS_RECONNECT_MIN":            "50ms",
-		"TELDRIVE_EVENTS_RECONNECT_MAX":            "5s",
+		"T313DR1V3_DATABASE_URL":                    "postgres://example/t313dr1v3",
+		"T313DR1V3_TELEGRAM_APP_ID":                 "12345",
+		"T313DR1V3_TELEGRAM_APP_HASH":               "telegram-app-hash",
+		"T313DR1V3_SECURITY_SIGNING_KEY":            "0123456789abcdef0123456789abcdef",
+		"T313DR1V3_SECURITY_DATA_KEY":               "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+		"T313DR1V3_EVENTS_BATCH_SIZE":               "250",
+		"T313DR1V3_EVENTS_MAX_CONNECTIONS_PER_USER": "7",
+		"T313DR1V3_EVENTS_HEARTBEAT":                "15s",
+		"T313DR1V3_EVENTS_WRITE_TIMEOUT":            "4s",
+		"T313DR1V3_EVENTS_TICKET_TTL":               "90s",
+		"T313DR1V3_EVENTS_CLEANUP_INTERVAL":         "30m",
+		"T313DR1V3_EVENTS_CONNECT_TIMEOUT":          "3s",
+		"T313DR1V3_EVENTS_PING_INTERVAL":            "2s",
+		"T313DR1V3_EVENTS_RECONNECT_MIN":            "50ms",
+		"T313DR1V3_EVENTS_RECONNECT_MAX":            "5s",
 	}
 	cfg, err := LoadFrom(func(key string) (string, bool) {
 		value, ok := values[key]

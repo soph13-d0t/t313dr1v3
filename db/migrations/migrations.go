@@ -18,7 +18,7 @@ const schemaTemplateMarker = "/* TEMPLATE: schema */"
 
 var schemaNamePattern = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
 
-// Files contains every versioned TelDrive SQL migration.
+// Files contains every versioned t313dr1v3 SQL migration.
 //
 //go:embed *.sql
 var Files embed.FS

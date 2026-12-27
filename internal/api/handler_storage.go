@@ -3,7 +3,7 @@ package api
 import (
 	"context"
 
-	"github.com/tgdrive/teldrive/v2/internal/api/gen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/api/gen"
 )
 
 func (h *Handler) GetStorageStats(ctx context.Context) (gen.GetStorageStatsRes, error) {

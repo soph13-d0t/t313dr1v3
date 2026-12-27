@@ -57,7 +57,7 @@ type UploadState = {
   patchTask: (taskId: string, patch: Partial<UploadTask>) => void;
 };
 
-const legacyStorageKey = "teldrive.uploads.v3";
+const legacyStorageKey = "t313dr1v3.uploads.v3";
 const files = new Map<string, File>();
 const controllers = new Map<string, AbortController>();
 const folderResolutions = new Map<string, Promise<string>>();

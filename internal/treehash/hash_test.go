@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestOriginalTelDriveHashVectors(t *testing.T) {
+func TestOriginalT313dr1v3HashVectors(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {

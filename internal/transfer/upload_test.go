@@ -12,10 +12,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tgdrive/teldrive/v2/internal/db/sqlcgen"
-	"github.com/tgdrive/teldrive/v2/internal/telegramstore"
-	"github.com/tgdrive/teldrive/v2/internal/treehash"
-	"github.com/tgdrive/teldrive/v2/internal/uploads"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/db/sqlcgen"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/telegramstore"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/treehash"
+	"github.com/soph13-d0t/t313dr1v3/v2/internal/uploads"
 )
 
 func TestExactReader(t *testing.T) {

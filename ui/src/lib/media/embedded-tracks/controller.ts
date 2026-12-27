@@ -284,7 +284,7 @@ export class EmbeddedTracks {
       }
       this.session = session;
       session.onError((error) => {
-        console.warn("[teldrive] falling back to direct playback:", error);
+        console.warn("[t313dr1v3] falling back to direct playback:", error);
         this.fallBack();
       });
       session.onAudioChange((id) => this.update({ activeAudio: id }));
@@ -292,7 +292,7 @@ export class EmbeddedTracks {
       this.update({ audio: choices, activeAudio: session.activeAudio });
       return { src: session.objectUrl, type: "video/mp4" };
     } catch (error) {
-      console.warn("[teldrive] audio track selection is unavailable for this file:", error);
+      console.warn("[t313dr1v3] audio track selection is unavailable for this file:", error);
       return undefined;
     }
   }
@@ -343,7 +343,7 @@ export class EmbeddedTracks {
       this.update({ activeAudio: id });
       return true;
     } catch (error) {
-      console.warn("[teldrive] could not switch audio track:", error);
+      console.warn("[t313dr1v3] could not switch audio track:", error);
       return false;
     } finally {
       this.update({ audioBusy: false });
@@ -447,7 +447,7 @@ export class EmbeddedTracks {
       }
     } catch (error) {
       if (!this.disposed) {
-        console.warn("[teldrive] could not read subtitles:", error);
+        console.warn("[t313dr1v3] could not read subtitles:", error);
         this.retryAt = Date.now() + RETRY_AFTER_ERROR_MS;
         this.update({ subtitleStatus: "error" });
       }

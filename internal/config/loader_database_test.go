@@ -16,7 +16,7 @@ func TestLoadDatabasePreservesPrecedenceWithoutServerSecrets(t *testing.T) {
 	if err := os.WriteFile(path, []byte("[database]\nurl = 'postgres://file/test'\nschema = 'file_schema'\nconnect-timeout = '3s'\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	environment := map[string]string{"TELDRIVE_DATABASE_URL": "postgres://environment/test", "TELDRIVE_DATABASE_SCHEMA": "env_schema"}
+	environment := map[string]string{"T313DR1V3_DATABASE_URL": "postgres://environment/test", "T313DR1V3_DATABASE_SCHEMA": "env_schema"}
 	loader := newLoader(func(key string) (string, bool) { value, ok := environment[key]; return value, ok }, func() (string, error) { return "", nil })
 	flags := pflag.NewFlagSet("migrate", pflag.ContinueOnError)
 	loader.RegisterFlags(flags)

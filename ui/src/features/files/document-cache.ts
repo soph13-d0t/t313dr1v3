@@ -3,8 +3,8 @@ import { currentUserQueryOptions } from "@/auth/queries";
 import { getDocumentSettings, updateDocumentSettings } from "@/lib/document-settings";
 import { getQueryClient } from "@/lib/queryClient";
 
-const databaseName = "teldrive-documents-v1";
-export const DOCUMENT_CACHE_CHANGED = "teldrive:document-cache";
+const databaseName = "t313dr1v3-documents-v1";
+export const DOCUMENT_CACHE_CHANGED = "t313dr1v3:document-cache";
 const MiB = 1024 * 1024;
 type Metadata = { key: string; etag: string; size: number; usedAt: number };
 let opening: Promise<IDBDatabase> | undefined;

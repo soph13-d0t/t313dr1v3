@@ -3,7 +3,7 @@ import { createOpenAPI } from 'fumadocs-openapi/server';
 
 export const openapi = createOpenAPI({
   input: {
-    teldrive: resolve(process.cwd(), 'public/openapi.yaml'),
+    t313dr1v3: resolve(process.cwd(), 'public/openapi.yaml'),
   },
   includeDocument: false,
 });

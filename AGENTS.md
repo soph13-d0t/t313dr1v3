@@ -56,3 +56,10 @@ All commands below require the `direnv exec .` prefix described above.
 
 - API generation intentionally fails if ogen emits an unimplemented-handler fallback or operation counts diverge; implement every generated handler method explicitly.
 - Review generated diffs after `just generate`; generation can touch Go API code, SQL query code, OpenAPI, and the UI schema together.
+
+## Nix Hashes
+
+- `nix/package.nix` owns `vendorHash` for the Go module vendor tree. Re-pin with `just update-flake-hashes`, which runs `go mod vendor` and `nix hash path --sri vendor`; it rewrites `nix/package.nix`.
+- `nix/ui.nix` owns the `bunDeps` fixed-output `outputHash`. Re-pin with `just update-ui-deps-hash`, which reads the `got:` value from a failing `nix build .#teldrive`.
+- The `bunDeps` hash covers the installed `node_modules` tree, so it depends on the build platform's optional native packages; it is pinned for `x86_64-linux`.
+- `nix build .#teldrive` is the end-to-end check: it builds the UI dependency FOD, the Vite build, the Go vendor FOD, and the server binary.
